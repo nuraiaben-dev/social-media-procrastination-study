@@ -14,7 +14,7 @@ env/
 # Jupyter
 .ipynb_checkpoints/
 
-# Data — real data is never in the repo, but exclude any strays
+# Data — mount the data at run time, exclude it from the image
 data/raw/
 data/processed/
 data/interim/

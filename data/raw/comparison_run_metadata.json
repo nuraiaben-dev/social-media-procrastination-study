@@ -1,20 +1,20 @@
 {
-  "timestamp_utc": "2026-10-15T15:36:18.897169+00:00",
+  "timestamp_utc": "2026-12-12T12:47:08.456162+00:00",
   "experiment": "baseline_vs_proposed_aggregation",
   "data_type": "repeated synthetic sample",
-  "workload_note": "Sample copies have unique participant IDs. This tests input size and group-count scaling, not real student behaviour.",
+  "workload_note": "Sample copies have unique respondent IDs. This tests input size and group-count scaling, not real student behaviour.",
   "methods": {
-    "baseline": "analyze.derive_participant_level",
-    "proposed": "aggregation.derive_participant_level_proposed"
+    "baseline": "analyze.derive_respondent_level",
+    "proposed": "aggregation.derive_respondent_level_proposed"
   },
   "equivalence_check": "passed for all workloads",
-  "python": "3.11.9 | packaged by conda-forge | (main, Apr 19 2024, 18:34:54) [Clang 16.0.6 ]",
-  "os": "macOS-15.4.1-arm64-arm-64bit",
-  "cpu_model": "Apple M1",
-  "ram_gib": 8.0,
-  "numpy": "1.26.4",
-  "pandas": "2.2.2",
-  "pyyaml": "6.0.1",
+  "python": "3.13.18 (main, Oct 26 2026, 14:08:19) [Clang 23.1.3 ]",
+  "os": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+  "cpu_model": "x86_64",
+  "ram_gib": null,
+  "numpy": "2.5.3",
+  "pandas": "3.0.5",
+  "pyyaml": "6.0.3",
   "random_seed": 42,
   "workload_order": [
     1000,
@@ -22,77 +22,130 @@
     10,
     1
   ],
-  "input_sha256": "1ea49bee646a2bf4448ef431415e8930f0c467d64bac5ad5b83e36edca0d2936",
-  "git_commit": "cb3d3b45504e432dd59d865d3622e54d90f56df2",
+  "input_sha256": "539fb07d243bf313b177a05ff2095452963dd72f7864652188ccca63036e52ff",
+  "git_commit": null,
   "config": {
     "project": {
-      "name": "shortform-video-procrastination-study",
-      "version": "0.1.0",
-      "description": "Observational study of short-form video viewing, procrastination, and academic deadline adherence. Analysis pipeline on synthetic sample.\n"
+      "name": "social-media-procrastination-study",
+      "version": "0.3.0",
+      "description": "Observational (cross-sectional survey) study of social media use, procrastination and perceived academic impact among students. Analysis of the collected survey data (data/raw/Social_Media_Impact_OnStudents.csv); a synthetic 10-row sample is kept for pipeline tests and the derivation benchmark.\n"
     },
     "data": {
+      "real_path": "data/raw/Social_Media_Impact_OnStudents.csv",
       "sample_path": "data/sample/sample_data.csv",
       "raw_dir": "data/raw/",
       "processed_dir": "data/processed/",
-      "results_dir": "results/"
+      "results_dir": "results/",
+      "figures_dir": "reports/figures/"
     },
     "observation": {
-      "total_days": 14,
-      "min_valid_days": 10,
-      "bedtime_window_minutes": 60
+      "min_complete_share": 0.95
     },
     "columns": {
-      "id": "study_id",
-      "viewing_minutes": "viewing_minutes",
-      "study_time_viewing": "study_time_viewing",
-      "bedtime_viewing": "bedtime_viewing",
-      "tuckman_score": "tuckman_score",
-      "tasks_due": "tasks_due",
-      "late_tasks": "late_tasks"
+      "id": "respondent_id",
+      "age_group": "AgeGroup",
+      "gender": "Gender",
+      "hours": "SocialMediaHours",
+      "study_use": "UsageDuringStudy",
+      "procrastination": "Procrastination",
+      "notifications": "NotificationDisruption",
+      "academic_impact": "AcademicImpact",
+      "platform": "MostUsedPlatform",
+      "usage_limitation": "UsageLimitation",
+      "checking": "CheckingDuringStudy"
     },
+    "scales": {
+      "frequency": {
+        "Rarely": 1,
+        "Sometimes": 2,
+        "Often": 3,
+        "Always": 4
+      },
+      "intensity": {
+        "Not at all": 1,
+        "Slightly": 2,
+        "Moderately": 3,
+        "Significantly": 4
+      },
+      "hours": {
+        "Less than 1 hour": 1,
+        "1–3 hours": 2,
+        "More than 3 hours": 3
+      }
+    },
+    "items": {
+      "SocialMediaHours": "hours",
+      "UsageDuringStudy": "frequency",
+      "FocusReduction": "intensity",
+      "Procrastination": "frequency",
+      "CheckingDuringStudy": "frequency",
+      "CourseworkDistraction": "intensity",
+      "TimeManagementDifficulty": "intensity",
+      "NotificationDisruption": "frequency",
+      "Multitasking": "frequency",
+      "TimeLost": "frequency",
+      "StudyDelay": "frequency",
+      "UsageLimitation": "frequency",
+      "AcademicImpact": "frequency",
+      "ProductivityWithoutSM": "intensity",
+      "BreakFrequency": "frequency",
+      "ProductivityImpact": "intensity"
+    },
+    "categorical_columns": [
+      "AgeGroup",
+      "Gender",
+      "MostUsedPlatform"
+    ],
     "variables": {
       "X": {
-        "formula": "sum(viewing_minutes) / valid_days"
-      },
-      "S": {
-        "formula": "sum(study_time_viewing) / valid_days"
-      },
-      "B": {
-        "formula": "sum(bedtime_viewing) / valid_days"
+        "source": "SocialMediaHours"
       },
       "P": {
-        "source": "tuckman_score"
+        "source": "Procrastination"
       },
-      "L": {
-        "source": "late_tasks"
+      "S": {
+        "source": "UsageDuringStudy"
       },
-      "A": {
-        "source": "tasks_due"
+      "N": {
+        "source": "NotificationDisruption"
+      },
+      "Y": {
+        "source": "AcademicImpact"
+      },
+      "R": {
+        "formula": "Y >= frequent_threshold"
       }
     },
     "analysis": {
       "alpha": 0.05,
       "directional": true,
       "multiple_testing_correction": "holm",
+      "frequent_threshold": 3,
       "spearman": {
         "alternative": "greater"
       },
       "rq3_model": {
-        "primary": "poisson",
-        "fallback": "negative_binomial",
-        "offset_column": "A",
-        "include_covariates": false
+        "primary": "logistic",
+        "sensitivity_covariates": [
+          "AgeGroup",
+          "Gender"
+        ]
+      },
+      "descriptive_groups": {
+        "threshold": 3
       }
     },
     "reproducibility": {
       "random_seed": 42,
-      "n_bootstrap": 1000,
+      "n_bootstrap": 2000,
       "log_file": "results/run.log"
     },
     "output": {
       "print_summary": true,
       "save_log": true,
-      "save_results_csv": false
+      "save_results_csv": true,
+      "participant_table": "data/processed/survey_respondent_level.csv",
+      "results_table": "data/processed/survey_results_summary.csv"
     },
     "benchmark": {
       "warmup_runs": 10,
@@ -111,6 +164,15 @@
       ],
       "input_path": "data/sample/sample_data.csv",
       "output_path": "data/raw/comparison_run.jsonl"
+    },
+    "guardrails": {
+      "min_complete_share": 0.95,
+      "report_duplicate_patterns": true
+    },
+    "statistical_params": {
+      "alpha": 0.05,
+      "correction_method": "holm",
+      "rq2_test": "spearman"
     }
   }
 }

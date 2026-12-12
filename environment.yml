@@ -1,8 +1,8 @@
-# Conda environment for the short-form video / procrastination study
+# Conda environment for the social media / procrastination study
 # Reproduce with:  conda env create -f environment.yml
-# Then activate:   conda activate shortform-study
+# Then activate:   conda activate socialmedia-study
 
-name: shortform-study
+name: socialmedia-study
 
 channels:
   - conda-forge

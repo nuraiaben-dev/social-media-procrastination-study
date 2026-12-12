@@ -11,14 +11,14 @@
 \geometry{margin=1in}
 
 % --- Metadata ---
-\title{The Impact of Short-Form Video Content on Student Procrastination\\and Academic Deadline Adherence: Research Protocol and Reproducible Pipeline}
+\title{The Impact of Social Media Use on Student Procrastination\\and Perceived Academic Impact: Research Protocol and Reproducible Pipeline}
 \author{Nuray Aben \and Akniet Abish}
-\date{October 2026}
+\date{December 2026}
 
 \begin{document}
 \maketitle
 \begin{abstract}
-This paper presents a reproducible data-processing pipeline for a planned observational study on short-form video consumption and student procrastination. As the empirical data collection has not yet begun, we evaluate the engineering readiness of the pipeline using synthetic diary data. We compare a baseline aggregation method (multiple grouped merges) with a proposed one-pass aggregation method across workloads from 10 to 10,000 rows. Results suggest that the proposed method reduces median execution time by 1.85$\times$ to 4.26$\times$, with a 0\% error rate across 800 measured runs. The pipeline is therefore validated as a fast and stable tool for future analysis of real participant data.
+This paper presents a reproducible data-processing pipeline and the analysis of an observational questionnaire study on social media use and student procrastination (1,492 valid respondents). Daily social media time was moderately and positively associated with procrastination (Spearman $\rho_s = 0.40$), and frequent use during study and frequent notification disruption were associated with higher odds of frequent negative academic impact (OR 2.00 and 2.60 per answer category). The data are cross-sectional and self-reported, so the findings are associations, not causal effects. We also evaluate the engineering readiness of the pipeline using synthetic data: we compare a baseline derivation method (one frame per variable, merged) with a proposed one-pass method across workloads from 10 to 10,000 rows. Results suggest that the proposed method reduces median execution time by 3.10$\times$ to 4.77$\times$, with a 0\% error rate across 800 measured runs.
 \end{abstract}
 
 \input{sections/intro}

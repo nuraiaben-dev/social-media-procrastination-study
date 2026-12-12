@@ -2,8 +2,8 @@
 
 This document has three parts: the **study domain** (what is measured and
 how the entities relate), the **analysis pipeline** (which components turn
-the diary data into results) and the **performance benchmark** of the
-aggregation step, which is a separate synthetic-data experiment.
+the questionnaire data into results) and the **performance benchmark** of the
+respondent-level derivation step, which is a separate synthetic-data experiment.
 
 ## 1. Study domain
 
@@ -11,38 +11,33 @@ aggregation step, which is a separate synthetic-data experiment.
 
 ```mermaid
 erDiagram
-    PARTICIPANT ||--o{ DIARY_DAY : "records 10-14 days"
-    PARTICIPANT ||--|| PARTICIPANT_SUMMARY : "is aggregated into"
-    DIARY_DAY ||--|| TASK_OUTCOME : "has"
-    PARTICIPANT_SUMMARY ||--o{ RESULT : "feeds"
+    RESPONDENT ||--|| SURVEY_ANSWERS : "gives"
+    RESPONDENT ||--|| RESPONDENT_SUMMARY : "is coded into"
+    RESPONDENT_SUMMARY ||--o{ RESULT : "feeds"
 
-    PARTICIPANT {
-        string participant_id PK
-        int age
-        string gender
-        int procrastination_score "P, Tuckman 16-64, once per participant"
+    RESPONDENT {
+        string respondent_id PK "assigned from file row order"
+        string age_group "Below 18, 18-24, 25-34"
+        string gender "Female, Male, Other"
+        string most_used_platform "Facebook, YouTube, Instagram, ..."
     }
-    DIARY_DAY {
-        date date PK
-        int viewing_minutes "short-form video, diary"
-        int viewing_during_study "0 or 1"
-        int viewing_before_bed "0 or 1, 60 min window"
-        int screen_time_minutes "device proxy"
-        int diary_completed "1 = valid day"
+    SURVEY_ANSWERS {
+        string SocialMediaHours "3 categories"
+        string UsageDuringStudy "Rarely to Always"
+        string Procrastination "Rarely to Always"
+        string CheckingDuringStudy "Rarely to Always"
+        string NotificationDisruption "Rarely to Always"
+        string AcademicImpact "Rarely to Always"
+        string other_items "10 further ordinal items"
     }
-    TASK_OUTCOME {
-        int tasks_planned "tasks due that day"
-        int tasks_completed "completed by the deadline"
-        string deadline_status "on_time, late, missed"
-    }
-    PARTICIPANT_SUMMARY {
-        int valid_days
-        float X "mean viewing min/day"
-        float S "share of days, study-time viewing"
-        float B "share of days, bedtime viewing"
-        int P
-        int L "late tasks"
-        int A "tasks due"
+    RESPONDENT_SUMMARY {
+        int X "daily time, code 1-3"
+        int P "procrastination, code 1-4"
+        int S "use during study, code 1-4"
+        int N "notification disruption, code 1-4"
+        int Y "academic impact, code 1-4"
+        int C "checking during study, code 1-4"
+        int R "1 if Y is Often or Always"
     }
     RESULT {
         string question "RQ1, RQ2, RQ3, guardrail"
@@ -52,42 +47,42 @@ erDiagram
     }
 ```
 
-* **Participant** is the unit of analysis. The procrastination score *P*
-  is one value per participant, so it cannot be treated as repeated
-  measurements.
-* **Diary day** and **task outcome** are the raw records (one row per
-  participant-day in `real_data.csv`). Rows within one participant are
-  not independent observations.
-* **Participant summary** is the analysis table: one row per participant.
-  All inference (Spearman, Poisson model, bootstrap) uses this table, and
-  the bootstrap resamples participants.
+* **Respondent** is the unit of analysis. The survey is a one-off
+  questionnaire, so there are no repeated measurements and no aggregation
+  across days. The raw file has no identifier; `respondent_id` is assigned
+  from the file row order.
+* **Survey answers** are the raw ordinal labels (stored with stray spaces such
+  as `"Rarely "`, which the validation step trims).
+* **Respondent summary** is the analysis table: one row per respondent with
+  ordinal codes. All inference (Spearman, logistic model, bootstrap) uses this
+  table, and the bootstrap resamples respondents.
 
 ### Derived variables
 
-| Variable | Definition | Source columns |
+| Variable | Definition | Source column |
 |---|---|---|
-| X | Σ viewing_minutes / valid_days | viewing_minutes |
-| S | Σ viewing_during_study / valid_days | viewing_during_study |
-| B | Σ viewing_before_bed / valid_days | viewing_before_bed |
-| P | Tuckman score (constant per participant) | procrastination_score |
-| A | Σ tasks_planned (tasks due) | tasks_planned |
-| L | Σ max(tasks_planned − tasks_completed, 0); late and missed tasks both count | tasks_planned, tasks_completed |
-| R | 100 × ΣL / ΣA (pooled late-task rate) | derived |
-
-`deadline_status` is used for consistency checks only: `on_time` days
-must have every task completed, `missed` days none.
+| X | Code of daily time: *Less than 1 hour* = 1, *1–3 hours* = 2, *More than 3 hours* = 3 | SocialMediaHours |
+| P | Frequency code: *Rarely* = 1, *Sometimes* = 2, *Often* = 3, *Always* = 4 | Procrastination |
+| S | Frequency code (same scale) | UsageDuringStudy |
+| N | Frequency code (same scale) | NotificationDisruption |
+| Y | Frequency code (same scale) | AcademicImpact |
+| C | Frequency code (same scale); used only for the consistency check | CheckingDuringStudy |
+| R | 1 if Y ≥ 3 (*Often* or *Always*), otherwise 0 | derived |
 
 ### Business rules
 
-1. A diary day is valid when `diary_completed = 1`, the values are present
-   and non-negative, no more tasks are completed than planned, and the
-   participant-date pair is unique.
-2. A participant enters the exposure analysis with at least 10 valid
-   days out of 14 (completeness guardrail).
-3. H1 is directional: Spearman ρ > 0 (RQ2) and IRR > 1 for S and B (RQ3),
-   with Holm correction across S and B.
-4. Device screen time is a corroborating proxy. It is compared with the
-   diary but never used to exclude participants.
+1. A row is valid when every questionnaire item is present and each ordinal
+   item holds a label of its own answer scale (the original file has 3 rows
+   with a missing answer and 6 rows with a pasted question text in
+   `UsageLimitation`).
+2. The completeness guardrail requires at least 95% of the file rows to be
+   valid (99.4% reached).
+3. H1 is directional: Spearman ρ > 0 (RQ2) and OR > 1 for S and N (RQ3),
+   with Holm correction across S and N.
+4. Exact duplicate rows are **reported, not removed**: the file has no
+   identifier, so duplicates cannot be told apart from different respondents
+   with identical answers. RQ2 and RQ3 are repeated on unique response
+   patterns as a robustness check.
 
 ## 2. Analysis pipeline
 
@@ -95,36 +90,38 @@ must have every task completed, `missed` days none.
 flowchart TD
     Researcher["Researcher"]
     Config["configs/config.yaml"]
-    Raw["data/raw/real_data.csv (pseudonymised)"]
+    Raw["data/raw/Social_Media_Impact_OnStudents.csv (anonymous)"]
 
     subgraph App["Python analysis application (src/)"]
-        Validate["validate_diary: cleaning rules and quality report"]
-        Derive["derive_participant_level: X, S, B, P, L, A"]
-        Guard["completeness guardrail (≥ 10 valid days)"]
-        RQ1["RQ1: descriptive estimates, participant bootstrap"]
+        Validate["validate_survey: trim labels, cleaning rules, quality report"]
+        Derive["derive_respondent_level: X, P, S, N, Y, C, R"]
+        Guard["completeness guardrail (>= 95% valid rows)"]
+        RQ1["RQ1: descriptive estimates, respondent bootstrap"]
         RQ2["RQ2: one-sided Spearman X vs P"]
-        RQ3["RQ3: Poisson GLM, offset log A, Holm"]
-        Proxy["proxy discrepancy: diary vs device"]
+        RQ3["RQ3: logistic model for R, robust SE, Holm"]
+        Dup["duplicate-pattern check and consistency of S vs C"]
     end
 
     Notebook["notebooks/01_data_analysis.ipynb"]
-    Results["data/processed/real_results_summary.csv"]
-    Participants["data/processed/real_participant_level.csv"]
+    Results["data/processed/survey_results_summary.csv"]
+    Respondents["data/processed/survey_respondent_level.csv"]
     Figures["reports/figures/real_fig*.png / .pdf"]
 
     Researcher -->|"runs"| Notebook
     Config --> Validate
     Raw --> Validate
-    Validate --> Derive --> Guard
-    Guard --> RQ1
-    Guard --> RQ2
-    Guard --> RQ3
-    Guard --> Proxy
+    Validate --> Guard
+    Validate --> Derive
+    Derive --> RQ1
+    Derive --> RQ2
+    Derive --> RQ3
+    Derive --> Dup
+    Guard --> Results
     RQ1 --> Results
     RQ2 --> Results
     RQ3 --> Results
-    Proxy --> Results
-    Guard --> Participants
+    Dup --> Results
+    Derive --> Respondents
     RQ2 --> Figures
     RQ3 --> Figures
     Notebook -.->|"calls the functions above"| App
@@ -134,26 +131,27 @@ flowchart TD
 
 | Component | Implementation | Responsibility |
 |---|---|---|
-| Validation | `analyze.validate_diary` | Apply cleaning rules, report removed rows and consistency checks |
-| Derivation | `analyze.derive_participant_level`, `common.add_late_tasks` | One row per participant with X, S, B, P, L, A |
-| Statistics | `analyze.run_rq1`, `run_rq2`, `run_rq3`, `proxy_discrepancy` | Estimates, bootstrap CIs, Spearman test, Poisson model with robust SEs, Holm correction |
+| Validation | `analyze.validate_survey` | Trim labels, assign IDs, apply cleaning rules, report removed rows and duplicate patterns |
+| Derivation | `analyze.derive_respondent_level`, `common.encode_ordinal`, `common.frequent_flag` | One row per respondent with X, P, S, N, Y, C, R |
+| Statistics | `analyze.run_rq1`, `run_rq2`, `run_rq3`, `usage_pattern_groups` | Estimates, bootstrap CIs, Spearman test, logistic model with robust SEs, Holm correction |
+| Guardrails | `analyze.completeness_guardrail`, `duplicate_pattern_check`, `consistency_checks` | Item completeness, robustness on unique patterns, agreement of S and C |
 | Entry point | `src/analyze.py` | Command-line run of the whole pipeline, log in `results/run.log` |
 | Notebook | `notebooks/01_data_analysis.ipynb` | Executes the pipeline step by step, draws the figures, states conclusions |
-| Configuration | `configs/config.yaml` | Column names, thresholds, seed, bootstrap size, output paths |
+| Configuration | `configs/config.yaml` | Column names, answer scales, thresholds, seed, bootstrap size, output paths |
 
 ## 3. Performance benchmark (synthetic data only)
 
-A separate experiment compares two implementations of the participant-level
-aggregation in step 2. It uses the synthetic sample
+A separate experiment compares two implementations of the respondent-level
+derivation in step 2. It uses the synthetic sample
 `data/sample/sample_data.csv`, not the collected data, and describes software
 performance only, not student behaviour.
 
 ```mermaid
 flowchart TD
-    Sample["Synthetic diary CSV"]
+    Sample["Synthetic survey CSV"]
     Runner["compare_benchmark.py"]
-    Baseline["Baseline: separate aggregations and merges (analyze.py)"]
-    Proposed["Proposed: one groupby (aggregation.py)"]
+    Baseline["Baseline: one frame per variable, merged on respondent_id (analyze.py)"]
+    Proposed["Proposed: one pass, one table built from coded columns (aggregation.py)"]
     Logs["JSONL timing records"]
     Processing["process_data.py: statistics and bootstrap"]
     Figures["fig1_latency_vs_load, fig2_distribution_boxplot"]
@@ -165,13 +163,13 @@ flowchart TD
 ```
 
 The runner uses `time.perf_counter_ns()` immediately before and after each
-aggregation call. CSV reading, workload generation, equivalence checks and
+derivation call. CSV reading, workload generation, equivalence checks and
 log writing are outside the timed section. Each method has 10 warm-up and 100
 measured runs per input size (10, 100, 1,000, 10,000 rows), with random
-method order. The committed timing logs in `data/raw/` were recorded before the
-`late_tasks` derivation was added to both aggregation functions, so re-running
-the benchmark may give slightly different timings.
+method order. The timing logs in `data/raw/` were recorded in this repository
+version on a Linux x86-64 cloud container (see
+`data/raw/comparison_run_metadata.json`), so timings will differ on other machines.
 
-Both implementations still return identical tables (checked on the sample and
-on the collected data). The benchmark and the analysis share the same
-`derive_participant_level` code path, which is why the benchmark stays in the repository.
+Both implementations return identical tables (checked before timing for every
+workload). The benchmark and the analysis share the same
+`derive_respondent_level` code path, which is why the benchmark stays in the repository.

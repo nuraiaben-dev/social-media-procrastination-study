@@ -1,85 +1,122 @@
 # ============================================================
 # Experiment Configuration
-# Project: Short-Form Video and Student Procrastination
-# Repository: shortform-video-procrastination-study
+# Project: Social Media Use and Student Procrastination
+# Repository: social-media-procrastination-study
 # ============================================================
 
 project:
-  name: "shortform-video-procrastination-study"
-  version: "0.2.0"
+  name: "social-media-procrastination-study"
+  version: "0.3.0"
   description: >
-    Observational study of short-form video viewing, procrastination,
-    and academic deadline adherence. Analysis of the collected diary data
-    (data/raw/real_data.csv); a synthetic 10-row sample is kept for
-    pipeline tests and the aggregation benchmark.
+    Observational (cross-sectional survey) study of social media use,
+    procrastination and perceived academic impact among students. Analysis of
+    the collected survey data (data/raw/Social_Media_Impact_OnStudents.csv);
+    a synthetic 10-row sample is kept for pipeline tests and the
+    derivation benchmark.
 
 # ---------- Data paths ----------
 data:
-  real_path: "data/raw/real_data.csv"          # collected data (pseudonymised)
-  sample_path: "data/sample/sample_data.csv"   # synthetic, for tests/benchmark
+  real_path: "data/raw/Social_Media_Impact_OnStudents.csv"   # collected survey (anonymous)
+  sample_path: "data/sample/sample_data.csv"                 # synthetic, for tests/benchmark
   raw_dir: "data/raw/"
   processed_dir: "data/processed/"
   results_dir: "results/"
   figures_dir: "reports/figures/"
 
-# ---------- Observation window ----------
+# ---------- Data-quality guardrail ----------
+# The survey is a single questionnaire (one row = one respondent), so the
+# old 14-day diary completeness rule is replaced by item completeness.
 observation:
-  total_days: 14              # Study duration in days
-  min_valid_days: 10          # Guardrail: minimum valid diary days for exposure analysis
-  bedtime_window_minutes: 60  # "Before bedtime" definition window
+  min_complete_share: 0.95    # Guardrail: at least 95% of file rows must have every item valid
 
-# ---------- Column mapping (matches real_data.csv and sample_data.csv) ----------
-# One row = one participant-day. P is constant within a participant.
+# ---------- Column mapping ----------
+# One row = one respondent. `id` is assigned from the file row order
+# (R0001, R0002, ...) because the survey file has no identifier.
 columns:
-  id: "participant_id"
-  date: "date"
-  age: "age"
-  gender: "gender"
-  viewing_minutes: "viewing_minutes"
-  study_time_viewing: "viewing_during_study"    # 1 / 0 per day
-  bedtime_viewing: "viewing_before_bed"         # 1 / 0 per day
-  tuckman_score: "procrastination_score"        # 16-item Tuckman, range 16-64
-  tasks_due: "tasks_planned"                    # A: tasks with a deadline that day
-  tasks_completed: "tasks_completed"
-  deadline_status: "deadline_status"            # on_time / late / missed
-  screen_time_minutes: "screen_time_minutes"    # device proxy
-  diary_completed: "diary_completed"            # 1 = valid diary day
-  late_tasks: "late_tasks"                      # DERIVED: max(planned - completed, 0)
+  id: "respondent_id"
+  age_group: "AgeGroup"
+  gender: "Gender"
+  hours: "SocialMediaHours"                 # X: daily social media time (3 categories)
+  study_use: "UsageDuringStudy"             # S: use during study sessions
+  procrastination: "Procrastination"        # P: how often the student procrastinates
+  notifications: "NotificationDisruption"   # N: study interrupted by notifications
+  academic_impact: "AcademicImpact"         # Y: how often academic performance is affected
+  platform: "MostUsedPlatform"
+  usage_limitation: "UsageLimitation"       # self-regulation (descriptive)
+  checking: "CheckingDuringStudy"           # consistency check against S
 
-# ---------- Variable derivations (participant level) ----------
+# ---------- Answer scales (ordinal codes) ----------
+# The questionnaire has no "Never" option, so the lowest frequency is "Rarely".
+scales:
+  frequency:
+    Rarely: 1
+    Sometimes: 2
+    Often: 3
+    Always: 4
+  intensity:
+    "Not at all": 1
+    Slightly: 2
+    Moderately: 3
+    Significantly: 4
+  hours:
+    "Less than 1 hour": 1
+    "1–3 hours": 2
+    "More than 3 hours": 3
+
+# Scale used by every ordinal questionnaire item (column name -> scale).
+items:
+  SocialMediaHours: hours
+  UsageDuringStudy: frequency
+  FocusReduction: intensity
+  Procrastination: frequency
+  CheckingDuringStudy: frequency
+  CourseworkDistraction: intensity
+  TimeManagementDifficulty: intensity
+  NotificationDisruption: frequency
+  Multitasking: frequency
+  TimeLost: frequency
+  StudyDelay: frequency
+  UsageLimitation: frequency
+  AcademicImpact: frequency
+  ProductivityWithoutSM: intensity
+  BreakFrequency: frequency
+  ProductivityImpact: intensity
+
+categorical_columns: ["AgeGroup", "Gender", "MostUsedPlatform"]
+
+# ---------- Variable derivations (respondent level) ----------
 variables:
-  X:  # Mean daily viewing time (min/day) = sum(viewing_minutes) / valid_days
-    formula: "sum(viewing_minutes) / valid_days"
-  S:  # Study-time viewing proportion = sum(viewing_during_study) / valid_days
-    formula: "sum(viewing_during_study) / valid_days"
-  B:  # Bedtime viewing proportion = sum(viewing_before_bed) / valid_days
-    formula: "sum(viewing_before_bed) / valid_days"
-  P:  # Procrastination score (questionnaire, one value per participant)
-    source: "procrastination_score"
-  L:  # Late tasks (count) = sum over days of max(planned - completed, 0)
-    source: "derived from tasks_planned and tasks_completed"
-  A:  # Tasks due (opportunity denominator) = sum(tasks_planned)
-    source: "tasks_planned"
+  X:  # Daily social media time, ordinal code 1-3 (<1 h, 1-3 h, >3 h)
+    source: "SocialMediaHours"
+  P:  # Procrastination frequency, ordinal code 1-4
+    source: "Procrastination"
+  S:  # Study-session use frequency, ordinal code 1-4
+    source: "UsageDuringStudy"
+  N:  # Notification disruption frequency, ordinal code 1-4
+    source: "NotificationDisruption"
+  Y:  # Academic impact frequency, ordinal code 1-4
+    source: "AcademicImpact"
+  R:  # Frequent academic impact: Y >= frequent_threshold (Often / Always)
+    formula: "Y >= frequent_threshold"
 
 # ---------- Statistical analysis ----------
 analysis:
   alpha: 0.05
-  directional: true            # H1 is directional (positive correlation / IRR > 1)
-  multiple_testing_correction: "holm"   # Applied across RQ3a and RQ3b
+  directional: true            # H1 is directional (positive correlation / OR > 1)
+  multiple_testing_correction: "holm"   # Applied across RQ3a (S) and RQ3b (N)
+  frequent_threshold: 3        # "frequent" = code >= 3 (Often or Always)
   spearman:
     alternative: "greater"     # H1: rho > 0
   rq3_model:
-    primary: "poisson"         # log-link GLM with offset log(A), robust (HC1) SE
-    offset_column: "A"
-    dispersion_warning: 1.5    # Pearson chi2/df above this is reported as overdispersion
-    sensitivity_covariates: ["age", "gender"]   # protocol covariates not collected
+    primary: "logistic"        # logit GLM, binary outcome R, robust (HC1) SE
+    sensitivity_covariates: ["AgeGroup", "Gender"]   # only demographics were collected
   descriptive_groups:
-    threshold: 0.5             # "frequent" = viewing on >= 50% of valid days
+    threshold: 3               # "frequent" S / N = Often or Always
 
 # ---------- Reproducibility ----------
 reproducibility:
   random_seed: 42              # Fixed seed for any resampling
-  n_bootstrap: 2000            # Participant-level bootstrap resamples
+  n_bootstrap: 2000            # Respondent-level bootstrap resamples
   log_file: "results/run.log"
 
 # ---------- Output ----------
@@ -87,8 +124,8 @@ output:
   print_summary: true
   save_log: true
   save_results_csv: true
-  participant_table: "data/processed/real_participant_level.csv"   # one row per participant
-  results_table: "data/processed/real_results_summary.csv"         # aggregate, can be committed
+  participant_table: "data/processed/survey_respondent_level.csv"   # one row per respondent
+  results_table: "data/processed/survey_results_summary.csv"        # aggregate, can be committed
 
 # ---------- Benchmark (synthetic sample only) ----------
 benchmark:
@@ -106,9 +143,8 @@ comparison:
 
 # ---------- Guardrails ----------
 guardrails:
-  min_valid_diary_days: 10
-  strict_proxy_validation: true
-  max_cpu_percent: 80
+  min_complete_share: 0.95
+  report_duplicate_patterns: true   # duplicates are reported, never removed
 
 statistical_params:
   alpha: 0.05

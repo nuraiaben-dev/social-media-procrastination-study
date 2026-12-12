@@ -1,24 +1,24 @@
 #!/usr/bin/env python3
 """
-Main analysis pipeline for the short-form video / procrastination study.
+Main analysis pipeline for the social media / procrastination study.
 
-Unit of analysis: the PARTICIPANT. The raw file has one row per
-participant-day, but the procrastination score P is measured once per
-participant, so every inferential step works on the participant-level
-table (one row per participant) and the bootstrap resamples participants,
-never rows.
+Unit of analysis: the RESPONDENT. The raw file is a one-off questionnaire
+(one row per respondent, ordinal answers), so there is no repeated
+measurement and no day-level aggregation. The bootstrap resamples
+respondents.
 
 Pipeline
-    1. validate_diary            - cleaning rules and data-quality report
-    2. derive_participant_level  - X, S, B, P, L, A per participant
+    1. validate_survey           - cleaning rules and data-quality report
+    2. derive_respondent_level   - X, P, S, N, Y, C and R per respondent
     3. RQ1  descriptive estimates with bootstrap 95% CI
     4. RQ2  one-sided Spearman correlation between X and P
-    5. RQ3  Poisson model for late tasks L with offset log(A)
-    6. guardrails: diary completeness and proxy discrepancy
+    5. RQ3  logistic model for frequent academic impact R
+    6. guardrails: item completeness, duplicate response patterns,
+       consistency of the two study-time items
 
 Usage:
     python src/analyze.py --config configs/config.yaml \
-                          --input data/raw/real_data.csv
+                          --input data/raw/Social_Media_Impact_OnStudents.csv
 """
 
 from __future__ import annotations
@@ -33,7 +33,7 @@ import pandas as pd
 import yaml
 from scipy import stats
 
-from common import add_late_tasks
+from common import encode_ordinal, frequent_flag
 
 
 # ----------------------------------------------------------------------
@@ -62,32 +62,45 @@ def setup_logging(log_file: str | Path) -> logging.Logger:
 
 
 # ----------------------------------------------------------------------
-# 1. Validation and cleaning (day level)
+# 1. Validation and cleaning (respondent level)
 # ----------------------------------------------------------------------
-def validate_diary(df: pd.DataFrame, cfg: dict) -> tuple[pd.DataFrame, dict]:
+def required_columns(cfg: dict) -> list[str]:
+    """Every questionnaire item plus the categorical background columns."""
+    return list(cfg["items"]) + list(cfg["categorical_columns"])
+
+
+def validate_survey(df: pd.DataFrame, cfg: dict) -> tuple[pd.DataFrame, dict]:
     """Apply the predefined cleaning rules and report what was removed.
 
+    Steps
+      0. trim leading/trailing spaces in every text column (the raw file
+         stores answers such as "Female " and "Rarely ")
+      0b. assign respondent_id (R0001, ...) from the file row order when the
+         file has no identifier column
     Rules (each row is dropped at the first rule it fails):
       1. missing value in a required column
-      2. diary day not completed (diary_completed != 1)
-      3. negative viewing minutes
-      4. more tasks completed than planned
-      5. duplicate participant-date record (first kept)
-    Participant-level exclusion (< min_valid_days) is applied later.
+      2. an ordinal item holds a label that is not part of its answer scale
+         (e.g. a question text pasted into the answer column)
+    Reported but never removed:
+      * exact duplicate response patterns (the file has no identifier, so
+        identical answers are plausible for ordinal items; see the
+        duplicate-pattern guardrail)
     """
     col = cfg["columns"]
-    required = [col[k] for k in (
-        "id", "date", "viewing_minutes", "study_time_viewing",
-        "bedtime_viewing", "tuckman_score", "tasks_due",
-        "tasks_completed", "diary_completed",
-    )]
+    required = required_columns(cfg)
     missing_cols = [c for c in required if c not in df.columns]
     if missing_cols:
         raise KeyError(f"Input is missing required columns: {missing_cols}")
 
-    report = {"rows_input": int(len(df)),
-              "participants_input": int(df[col["id"]].nunique())}
     data = df.copy()
+    for c in data.columns:
+        if not pd.api.types.is_numeric_dtype(data[c]):
+            data[c] = data[c].str.strip()
+    if col["id"] not in data.columns:
+        data.insert(0, col["id"],
+                    [f"R{i:04d}" for i in range(1, len(data) + 1)])
+
+    report = {"rows_input": int(len(data))}
 
     def drop(mask, key):
         nonlocal data
@@ -95,106 +108,85 @@ def validate_diary(df: pd.DataFrame, cfg: dict) -> tuple[pd.DataFrame, dict]:
         data = data[~mask]
 
     drop(data[required].isna().any(axis=1), "dropped_missing_values")
-    drop(data[col["diary_completed"]] != 1, "dropped_diary_not_completed")
-    drop(data[col["viewing_minutes"]] < 0, "dropped_negative_viewing")
-    drop(data[col["tasks_completed"]] > data[col["tasks_due"]],
-         "dropped_completed_gt_planned")
-    drop(data.duplicated([col["id"], col["date"]]), "dropped_duplicates")
 
-    # Consistency checks that are reported but do not remove rows.
-    if col["deadline_status"] in data.columns:
-        status = data[col["deadline_status"]]
-        done = data[col["tasks_completed"]]
-        planned = data[col["tasks_due"]]
-        report["check_on_time_but_unfinished"] = int(
-            ((status == "on_time") & (done < planned)).sum())
-        report["check_missed_but_completed"] = int(
-            ((status == "missed") & (done > 0)).sum())
-    if col["screen_time_minutes"] in data.columns:
-        report["days_screen_lt_viewing"] = int(
-            (data[col["screen_time_minutes"]]
-             < data[col["viewing_minutes"]]).sum())
-
-    # P must be constant within a participant.
-    nun = data.groupby(col["id"])[col["tuckman_score"]].nunique()
-    report["participants_with_changing_P"] = int((nun > 1).sum())
+    bad = pd.Series(False, index=data.index)
+    examples = {}
+    for item, scale in cfg["items"].items():
+        invalid = ~data[item].isin(list(cfg["scales"][scale]))
+        if invalid.any():
+            examples[item] = sorted(data.loc[invalid, item].unique().tolist())
+        bad |= invalid
+    drop(bad, "dropped_invalid_category")
+    if examples:
+        report["invalid_category_examples"] = examples
 
     report["rows_clean"] = int(len(data))
-    report["participants_clean"] = int(data[col["id"]].nunique())
+    dup = data.duplicated(subset=required)
+    report["exact_duplicate_rows"] = int(dup.sum())
+    report["unique_response_patterns"] = int((~dup).sum())
     return data.reset_index(drop=True), report
 
 
 # ----------------------------------------------------------------------
-# 2. Participant-level derivation (also the timed baseline in benchmark)
+# 2. Respondent-level derivation (also the timed baseline in benchmark)
 # ----------------------------------------------------------------------
-def derive_participant_level(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
-    """Collapse per-day rows into one row per participant (baseline).
+VARIABLE_SOURCES = (("X", "hours"), ("P", "procrastination"),
+                    ("S", "study_use"), ("N", "notifications"),
+                    ("Y", "academic_impact"), ("C", "checking"))
 
-    Separate grouped aggregations followed by merges; the proposed
-    one-pass version lives in aggregation.py and must give the same table.
+
+def derive_respondent_level(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
+    """Turn answer labels into ordinal codes, one row per respondent (baseline).
+
+    One small frame is built for every variable and the frames are merged on
+    the respondent id; the proposed one-pass version lives in aggregation.py
+    and must give the same table.
+
+    Columns: X (daily time, 1-3), P, S, N, Y, C (frequency 1-4) and
+    R = 1 when Y is frequent (Often/Always).
     """
     col = cfg["columns"]
+    scales = cfg["scales"]
+    items = cfg["items"]
 
-    df = df[df[col["viewing_minutes"]] >= 0]
-    df = add_late_tasks(df, cfg)
+    frames = []
+    for name, key in VARIABLE_SOURCES:
+        column = col[key]
+        part = df[[col["id"]]].copy()
+        part[name] = encode_ordinal(df[column], scales[items[column]])
+        frames.append(part)
 
-    valid = df.groupby(col["id"]).size().rename("valid_days").reset_index()
-    x = (df.groupby(col["id"])[col["viewing_minutes"]].sum()
-         .rename("sum_viewing").reset_index())
-    s = (df.groupby(col["id"])[col["study_time_viewing"]].sum()
-         .rename("sum_study").reset_index())
-    b = (df.groupby(col["id"])[col["bedtime_viewing"]].sum()
-         .rename("sum_bedtime").reset_index())
-    p = (df.groupby(col["id"])[col["tuckman_score"]].first()
-         .rename("P").reset_index())
-    l = (df.groupby(col["id"])[col["late_tasks"]].sum()
-         .rename("L").reset_index())
-    a = (df.groupby(col["id"])[col["tasks_due"]].sum()
-         .rename("A").reset_index())
-
-    merged = valid.merge(x, on=col["id"]).merge(s, on=col["id"])
-    merged = merged.merge(b, on=col["id"]).merge(p, on=col["id"])
-    merged = merged.merge(l, on=col["id"]).merge(a, on=col["id"])
-
-    merged["X"] = merged["sum_viewing"] / merged["valid_days"]
-    merged["S"] = merged["sum_study"] / merged["valid_days"]
-    merged["B"] = merged["sum_bedtime"] / merged["valid_days"]
+    merged = frames[0]
+    for frame in frames[1:]:
+        merged = merged.merge(frame, on=col["id"])
+    merged["R"] = frequent_flag(merged["Y"], cfg)
     return merged
 
 
-def add_participant_covariates(part: pd.DataFrame, diary: pd.DataFrame,
-                               cfg: dict) -> pd.DataFrame:
-    """Attach age, gender and mean device screen time to the participant table."""
+def add_respondent_covariates(part: pd.DataFrame, clean: pd.DataFrame,
+                              cfg: dict) -> pd.DataFrame:
+    """Attach age group, gender and most-used platform to the respondent table."""
     col = cfg["columns"]
-    extra = {}
-    if col["age"] in diary.columns:
-        extra["age"] = (col["age"], "first")
-    if col["gender"] in diary.columns:
-        extra["gender"] = (col["gender"], "first")
-    if col["screen_time_minutes"] in diary.columns:
-        extra["screen_mean"] = (col["screen_time_minutes"], "mean")
-    if not extra:
-        return part
-    cov = diary.groupby(col["id"]).agg(**extra).reset_index()
-    return part.merge(cov, on=col["id"], how="left")
+    keep = [col["id"], col["age_group"], col["gender"], col["platform"]]
+    return part.merge(clean[keep], on=col["id"], how="left")
 
 
-def apply_completeness_guardrail(part: pd.DataFrame, cfg: dict):
-    """Keep participants with at least min_valid_days valid diary days."""
-    min_days = cfg["observation"]["min_valid_days"]
-    keep = part["valid_days"] >= min_days
-    info = {
-        "min_valid_days": int(min_days),
-        "participants_before": int(len(part)),
-        "participants_excluded": int((~keep).sum()),
-        "participants_analysed": int(keep.sum()),
-        "valid_days_min": int(part["valid_days"].min()),
-        "valid_days_median": float(part["valid_days"].median()),
-        "valid_days_max": int(part["valid_days"].max()),
-        "completeness_mean_pct": float(
-            100 * part["valid_days"].mean() / cfg["observation"]["total_days"]),
+def completeness_guardrail(report: dict, cfg: dict) -> dict:
+    """Item-completeness guardrail (replaces the diary-completeness rule).
+
+    Passed when at least `min_complete_share` of the file rows have every
+    questionnaire item present and valid.
+    """
+    share = report["rows_clean"] / report["rows_input"]
+    threshold = cfg["observation"]["min_complete_share"]
+    return {
+        "min_complete_share": float(threshold),
+        "rows_input": report["rows_input"],
+        "rows_excluded": report["rows_input"] - report["rows_clean"],
+        "rows_analysed": report["rows_clean"],
+        "complete_share_pct": float(100 * share),
+        "passed": bool(share >= threshold),
     }
-    return part[keep].reset_index(drop=True), info
 
 
 # ----------------------------------------------------------------------
@@ -202,7 +194,7 @@ def apply_completeness_guardrail(part: pd.DataFrame, cfg: dict):
 # ----------------------------------------------------------------------
 def bootstrap_ci(values: np.ndarray, stat=np.mean, n_boot: int = 2000,
                  seed: int = 42, level: float = 95.0):
-    """Percentile bootstrap CI; `values` must be one value per participant."""
+    """Percentile bootstrap CI; `values` must be one value per respondent."""
     values = np.asarray(values, dtype=float)
     rng = np.random.default_rng(seed)
     idx = rng.integers(0, len(values), size=(n_boot, len(values)))
@@ -213,7 +205,10 @@ def bootstrap_ci(values: np.ndarray, stat=np.mean, n_boot: int = 2000,
 
 def bootstrap_ratio_ci(num: np.ndarray, den: np.ndarray, n_boot: int = 2000,
                        seed: int = 42, scale: float = 100.0):
-    """Bootstrap CI for a pooled rate scale * sum(num) / sum(den)."""
+    """Bootstrap CI for a pooled rate scale * sum(num) / sum(den).
+
+    For a share of respondents use den = 1 for everybody.
+    """
     num = np.asarray(num, dtype=float)
     den = np.asarray(den, dtype=float)
     rng = np.random.default_rng(seed)
@@ -236,38 +231,41 @@ def holm_adjust(pvalues):
     return adj
 
 
-def poisson_glm(X: np.ndarray, y: np.ndarray, offset: np.ndarray,
-                max_iter: int = 100, tol: float = 1e-10) -> dict:
-    """Poisson GLM (log link, offset) fitted by IRLS, with robust SEs.
+def logistic_glm(X: np.ndarray, y: np.ndarray,
+                 max_iter: int = 100, tol: float = 1e-10) -> dict:
+    """Logistic regression (logit link) fitted by IRLS, with robust SEs.
 
-    Standard errors are the HC1 sandwich estimator, which stays valid under
-    mild over-dispersion. Returns coefficients, SEs and Pearson dispersion.
+    Standard errors are the HC1 sandwich estimator, which stays valid when
+    the logit specification is only approximately right. Raises RuntimeError
+    when IRLS does not converge or a coefficient diverges (separation).
     """
     n, k = X.shape
     beta = np.zeros(k)
-    beta[0] = np.log(y.sum() / np.exp(offset).sum())  # intercept start
+    p0 = y.mean()
+    beta[0] = np.log(p0 / (1 - p0))  # intercept start
     for _ in range(max_iter):
-        mu = np.exp(X @ beta + offset)
-        z = X @ beta + (y - mu) / mu
-        new = np.linalg.solve(X.T @ (mu[:, None] * X), X.T @ (mu * z))
+        eta = X @ beta
+        mu = 1.0 / (1.0 + np.exp(-eta))
+        w = np.clip(mu * (1 - mu), 1e-10, None)
+        z = eta + (y - mu) / w
+        new = np.linalg.solve(X.T @ (w[:, None] * X), X.T @ (w * z))
         done = np.max(np.abs(new - beta)) < tol
         beta = new
         if done:
             break
     else:
-        raise RuntimeError("Poisson IRLS did not converge")
+        raise RuntimeError("Logistic IRLS did not converge")
+    if np.max(np.abs(beta)) > 30:
+        raise RuntimeError("Coefficient diverged (complete separation)")
 
-    mu = np.exp(X @ beta + offset)
-    bread = np.linalg.inv(X.T @ (mu[:, None] * X))
+    mu = 1.0 / (1.0 + np.exp(-(X @ beta)))
+    w = mu * (1 - mu)
+    bread = np.linalg.inv(X.T @ (w[:, None] * X))
     resid = y - mu
     meat = X.T @ ((resid ** 2)[:, None] * X)
     cov = (n / (n - k)) * bread @ meat @ bread
-    return {
-        "beta": beta,
-        "se": np.sqrt(np.diag(cov)),
-        "dispersion": float(np.sum(resid ** 2 / mu) / (n - k)),
-        "n": int(n),
-    }
+    return {"beta": beta, "se": np.sqrt(np.diag(cov)),
+            "n": int(n), "events": int(y.sum())}
 
 
 # ----------------------------------------------------------------------
@@ -276,12 +274,14 @@ def poisson_glm(X: np.ndarray, y: np.ndarray, offset: np.ndarray,
 def run_rq1(part: pd.DataFrame, cfg: dict, logger=None) -> pd.DataFrame:
     n_boot = cfg["reproducibility"]["n_bootstrap"]
     seed = cfg["reproducibility"]["random_seed"]
+    thr = cfg["analysis"]["frequent_threshold"]
+    ones = np.ones(len(part))
     rows = []
     for name, series, unit in (
-        ("X: mean daily viewing", part["X"], "min/day"),
-        ("P: Tuckman score", part["P"], "points"),
-        ("S: study-time viewing", part["S"], "share of days"),
-        ("B: bedtime viewing", part["B"], "share of days"),
+        ("X: daily social media time (code 1-3)", part["X"], "code 1-3"),
+        ("P: procrastination frequency (code 1-4)", part["P"], "code 1-4"),
+        ("S: use during study (code 1-4)", part["S"], "code 1-4"),
+        ("N: notification disruption (code 1-4)", part["N"], "code 1-4"),
     ):
         lo, hi = bootstrap_ci(series.to_numpy(), np.mean, n_boot, seed)
         rows.append({
@@ -289,16 +289,22 @@ def run_rq1(part: pd.DataFrame, cfg: dict, logger=None) -> pd.DataFrame:
             "Mean": series.mean(), "SD": series.std(ddof=1),
             "Median": series.median(), "CI95_Lower": lo, "CI95_Upper": hi,
         })
-    r, lo, hi = bootstrap_ratio_ci(part["L"], part["A"], n_boot, seed)
-    rows.append({
-        "Variable": "R: late-task rate (pooled)", "Unit": "%", "N": len(part),
-        "Mean": r, "SD": np.nan, "Median": np.nan,
-        "CI95_Lower": lo, "CI95_Upper": hi,
-    })
+    shares = (
+        ("X: more than 3 hours per day", (part["X"] == 3).astype(float)),
+        ("P: procrastinates often/always", (part["P"] >= thr).astype(float)),
+        ("R: frequent academic impact (Often/Always)", part["R"].astype(float)),
+    )
+    for name, flag in shares:
+        r, lo, hi = bootstrap_ratio_ci(flag.to_numpy(), ones, n_boot, seed)
+        rows.append({
+            "Variable": name, "Unit": "% of respondents", "N": len(part),
+            "Mean": r, "SD": np.nan, "Median": np.nan,
+            "CI95_Lower": lo, "CI95_Upper": hi,
+        })
     out = pd.DataFrame(rows)
     if logger:
-        logger.info("RQ1 descriptive estimates (participant level, "
-                    "bootstrap of participants):\n%s",
+        logger.info("RQ1 descriptive estimates (respondent level, "
+                    "bootstrap of respondents):\n%s",
                     out.round(2).to_string(index=False))
     return out
 
@@ -307,6 +313,7 @@ def run_rq1(part: pd.DataFrame, cfg: dict, logger=None) -> pd.DataFrame:
 # RQ2 - Spearman
 # ----------------------------------------------------------------------
 def run_rq2(part: pd.DataFrame, cfg: dict, logger=None) -> dict:
+    """One-sided Spearman correlation between X and P (tie-corrected)."""
     alt = cfg["analysis"]["spearman"].get("alternative", "greater")
     n_boot = cfg["reproducibility"]["n_bootstrap"]
     seed = cfg["reproducibility"]["random_seed"]
@@ -319,14 +326,14 @@ def run_rq2(part: pd.DataFrame, cfg: dict, logger=None) -> dict:
     rng = np.random.default_rng(seed)
     idx = rng.integers(0, len(x), size=(n_boot, len(x)))
     boot = np.array([stats.spearmanr(x[i], p[i])[0] for i in idx])
-    lo, hi = np.percentile(boot, [2.5, 97.5])
+    lo, hi = np.nanpercentile(boot, [2.5, 97.5])
 
     res = {"rho": float(rho), "p_value": float(pval), "n": int(len(x)),
            "ci_lower": float(lo), "ci_upper": float(hi),
            "alternative": alt}
     if logger:
         logger.info("RQ2: Spearman rho = %.3f, 95%% bootstrap CI [%.3f, %.3f], "
-                    "p = %.3g (alternative: %s), n = %d participants",
+                    "p = %.3g (alternative: %s), n = %d respondents",
                     rho, lo, hi, pval, alt, len(x))
         if pval < cfg["analysis"]["alpha"]:
             logger.info("RQ2 -> reject H0 at alpha=%.2f", cfg["analysis"]["alpha"])
@@ -336,15 +343,16 @@ def run_rq2(part: pd.DataFrame, cfg: dict, logger=None) -> dict:
 
 
 # ----------------------------------------------------------------------
-# RQ3 - count model
+# RQ3 - binary outcome model
 # ----------------------------------------------------------------------
 def _design(part: pd.DataFrame, covariates: list[str]):
-    cols = {"Intercept": np.ones(len(part)), "S": part["S"].to_numpy(),
-            "B": part["B"].to_numpy(), "X per 100 min": part["X"].to_numpy() / 100}
+    cols = {"Intercept": np.ones(len(part)), "S": part["S"].to_numpy(dtype=float),
+            "N": part["N"].to_numpy(dtype=float),
+            "X": part["X"].to_numpy(dtype=float)}
     for c in covariates:
         if c not in part.columns:
             continue
-        if part[c].dtype == object or str(part[c].dtype) in ("str", "category"):
+        if not pd.api.types.is_numeric_dtype(part[c]):
             dummies = pd.get_dummies(part[c], prefix=c, drop_first=True)
             for name in dummies.columns:
                 cols[name] = dummies[name].astype(float).to_numpy()
@@ -355,24 +363,25 @@ def _design(part: pd.DataFrame, covariates: list[str]):
 
 
 def run_rq3(part: pd.DataFrame, cfg: dict, logger=None,
-            covariates: list[str] | None = None) -> pd.DataFrame:
-    """Poisson GLM  log E(L) = log A + b0 + bS*S + bB*B + bX*X/100 (+ covariates).
+            covariates: list[str] | None = None, label: str | None = None) -> pd.DataFrame:
+    """Logistic model  logit P(R = 1) = b0 + bS*S + bN*N + bX*X (+ covariates).
 
-    One-sided Wald tests (H1: IRR > 1) for S and B with Holm correction.
+    R = 1 when academic impact is frequent (Often/Always). S, N (1-4) and X
+    (1-3) enter as ordinal codes, so each OR is per one-category step.
+    One-sided Wald tests (H1: OR > 1) for S and N with Holm correction.
     """
     covariates = covariates or []
-    d = part[part["A"] > 0].reset_index(drop=True)
+    d = part.reset_index(drop=True)
     X, names = _design(d, covariates)
     try:
-        fit = poisson_glm(X, d["L"].to_numpy(dtype=float),
-                          np.log(d["A"].to_numpy(dtype=float)))
-    except (np.linalg.LinAlgError, RuntimeError) as exc:
+        fit = logistic_glm(X, d["R"].to_numpy(dtype=float))
+    except (np.linalg.LinAlgError, RuntimeError, ValueError) as exc:
         if logger:
             logger.warning("RQ3 model could not be fitted (%s); the data are "
                            "too small or the predictors are degenerate.", exc)
-        empty = pd.DataFrame(columns=["Term", "IRR", "CI95_Lower", "CI95_Upper",
+        empty = pd.DataFrame(columns=["Term", "OR", "CI95_Lower", "CI95_Upper",
                                       "p_one_sided", "p_holm"])
-        empty.attrs.update(dispersion=np.nan, n=len(d))
+        empty.attrs.update(n=len(d), events=int(d["R"].sum()))
         return empty
 
     beta, se = fit["beta"], fit["se"]
@@ -383,109 +392,151 @@ def run_rq3(part: pd.DataFrame, cfg: dict, logger=None,
             continue
         rows.append({
             "Term": name,
-            "IRR": np.exp(beta[i]),
+            "OR": np.exp(beta[i]),
             "CI95_Lower": np.exp(beta[i] - 1.96 * se[i]),
             "CI95_Upper": np.exp(beta[i] + 1.96 * se[i]),
             "p_one_sided": float(stats.norm.sf(z[i])),
         })
     out = pd.DataFrame(rows)
-    primary = out["Term"].isin(["S", "B"])
+    primary = out["Term"].isin(["S", "N"])
     out["p_holm"] = np.nan
     out.loc[primary, "p_holm"] = holm_adjust(out.loc[primary, "p_one_sided"])
-    out.attrs["dispersion"] = fit["dispersion"]
     out.attrs["n"] = fit["n"]
+    out.attrs["events"] = fit["events"]
 
     if logger:
-        label = "with covariates " + str(covariates) if covariates else "primary"
-        logger.info("RQ3 Poisson model (%s), n = %d, Pearson dispersion = %.2f",
-                    label, fit["n"], fit["dispersion"])
-        if fit["dispersion"] > cfg["analysis"]["rq3_model"]["dispersion_warning"]:
-            logger.warning("Over-dispersion above threshold; robust SEs used, "
-                           "consider a negative binomial sensitivity check.")
+        label = label or ("with covariates " + str(covariates) if covariates else "primary")
+        logger.info("RQ3 logistic model (%s), n = %d, events = %d",
+                    label, fit["n"], fit["events"])
         logger.info("\n%s", out.round(4).to_string(index=False))
     return out
 
 
 # ----------------------------------------------------------------------
-# Descriptive viewing-pattern groups (RQ3 descriptive comparison)
+# Descriptive usage-pattern groups (RQ3 descriptive comparison)
 # ----------------------------------------------------------------------
-def viewing_pattern_groups(part: pd.DataFrame, cfg: dict) -> pd.DataFrame:
-    """Four groups by frequent study-time / bedtime viewing.
+def usage_pattern_groups(part: pd.DataFrame, cfg: dict) -> pd.DataFrame:
+    """Four groups by frequent study-time use (S) and frequent notification
+    disruption (N); frequent = Often or Always.
 
-    The protocol's reference group ("neither pattern") is empty in practice
-    when almost everyone views before bed at least once, so a participant is
-    labelled as a *frequent* viewer when the pattern occurs on at least
-    `descriptive_groups.threshold` of valid days. Descriptive only.
+    The reference group is "Neither": respondents with infrequent use during
+    study and infrequent notification disruption. Descriptive only.
     """
     thr = cfg["analysis"]["descriptive_groups"]["threshold"]
     n_boot = cfg["reproducibility"]["n_bootstrap"]
     seed = cfg["reproducibility"]["random_seed"]
     study = part["S"] >= thr
-    bed = part["B"] >= thr
+    notif = part["N"] >= thr
     labels = np.select(
-        [~study & ~bed, study & ~bed, ~study & bed, study & bed],
-        ["Neither (reference)", "Study-time only", "Bedtime only", "Both"],
+        [~study & ~notif, study & ~notif, ~study & notif, study & notif],
+        ["Neither (reference)", "Study-use only", "Notifications only", "Both"],
         default="",
     )
     rows = []
-    for g in ["Neither (reference)", "Study-time only", "Bedtime only", "Both"]:
+    for g in ["Neither (reference)", "Study-use only", "Notifications only", "Both"]:
         sub = part[labels == g]
         if len(sub) == 0:
             continue
-        r, lo, hi = bootstrap_ratio_ci(sub["L"], sub["A"], n_boot, seed)
+        r, lo, hi = bootstrap_ratio_ci(sub["R"], np.ones(len(sub)), n_boot, seed)
         rows.append({"Group": g, "N": len(sub),
                      "Mean_X": sub["X"].mean(), "Mean_P": sub["P"].mean(),
-                     "Late_rate_%": r, "CI95_Lower": lo, "CI95_Upper": hi})
+                     "Frequent_impact_%": r, "CI95_Lower": lo, "CI95_Upper": hi})
     return pd.DataFrame(rows)
 
 
 # ----------------------------------------------------------------------
-# Guardrail: proxy discrepancy
+# Guardrails: duplicate patterns and item consistency
 # ----------------------------------------------------------------------
-def proxy_discrepancy(part: pd.DataFrame, cfg: dict, logger=None) -> dict:
-    """Diary minutes vs device minutes (reported, not used to exclude)."""
-    if "screen_mean" not in part.columns:
-        return {}
-    diff = part["screen_mean"] - part["X"]
-    lo, hi = bootstrap_ci(diff.to_numpy(), np.mean,
-                          cfg["reproducibility"]["n_bootstrap"],
-                          cfg["reproducibility"]["random_seed"])
-    rho = stats.spearmanr(part["X"], part["screen_mean"])[0]
-    res = {"mean_diff_min": float(diff.mean()), "ci_lower": lo, "ci_upper": hi,
-           "spearman_diary_vs_device": float(rho),
-           "mean_ratio_device_to_diary":
-               float((part["screen_mean"] / part["X"]).mean())}
+def duplicate_pattern_check(clean: pd.DataFrame, part: pd.DataFrame,
+                            cfg: dict, logger=None) -> dict:
+    """Report exact duplicate response patterns and re-run RQ2 / RQ3 on the
+    unique patterns only (robustness check; nobody is removed from the
+    main analysis).
+
+    The file has no identifier, so identical rows cannot be told apart from
+    repeated submissions. A large duplicate share means the effective sample
+    may be smaller than the row count.
+    """
+    col = cfg["columns"]
+    key = required_columns(cfg)
+    dup = clean.duplicated(subset=key)
+    unique_ids = clean.loc[~dup, col["id"]]
+    uniq = part[part[col["id"]].isin(unique_ids)].reset_index(drop=True)
+
+    res = {
+        "rows": int(len(clean)),
+        "unique_patterns": int((~dup).sum()),
+        "duplicate_rows": int(dup.sum()),
+        "duplicate_share_pct": float(100 * dup.mean()),
+        "rq2_unique": run_rq2(uniq, cfg),
+        "rq3_unique": run_rq3(uniq, cfg),
+        "part_unique": uniq,
+    }
     if logger:
-        logger.info("Proxy discrepancy (device - diary), participant means: "
-                    "%.1f min/day [95%% CI %.1f, %.1f]; Spearman = %.2f",
-                    res["mean_diff_min"], lo, hi, rho)
+        r2 = res["rq2_unique"]
+        logger.info("Duplicate patterns: %d of %d rows repeat an earlier row "
+                    "(%.1f%%); %d unique patterns.",
+                    res["duplicate_rows"], res["rows"],
+                    res["duplicate_share_pct"], res["unique_patterns"])
+        logger.info("Robustness on unique patterns (n=%d): Spearman rho = %.3f "
+                    "[%.3f, %.3f]", len(uniq), r2["rho"], r2["ci_lower"], r2["ci_upper"])
+        logger.info("Robustness RQ3 on unique patterns:\n%s",
+                    res["rq3_unique"].round(4).to_string(index=False))
+    return res
+
+
+def consistency_checks(part: pd.DataFrame, cfg: dict, logger=None) -> dict:
+    """Agreement of the two study-time items (UsageDuringStudy and
+    CheckingDuringStudy). Both describe phone/social media use while
+    studying, so they should correlate clearly. Reported, not used to exclude."""
+    rho = stats.spearmanr(part["S"], part["C"])[0]
+    agree = float((part["S"] == part["C"]).mean() * 100)
+    within_one = float(((part["S"] - part["C"]).abs() <= 1).mean() * 100)
+    res = {"spearman_S_vs_C": float(rho), "exact_agreement_pct": agree,
+           "within_one_category_pct": within_one}
+    if logger:
+        logger.info("Consistency S vs C: Spearman = %.2f, same answer %.1f%%, "
+                    "within one category %.1f%%", rho, agree, within_one)
     return res
 
 
 # ----------------------------------------------------------------------
 # Assemble flat results table
 # ----------------------------------------------------------------------
-def results_table(rq1, rq2, rq3, rq3_cov, groups, proxy, completeness) -> pd.DataFrame:
+def results_table(rq1, rq2, rq3, rq3_cov, groups, dup, consistency,
+                  completeness) -> pd.DataFrame:
     rows = []
     for _, r in rq1.iterrows():
         rows.append(("RQ1", r["Variable"], r["Mean"], r["CI95_Lower"], r["CI95_Upper"], np.nan, r["Unit"]))
     rows.append(("RQ2", "Spearman rho (X vs P)", rq2["rho"], rq2["ci_lower"],
                  rq2["ci_upper"], rq2["p_value"], f"n={rq2['n']}"))
     for _, r in rq3.iterrows():
-        rows.append(("RQ3", f"IRR {r['Term']}", r["IRR"], r["CI95_Lower"],
+        rows.append(("RQ3", f"OR {r['Term']}", r["OR"], r["CI95_Lower"],
                      r["CI95_Upper"], r["p_holm"] if not np.isnan(r["p_holm"]) else r["p_one_sided"],
                      "Holm p" if not np.isnan(r["p_holm"]) else "one-sided p"))
     for _, r in rq3_cov.iterrows():
-        rows.append(("RQ3 sensitivity", f"IRR {r['Term']}", r["IRR"], r["CI95_Lower"],
-                     r["CI95_Upper"], r["p_one_sided"], "adjusted for age, gender"))
+        rows.append(("RQ3 sensitivity", f"OR {r['Term']}", r["OR"], r["CI95_Lower"],
+                     r["CI95_Upper"], r["p_one_sided"], "adjusted for age group, gender"))
     for _, r in groups.iterrows():
-        rows.append(("RQ3 descriptive", f"Late rate: {r['Group']}", r["Late_rate_%"],
+        rows.append(("RQ3 descriptive", f"Frequent impact: {r['Group']}", r["Frequent_impact_%"],
                      r["CI95_Lower"], r["CI95_Upper"], np.nan, f"n={int(r['N'])}, %"))
-    if proxy:
-        rows.append(("Guardrail", "Device minus diary (min/day)", proxy["mean_diff_min"],
-                     proxy["ci_lower"], proxy["ci_upper"], np.nan, "participant means"))
-    rows.append(("Guardrail", "Participants analysed", completeness["participants_analysed"],
-                 np.nan, np.nan, np.nan, f"excluded: {completeness['participants_excluded']}"))
+    if dup:
+        r2 = dup["rq2_unique"]
+        rows.append(("Guardrail", "Spearman rho on unique patterns", r2["rho"],
+                     r2["ci_lower"], r2["ci_upper"], r2["p_value"], f"n={r2['n']}"))
+        for _, r in dup["rq3_unique"].iterrows():
+            if r["Term"] in ("S", "N", "X"):
+                rows.append(("Guardrail", f"OR {r['Term']} on unique patterns", r["OR"],
+                             r["CI95_Lower"], r["CI95_Upper"], r["p_one_sided"],
+                             f"n={r2['n']}"))
+        rows.append(("Guardrail", "Duplicate response patterns (%)", dup["duplicate_share_pct"],
+                     np.nan, np.nan, np.nan, f"{dup['unique_patterns']} unique of {dup['rows']}"))
+    if consistency:
+        rows.append(("Guardrail", "Spearman S vs C (study-time items)",
+                     consistency["spearman_S_vs_C"], np.nan, np.nan, np.nan,
+                     "consistency check"))
+    rows.append(("Guardrail", "Respondents analysed", completeness["rows_analysed"],
+                 np.nan, np.nan, np.nan, f"excluded: {completeness['rows_excluded']}"))
     return pd.DataFrame(rows, columns=["Question", "Quantity", "Estimate",
                                        "CI95_Lower", "CI95_Upper", "p", "Note"])
 
@@ -493,63 +544,61 @@ def results_table(rq1, rq2, rq3, rq3_cov, groups, proxy, completeness) -> pd.Dat
 # ----------------------------------------------------------------------
 # Main
 # ----------------------------------------------------------------------
-def run_pipeline(diary_raw: pd.DataFrame, cfg: dict, logger=None) -> dict:
+def run_pipeline(survey_raw: pd.DataFrame, cfg: dict, logger=None) -> dict:
     """Run every step and return all intermediate and final tables."""
-    diary, report = validate_diary(diary_raw, cfg)
-    part = derive_participant_level(diary, cfg)
-    part = add_participant_covariates(part, diary, cfg)
-    part, completeness = apply_completeness_guardrail(part, cfg)
-    if len(part) < 4:
+    clean, report = validate_survey(survey_raw, cfg)
+    completeness = completeness_guardrail(report, cfg)
+    if len(clean) < 10:
         raise ValueError(
-            f"Only {len(part)} participant(s) have at least "
-            f"{cfg['observation']['min_valid_days']} valid diary days; "
-            "too few to fit the models. For the 2-day synthetic sample use "
-            "--min-valid-days 1.")
+            f"Only {len(clean)} valid respondent(s); too few to fit the models.")
+    part = derive_respondent_level(clean, cfg)
+    part = add_respondent_covariates(part, clean, cfg)
 
     if logger:
         logger.info("Validation report: %s", report)
         logger.info("Completeness guardrail: %s", completeness)
-        logger.info("Participant-level table: %d participants", len(part))
+        if not completeness["passed"]:
+            logger.warning("Completeness guardrail failed: only %.1f%% of rows "
+                           "are complete.", completeness["complete_share_pct"])
+        logger.info("Respondent-level table: %d respondents", len(part))
 
     rq1 = run_rq1(part, cfg, logger)
     rq2 = run_rq2(part, cfg, logger)
     rq3 = run_rq3(part, cfg, logger)
     rq3_cov = run_rq3(part, cfg, logger,
                       cfg["analysis"]["rq3_model"]["sensitivity_covariates"])
-    groups = viewing_pattern_groups(part, cfg)
-    proxy = proxy_discrepancy(part, cfg, logger)
+    groups = usage_pattern_groups(part, cfg)
+    dup = duplicate_pattern_check(clean, part, cfg, logger)
+    consistency = consistency_checks(part, cfg, logger)
     if logger:
-        logger.info("Descriptive viewing-pattern groups:\n%s",
+        logger.info("Descriptive usage-pattern groups:\n%s",
                     groups.round(2).to_string(index=False))
-    table = results_table(rq1, rq2, rq3, rq3_cov, groups, proxy, completeness)
-    return {"diary": diary, "validation": report, "participants": part,
+    table = results_table(rq1, rq2, rq3, rq3_cov, groups, dup, consistency,
+                          completeness)
+    return {"survey": clean, "validation": report, "respondents": part,
             "completeness": completeness, "rq1": rq1, "rq2": rq2,
             "rq3": rq3, "rq3_cov": rq3_cov, "groups": groups,
-            "proxy": proxy, "results": table}
+            "duplicates": dup, "consistency": consistency, "results": table}
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Analysis pipeline for the short-form video study.")
+    parser = argparse.ArgumentParser(description="Analysis pipeline for the social media / procrastination study.")
     parser.add_argument("--config", required=True, help="Path to config.yaml")
-    parser.add_argument("--input", required=True, help="Path to diary CSV")
-    parser.add_argument("--min-valid-days", type=int, default=None,
-                        help="Override observation.min_valid_days (use 1 for the 2-day synthetic sample)")
+    parser.add_argument("--input", required=True, help="Path to survey CSV")
     parser.add_argument("--save", action="store_true",
-                        help="Write participant-level and results tables to data/processed/")
+                        help="Write respondent-level and results tables to data/processed/")
     args = parser.parse_args()
 
     cfg = load_config(args.config)
-    if args.min_valid_days is not None:
-        cfg["observation"]["min_valid_days"] = args.min_valid_days
     root = Path(args.config).resolve().parent.parent
     logger = setup_logging(root / cfg["reproducibility"].get("log_file", "results/run.log"))
     logger.info("Config: %s | input: %s", args.config, args.input)
 
-    diary_raw = pd.read_csv(args.input)
-    out = run_pipeline(diary_raw, cfg, logger)
+    survey_raw = pd.read_csv(args.input)
+    out = run_pipeline(survey_raw, cfg, logger)
 
     if args.save:
-        for key, name in (("participants", "participant_table"),
+        for key, name in (("respondents", "participant_table"),
                           ("results", "results_table")):
             path = root / cfg["output"][name]
             path.parent.mkdir(parents=True, exist_ok=True)

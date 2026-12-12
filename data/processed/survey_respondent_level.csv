@@ -1,0 +1,1493 @@
+respondent_id,X,P,S,N,Y,C,R,AgeGroup,Gender,MostUsedPlatform
+R0001,1,2,1,2,3,2,1,25–34,Female,Instagram
+R0002,2,2,2,2,3,3,1,18–24,Female,Facebook
+R0003,1,4,4,3,4,3,1,18–24,Male,Facebook
+R0004,2,2,2,2,2,3,0,18–24,Female,TikTok
+R0005,3,3,3,2,3,3,1,18–24,Female,YouTube
+R0006,1,2,4,1,1,3,0,Below 18,Female,TikTok
+R0007,2,3,3,3,2,3,0,18–24,Male,Facebook
+R0008,3,4,4,3,3,4,1,18–24,Male,Facebook
+R0009,2,2,3,2,2,1,0,18–24,Female,Facebook
+R0010,2,3,2,2,2,2,0,18–24,Male,Facebook
+R0011,3,4,3,3,2,4,0,18–24,Female,Facebook
+R0012,3,4,4,2,3,4,1,Below 18,Male,Instagram
+R0013,2,3,3,3,2,3,0,18–24,Male,Facebook
+R0014,3,4,3,3,3,3,1,18–24,Female,Facebook
+R0015,3,2,2,4,4,3,1,Below 18,Male,Facebook
+R0016,1,1,1,1,2,1,0,Below 18,Male,Snapchat
+R0017,3,3,4,3,4,4,1,25–34,Male,Facebook
+R0018,3,2,3,3,4,4,1,25–34,Female,Twitter
+R0019,3,3,3,4,1,2,0,18–24,Female,Facebook
+R0020,2,3,4,4,4,4,1,18–24,Male,Facebook
+R0021,3,1,2,1,1,2,0,25–34,Female,Facebook
+R0022,2,2,3,2,2,2,0,18–24,Male,TikTok
+R0023,1,2,2,2,1,2,0,Below 18,Female,Instagram
+R0024,3,4,4,4,3,4,1,Below 18,Female,TikTok
+R0025,2,4,4,3,3,3,1,18–24,Male,YouTube
+R0026,2,2,2,2,2,2,0,18–24,Female,LinkedIn
+R0027,2,4,3,4,3,4,1,18–24,Female,Instagram
+R0028,2,2,2,2,2,1,0,25–34,Female,YouTube
+R0029,1,3,1,3,4,1,1,Below 18,Female,YouTube
+R0030,1,2,1,3,2,1,0,25–34,Female,Facebook
+R0031,3,3,3,3,3,3,1,18–24,Male,Facebook
+R0032,3,3,3,3,3,3,1,18–24,Female,Facebook
+R0033,3,3,3,4,4,3,1,18–24,Male,Facebook
+R0034,3,3,3,2,2,2,0,Below 18,Male,Instagram
+R0035,3,2,3,3,4,4,1,25–34,Female,Twitter
+R0036,3,2,2,1,1,1,0,18–24,Female,Facebook
+R0037,2,3,1,3,3,3,1,18–24,Male,Facebook
+R0038,3,3,2,3,3,2,1,18–24,Male,Twitter
+R0039,3,3,2,2,2,2,0,18–24,Male,YouTube
+R0040,3,2,3,2,2,2,0,18–24,Male,Facebook
+R0041,3,3,2,2,3,2,1,18–24,Female,Facebook
+R0042,3,2,2,3,3,3,1,18–24,Male,Facebook
+R0043,2,4,3,2,3,3,1,18–24,Male,Facebook
+R0044,2,2,1,2,1,1,0,18–24,Male,Facebook
+R0045,3,3,3,3,4,3,1,18–24,Female,Facebook
+R0046,1,1,1,2,2,2,0,25–34,Female,Facebook
+R0047,1,3,2,3,3,1,1,18–24,Female,YouTube
+R0048,3,3,3,3,3,3,1,18–24,Male,Facebook
+R0049,3,3,2,4,3,4,1,18–24,Male,Facebook
+R0050,1,1,1,1,1,1,0,Below 18,Male,Twitter
+R0051,1,1,1,1,1,1,0,18–24,Male,Facebook
+R0052,3,3,3,3,3,3,1,18–24,Female,Facebook
+R0053,2,3,2,2,2,2,0,18–24,Male,Facebook
+R0054,3,1,2,1,2,2,0,18–24,Male,Facebook
+R0055,2,2,2,1,1,1,0,25–34,Male,LinkedIn
+R0056,3,4,4,4,4,4,1,18–24,Male,Facebook
+R0057,3,4,4,4,3,4,1,18–24,Male,YouTube
+R0058,2,2,1,2,2,2,0,18–24,Female,Instagram
+R0059,3,4,4,4,4,4,1,Below 18,Male,Others
+R0060,3,3,3,2,2,3,0,18–24,Female,TikTok
+R0061,2,3,4,3,3,3,1,18–24,Male,Snapchat
+R0062,1,4,4,3,3,4,1,25–34,Male,YouTube
+R0063,3,4,4,2,4,4,1,18–24,Male,Facebook
+R0064,3,2,3,2,1,1,0,18–24,Female,Facebook
+R0065,2,2,2,1,3,2,1,18–24,Male,LinkedIn
+R0066,2,4,4,3,4,3,1,25–34,Female,YouTube
+R0067,2,3,4,3,3,3,1,18–24,Female,Facebook
+R0068,2,3,3,4,4,3,1,Below 18,Female,Instagram
+R0069,3,3,2,3,2,3,0,25–34,Male,Facebook
+R0070,3,2,3,2,1,1,0,18–24,Female,Facebook
+R0071,1,1,1,2,2,2,0,18–24,Female,Instagram
+R0072,1,1,2,3,4,2,1,25–34,Male,Facebook
+R0073,3,3,3,2,2,2,0,Below 18,Male,Instagram
+R0074,3,2,2,2,1,2,0,25–34,Female,Others
+R0075,2,2,2,2,2,2,0,25–34,Female,Twitter
+R0076,1,1,2,1,1,1,0,25–34,Male,Facebook
+R0077,3,4,4,3,4,4,1,Below 18,Male,YouTube
+R0078,2,2,1,2,1,1,0,18–24,Male,Facebook
+R0079,2,2,2,2,1,2,0,25–34,Female,YouTube
+R0080,1,1,1,2,1,2,0,18–24,Female,Instagram
+R0081,2,2,3,2,1,3,0,18–24,Female,Facebook
+R0082,3,3,3,3,3,3,1,18–24,Male,Facebook
+R0084,3,3,3,4,3,4,1,18–24,Male,Snapchat
+R0085,2,4,3,3,4,4,1,18–24,Female,YouTube
+R0086,2,4,3,3,2,3,0,18–24,Female,Facebook
+R0087,3,2,3,3,2,2,0,18–24,Other,LinkedIn
+R0088,3,3,3,3,3,3,1,18–24,Female,LinkedIn
+R0089,3,3,4,3,3,3,1,25–34,Male,Facebook
+R0090,2,2,2,2,2,2,0,25–34,Female,Snapchat
+R0091,2,3,2,2,2,2,0,18–24,Male,Instagram
+R0092,2,3,3,3,4,2,1,18–24,Male,Instagram
+R0093,2,4,4,1,2,2,0,25–34,Female,YouTube
+R0094,2,2,3,2,3,1,1,25–34,Male,Snapchat
+R0095,2,2,3,2,2,1,0,18–24,Female,Facebook
+R0096,2,2,1,2,1,1,0,18–24,Male,Facebook
+R0097,1,3,2,3,3,1,1,18–24,Female,YouTube
+R0098,2,1,1,4,1,1,0,18–24,Male,Facebook
+R0099,2,3,3,3,4,2,1,18–24,Male,YouTube
+R0100,2,1,1,4,1,3,0,18–24,Male,Facebook
+R0101,2,1,2,1,2,1,0,25–34,Male,Twitter
+R0102,3,3,3,3,4,3,1,18–24,Female,Facebook
+R0103,3,4,4,3,3,4,1,18–24,Male,Facebook
+R0104,3,3,4,4,3,4,1,18–24,Male,Facebook
+R0105,1,4,4,3,4,3,1,18–24,Male,Facebook
+R0106,3,3,3,4,4,3,1,18–24,Female,Instagram
+R0107,2,4,3,3,2,3,0,18–24,Female,Facebook
+R0108,3,4,4,4,3,4,1,18–24,Male,Facebook
+R0109,2,1,1,4,1,1,0,18–24,Male,Facebook
+R0110,3,2,2,4,4,3,1,Below 18,Male,Facebook
+R0111,3,2,2,4,3,3,1,Below 18,Other,TikTok
+R0112,3,4,3,3,4,4,1,18–24,Male,Instagram
+R0113,3,3,3,4,4,3,1,18–24,Female,TikTok
+R0114,3,4,4,4,3,4,1,Below 18,Male,Facebook
+R0115,3,3,2,2,2,2,0,18–24,Male,Facebook
+R0116,2,2,2,3,2,2,0,18–24,Male,YouTube
+R0117,2,4,2,4,3,4,1,25–34,Male,Facebook
+R0118,2,3,4,4,4,4,1,18–24,Male,Facebook
+R0119,3,4,3,3,2,4,0,18–24,Female,Facebook
+R0120,3,4,4,4,3,4,1,Below 18,Female,TikTok
+R0121,3,2,2,3,2,2,0,18–24,Female,YouTube
+R0122,3,3,3,3,3,3,1,18–24,Male,TikTok
+R0123,3,2,2,2,1,2,0,25–34,Female,Others
+R0124,1,2,2,1,2,2,0,18–24,Male,YouTube
+R0125,3,3,3,3,3,4,1,18–24,Female,Instagram
+R0126,1,2,4,1,1,3,0,Below 18,Female,TikTok
+R0127,2,1,3,1,3,1,1,18–24,Female,Instagram
+R0128,2,2,2,2,2,1,0,25–34,Female,YouTube
+R0129,1,3,2,2,3,1,1,Below 18,Male,Facebook
+R0130,2,2,2,2,2,2,0,18–24,Female,LinkedIn
+R0131,3,2,3,2,1,2,0,18–24,Male,Facebook
+R0132,2,2,2,2,2,3,0,18–24,Female,TikTok
+R0133,3,3,3,3,3,3,1,Below 18,Male,TikTok
+R0134,3,3,3,3,3,3,1,Below 18,Male,TikTok
+R0135,3,4,4,4,4,4,1,18–24,Male,Facebook
+R0136,1,1,3,4,2,1,0,18–24,Male,YouTube
+R0137,2,2,2,2,2,2,0,Below 18,Female,Facebook
+R0138,3,1,2,3,3,1,1,18–24,Other,Instagram
+R0139,2,2,2,2,2,1,0,25–34,Male,Facebook
+R0140,3,2,2,2,3,2,1,18–24,Male,Facebook
+R0141,3,3,3,3,3,3,1,18–24,Female,Facebook
+R0142,3,4,4,4,3,4,1,18–24,Male,Facebook
+R0143,3,3,2,2,2,2,0,18–24,Male,Facebook
+R0144,3,3,3,3,2,3,0,18–24,Male,Facebook
+R0145,2,2,2,2,3,3,1,18–24,Female,Facebook
+R0146,1,2,4,4,2,4,0,25–34,Female,Facebook
+R0147,2,2,2,2,2,2,0,25–34,Female,TikTok
+R0148,2,3,3,4,2,2,0,18–24,Male,Instagram
+R0149,1,2,2,2,2,1,0,18–24,Male,Facebook
+R0150,3,3,3,2,3,3,1,18–24,Female,YouTube
+R0151,2,2,3,2,3,2,1,25–34,Male,Facebook
+R0152,1,3,1,3,3,3,1,25–34,Male,YouTube
+R0153,3,3,3,4,4,3,1,18–24,Male,Facebook
+R0154,3,3,3,3,2,3,0,18–24,Male,Facebook
+R0155,1,2,2,2,2,2,0,18–24,Female,Facebook
+R0156,3,2,4,4,3,4,1,Below 18,Female,TikTok
+R0157,3,4,3,3,4,4,1,18–24,Male,Instagram
+R0158,3,4,4,4,4,4,1,25–34,Male,Others
+R0159,3,2,3,3,3,2,1,25–34,Female,Facebook
+R0160,3,4,4,3,4,4,1,Below 18,Male,YouTube
+R0161,2,2,2,2,1,2,0,18–24,Female,TikTok
+R0162,1,1,1,1,1,1,0,25–34,Other,Facebook
+R0163,3,3,3,3,3,4,1,18–24,Female,Facebook
+R0164,3,3,3,3,4,4,1,18–24,Male,Facebook
+R0165,2,4,4,3,1,4,0,18–24,Female,Facebook
+R0166,3,2,3,2,1,1,0,18–24,Female,Facebook
+R0167,3,1,2,4,1,1,0,18–24,Male,Facebook
+R0168,3,3,4,3,1,3,0,18–24,Male,Facebook
+R0169,1,1,3,4,2,1,0,18–24,Male,YouTube
+R0170,2,2,2,2,3,3,1,18–24,Female,Facebook
+R0171,3,3,3,4,3,3,1,18–24,Male,Facebook
+R0172,2,3,4,3,3,3,1,18–24,Male,Snapchat
+R0173,3,2,1,3,1,2,0,18–24,Male,Facebook
+R0174,1,2,2,2,1,2,0,Below 18,Female,Instagram
+R0175,3,2,2,2,2,1,0,18–24,Male,Instagram
+R0176,3,3,3,2,2,3,0,18–24,Female,Snapchat
+R0177,2,3,3,3,4,2,1,18–24,Male,YouTube
+R0178,3,3,4,3,4,3,1,25–34,Male,LinkedIn
+R0179,3,2,4,1,2,3,0,18–24,Male,Facebook
+R0180,2,2,2,2,2,2,0,18–24,Female,Facebook
+R0181,1,2,1,2,2,2,0,18–24,Male,Instagram
+R0182,2,2,1,2,2,2,0,25–34,Female,Twitter
+R0183,2,2,1,2,1,2,0,18–24,Male,Facebook
+R0184,2,2,2,2,2,2,0,25–34,Female,Twitter
+R0185,3,3,3,3,3,4,1,18–24,Female,Instagram
+R0186,2,3,3,3,4,2,1,18–24,Male,YouTube
+R0187,2,2,2,2,2,2,0,Below 18,Female,Others
+R0188,3,2,3,2,1,1,0,18–24,Female,Facebook
+R0189,2,1,2,2,2,1,0,18–24,Female,Instagram
+R0190,2,2,2,2,2,1,0,18–24,Male,Facebook
+R0191,3,3,3,3,2,2,0,18–24,Female,Facebook
+R0192,2,2,1,3,2,2,0,18–24,Female,Facebook
+R0193,2,2,2,2,1,2,0,18–24,Female,TikTok
+R0194,1,3,2,3,3,1,1,18–24,Female,YouTube
+R0196,3,2,2,3,1,2,0,18–24,Male,Facebook
+R0197,3,3,2,3,2,2,0,25–34,Male,Facebook
+R0198,2,3,3,3,2,3,0,18–24,Male,Facebook
+R0199,3,3,3,3,4,4,1,18–24,Male,Facebook
+R0200,2,2,2,2,3,1,1,18–24,Female,Facebook
+R0201,3,4,4,4,3,3,1,18–24,Male,TikTok
+R0202,3,3,3,3,4,4,1,18–24,Male,Facebook
+R0203,1,1,1,3,2,2,0,18–24,Male,Facebook
+R0204,3,4,4,4,4,4,1,18–24,Female,Facebook
+R0205,2,2,2,2,1,2,0,18–24,Female,TikTok
+R0206,1,1,1,1,1,1,0,18–24,Male,YouTube
+R0207,3,3,3,4,1,2,0,18–24,Female,Facebook
+R0209,3,4,4,4,4,4,1,18–24,Male,Facebook
+R0210,2,2,3,3,2,2,0,25–34,Female,Others
+R0211,2,2,3,2,2,3,0,18–24,Female,Snapchat
+R0212,3,4,3,3,3,3,1,18–24,Male,Facebook
+R0213,1,3,2,3,3,1,1,18–24,Female,YouTube
+R0214,2,2,3,3,2,3,0,25–34,Male,Instagram
+R0215,3,3,2,2,2,2,0,18–24,Male,Facebook
+R0216,3,3,2,4,4,4,1,18–24,Male,Facebook
+R0217,1,3,1,3,4,1,1,Below 18,Female,YouTube
+R0218,3,2,3,2,2,2,0,18–24,Male,Facebook
+R0219,3,3,2,3,3,2,1,18–24,Male,Twitter
+R0220,3,2,3,4,3,2,1,18–24,Female,TikTok
+R0221,1,1,2,2,1,1,0,Below 18,Male,Twitter
+R0222,3,3,3,3,3,3,1,18–24,Male,TikTok
+R0223,3,2,3,4,3,2,1,18–24,Female,TikTok
+R0224,2,2,2,2,1,2,0,25–34,Female,YouTube
+R0225,3,4,4,3,4,4,1,Below 18,Male,YouTube
+R0226,3,4,4,3,3,3,1,Below 18,Other,Facebook
+R0227,3,3,3,4,3,4,1,25–34,Male,Others
+R0228,3,3,3,4,4,3,1,18–24,Female,TikTok
+R0229,3,2,2,2,2,1,0,18–24,Male,Instagram
+R0230,3,3,3,3,3,3,1,18–24,Male,Facebook
+R0231,3,3,4,4,4,4,1,Below 18,Female,TikTok
+R0232,3,3,3,3,3,3,1,18–24,Female,LinkedIn
+R0233,2,4,3,3,3,4,1,18–24,Male,LinkedIn
+R0234,1,3,2,3,3,1,1,18–24,Female,YouTube
+R0235,3,2,2,3,2,2,0,18–24,Female,YouTube
+R0236,3,2,2,3,3,3,1,18–24,Male,Facebook
+R0237,3,3,3,4,3,2,1,18–24,Male,Facebook
+R0238,2,4,4,4,3,4,1,18–24,Female,YouTube
+R0239,3,1,2,1,3,1,1,18–24,Female,Facebook
+R0240,3,2,3,2,2,2,0,18–24,Male,Facebook
+R0241,1,3,2,1,2,3,0,18–24,Male,Snapchat
+R0242,3,4,4,3,4,4,1,18–24,Male,Facebook
+R0243,2,2,3,2,3,2,1,25–34,Male,Facebook
+R0244,1,2,1,2,2,2,0,18–24,Male,Instagram
+R0245,2,3,4,4,4,4,1,18–24,Male,Facebook
+R0246,1,3,1,3,3,3,1,25–34,Male,YouTube
+R0247,3,3,3,3,3,3,1,18–24,Female,Facebook
+R0248,3,2,4,4,3,4,1,Below 18,Female,TikTok
+R0249,3,1,4,1,1,1,0,25–34,Male,Facebook
+R0250,2,2,2,2,2,2,0,Below 18,Female,Facebook
+R0251,3,4,4,4,3,4,1,18–24,Male,Facebook
+R0252,3,4,4,4,4,4,1,18–24,Female,Facebook
+R0253,3,1,1,2,3,1,1,18–24,Male,Facebook
+R0254,3,3,2,4,1,3,0,18–24,Female,Instagram
+R0255,2,4,4,3,3,3,1,18–24,Male,YouTube
+R0256,2,3,3,4,3,3,1,Below 18,Male,YouTube
+R0257,3,3,3,3,3,3,1,18–24,Male,Facebook
+R0258,1,1,1,2,3,3,1,25–34,Male,Facebook
+R0259,3,3,4,3,3,3,1,18–24,Male,Facebook
+R0260,3,4,4,4,4,4,1,18–24,Female,YouTube
+R0261,1,4,4,3,3,4,1,25–34,Male,YouTube
+R0262,2,4,2,4,3,4,1,25–34,Male,Facebook
+R0263,2,2,1,2,2,2,0,18–24,Male,Facebook
+R0264,3,4,4,4,4,4,1,18–24,Female,Facebook
+R0265,3,4,4,4,4,4,1,18–24,Female,Facebook
+R0266,3,2,3,3,2,1,0,18–24,Male,Facebook
+R0267,3,3,3,3,2,3,0,18–24,Male,Facebook
+R0268,1,2,4,1,1,3,0,Below 18,Female,TikTok
+R0269,3,3,2,2,3,2,1,18–24,Female,Facebook
+R0270,1,1,1,1,2,1,0,Below 18,Male,Snapchat
+R0271,3,3,2,1,3,2,1,25–34,Female,YouTube
+R0272,3,4,3,3,3,3,1,18–24,Female,Facebook
+R0273,2,1,2,2,2,1,0,25–34,Female,Facebook
+R0274,3,4,4,2,3,4,1,Below 18,Female,Instagram
+R0275,3,2,3,3,2,2,0,18–24,Other,LinkedIn
+R0276,3,3,3,3,2,3,0,18–24,Male,Facebook
+R0277,3,1,4,1,1,1,0,25–34,Male,Facebook
+R0278,3,3,4,2,2,3,0,18–24,Female,Facebook
+R0279,2,2,2,1,2,1,0,Below 18,Male,YouTube
+R0280,3,4,4,2,3,4,1,Below 18,Male,Instagram
+R0281,1,2,1,2,2,2,0,18–24,Male,Instagram
+R0282,2,3,3,2,3,2,1,25–34,Female,YouTube
+R0283,2,2,2,2,2,1,0,25–34,Female,YouTube
+R0284,1,4,3,4,3,2,1,18–24,Male,Facebook
+R0285,3,1,4,1,1,1,0,25–34,Male,Facebook
+R0286,1,3,1,3,2,3,0,25–34,Female,Instagram
+R0287,3,3,2,1,2,2,0,18–24,Male,Facebook
+R0288,3,2,2,4,3,3,1,Below 18,Other,TikTok
+R0289,1,1,3,3,2,2,0,Below 18,Female,TikTok
+R0290,3,4,3,3,4,4,1,18–24,Male,Instagram
+R0291,3,3,2,2,2,2,0,18–24,Male,Facebook
+R0292,2,2,2,1,2,2,0,25–34,Male,Facebook
+R0293,1,2,2,1,2,2,0,18–24,Male,YouTube
+R0294,1,2,1,2,3,2,1,25–34,Female,Instagram
+R0295,2,1,2,1,2,1,0,25–34,Male,Twitter
+R0296,1,1,1,1,1,1,0,25–34,Female,Facebook
+R0297,3,3,3,3,3,3,1,18–24,Female,LinkedIn
+R0298,2,2,2,1,2,1,0,Below 18,Male,YouTube
+R0299,3,4,3,3,4,4,1,18–24,Male,Instagram
+R0300,3,3,3,3,3,3,1,18–24,Male,Facebook
+R0301,2,3,4,3,3,3,1,18–24,Female,Facebook
+R0302,3,2,3,3,2,2,0,18–24,Other,LinkedIn
+R0303,3,2,2,3,3,3,1,18–24,Male,Facebook
+R0304,3,2,2,2,2,2,0,18–24,Female,TikTok
+R0305,3,3,2,2,2,2,0,18–24,Male,Facebook
+R0306,3,4,4,4,3,3,1,25–34,Male,YouTube
+R0307,3,2,2,4,3,3,1,Below 18,Other,TikTok
+R0308,3,2,2,3,2,2,0,25–34,Male,Facebook
+R0309,3,3,3,3,3,3,1,18–24,Male,Facebook
+R0310,2,2,2,2,3,1,1,18–24,Female,Facebook
+R0311,2,2,3,2,3,2,1,18–24,Female,Facebook
+R0312,3,3,3,3,3,3,1,18–24,Male,Facebook
+R0313,3,3,3,3,2,3,0,18–24,Male,Facebook
+R0314,3,2,3,3,2,2,0,18–24,Other,LinkedIn
+R0315,3,4,4,4,3,4,1,Below 18,Male,Facebook
+R0316,1,2,1,2,1,2,0,Below 18,Female,Facebook
+R0317,2,4,4,3,4,3,1,25–34,Female,YouTube
+R0318,3,4,3,3,3,3,1,18–24,Male,Facebook
+R0319,2,2,2,2,2,1,0,25–34,Male,Facebook
+R0320,3,4,2,4,1,3,0,18–24,Female,YouTube
+R0321,3,4,2,3,3,2,1,25–34,Male,Facebook
+R0322,3,4,4,2,4,4,1,18–24,Male,Facebook
+R0323,1,1,1,2,2,2,0,18–24,Female,Instagram
+R0324,2,2,2,2,2,1,0,18–24,Male,Facebook
+R0325,3,3,4,3,3,3,1,25–34,Male,Facebook
+R0326,3,3,4,3,3,3,1,Below 18,Female,YouTube
+R0327,3,2,2,2,2,2,0,18–24,Male,Facebook
+R0328,2,2,2,1,2,2,0,25–34,Male,Others
+R0329,3,2,4,4,3,4,1,Below 18,Female,TikTok
+R0330,3,3,3,1,3,3,1,18–24,Male,Facebook
+R0331,3,2,3,2,1,2,0,18–24,Male,YouTube
+R0332,3,3,3,3,2,3,0,18–24,Male,Facebook
+R0333,3,2,2,3,3,2,1,18–24,Female,Instagram
+R0334,3,2,4,1,2,3,0,18–24,Male,Facebook
+R0335,3,3,3,4,4,3,1,18–24,Female,TikTok
+R0336,1,1,3,3,3,2,1,Below 18,Female,LinkedIn
+R0337,2,2,3,1,2,3,0,18–24,Male,Facebook
+R0338,3,3,4,3,1,3,0,18–24,Male,Facebook
+R0339,2,2,2,2,2,3,0,18–24,Female,TikTok
+R0340,2,1,2,3,1,1,0,25–34,Male,LinkedIn
+R0341,2,2,3,2,3,1,1,25–34,Male,Snapchat
+R0342,2,2,2,2,1,2,0,25–34,Female,YouTube
+R0343,3,2,2,2,3,2,1,25–34,Female,Instagram
+R0344,3,2,2,3,1,2,0,18–24,Male,Facebook
+R0345,1,1,2,1,1,1,0,25–34,Male,Facebook
+R0346,1,2,2,4,3,2,1,25–34,Male,Facebook
+R0347,2,4,4,3,3,3,1,18–24,Male,YouTube
+R0348,3,3,3,3,4,3,1,18–24,Female,Facebook
+R0349,2,2,3,2,2,3,0,18–24,Female,Snapchat
+R0350,3,2,3,2,1,2,0,18–24,Male,YouTube
+R0351,2,2,2,2,2,2,0,25–34,Female,TikTok
+R0352,2,3,3,4,2,2,0,18–24,Male,Instagram
+R0353,3,2,2,2,2,1,0,18–24,Male,Instagram
+R0354,3,2,4,1,2,3,0,18–24,Male,Facebook
+R0355,1,2,4,1,1,3,0,Below 18,Female,TikTok
+R0356,3,2,2,2,3,2,1,18–24,Male,Facebook
+R0357,2,2,1,2,2,2,0,18–24,Female,Instagram
+R0358,3,1,2,1,1,2,0,25–34,Female,Facebook
+R0359,1,2,2,1,2,2,0,18–24,Male,YouTube
+R0360,2,1,2,1,2,1,0,18–24,Male,Facebook
+R0361,2,4,2,3,3,4,1,18–24,Female,YouTube
+R0362,2,3,4,4,4,4,1,18–24,Male,Facebook
+R0363,3,4,4,4,4,4,1,18–24,Male,Facebook
+R0364,2,2,2,3,2,3,0,25–34,Male,Facebook
+R0365,3,2,2,2,2,1,0,18–24,Male,Instagram
+R0366,2,2,3,2,1,3,0,18–24,Female,Instagram
+R0367,3,4,4,4,3,4,1,25–34,Female,Facebook
+R0368,1,2,2,1,2,2,0,18–24,Male,YouTube
+R0369,3,4,4,3,3,3,1,Below 18,Other,Facebook
+R0370,2,2,2,2,2,2,0,18–24,Female,LinkedIn
+R0371,3,1,4,1,1,1,0,25–34,Male,Facebook
+R0372,3,2,2,3,2,2,0,18–24,Female,YouTube
+R0373,1,2,2,1,2,2,0,25–34,Female,YouTube
+R0374,1,1,3,3,3,2,1,Below 18,Female,LinkedIn
+R0375,3,4,4,4,3,4,1,18–24,Male,YouTube
+R0376,3,2,2,2,3,3,1,18–24,Female,TikTok
+R0377,2,2,1,2,1,1,0,18–24,Male,Facebook
+R0378,3,4,4,4,4,4,1,18–24,Male,YouTube
+R0379,1,2,2,2,2,1,0,18–24,Female,YouTube
+R0380,3,4,4,4,3,4,1,Below 18,Male,Facebook
+R0381,3,2,2,2,2,2,0,18–24,Male,Facebook
+R0382,2,2,2,2,2,2,0,18–24,Female,Facebook
+R0383,2,3,2,4,4,4,1,Below 18,Female,Instagram
+R0384,2,1,1,2,2,2,0,18–24,Male,TikTok
+R0385,3,2,2,3,2,2,0,18–24,Female,YouTube
+R0386,3,4,4,4,4,4,1,25–34,Male,Others
+R0387,2,2,2,1,2,2,0,25–34,Male,Facebook
+R0388,1,1,1,2,2,2,0,25–34,Female,Facebook
+R0389,3,4,4,3,3,3,1,Below 18,Other,Facebook
+R0390,3,2,2,4,3,3,1,Below 18,Other,TikTok
+R0391,2,2,2,2,3,1,1,18–24,Female,Facebook
+R0392,3,3,3,2,3,1,1,18–24,Female,YouTube
+R0393,3,3,2,2,2,2,0,18–24,Male,YouTube
+R0394,2,4,3,3,4,4,1,18–24,Female,YouTube
+R0395,2,1,1,2,1,1,0,25–34,Female,LinkedIn
+R0396,2,2,3,2,3,2,1,18–24,Female,Facebook
+R0397,2,4,4,4,3,4,1,18–24,Female,YouTube
+R0398,2,2,2,2,2,2,0,18–24,Female,Facebook
+R0399,2,1,3,1,3,1,1,18–24,Female,Instagram
+R0400,3,3,2,4,2,3,0,18–24,Male,Facebook
+R0401,2,2,2,3,2,2,0,18–24,Male,Facebook
+R0402,1,2,1,3,2,1,0,25–34,Female,Facebook
+R0403,2,2,2,2,2,2,0,25–34,Female,Twitter
+R0404,2,1,2,2,2,1,0,25–34,Male,Facebook
+R0405,2,4,2,4,3,2,1,18–24,Male,Facebook
+R0406,2,3,2,2,2,2,0,18–24,Male,Facebook
+R0407,2,2,2,2,2,1,0,25–34,Male,Facebook
+R0408,2,3,2,2,2,2,0,18–24,Male,Instagram
+R0409,1,2,2,4,3,2,1,25–34,Male,Facebook
+R0410,3,3,2,4,4,3,1,18–24,Male,Facebook
+R0411,2,1,3,1,4,2,1,Below 18,Male,YouTube
+R0412,3,3,3,1,3,3,1,18–24,Male,Facebook
+R0413,1,1,1,1,1,1,0,Below 18,Female,Facebook
+R0414,3,2,3,2,1,2,0,18–24,Male,YouTube
+R0415,2,4,3,3,3,4,1,18–24,Female,Facebook
+R0416,2,2,2,2,1,2,0,18–24,Female,TikTok
+R0417,1,4,2,1,3,3,1,Below 18,Male,Facebook
+R0418,3,2,2,3,1,2,0,18–24,Male,Facebook
+R0419,3,2,2,1,1,1,0,18–24,Female,Facebook
+R0420,3,3,3,4,4,4,1,Below 18,Female,Snapchat
+R0421,2,2,2,2,2,2,0,25–34,Female,TikTok
+R0422,3,4,4,4,4,4,1,Below 18,Male,Others
+R0423,2,2,2,2,2,2,0,25–34,Female,Snapchat
+R0424,3,4,3,4,3,3,1,25–34,Female,Facebook
+R0425,2,2,2,2,1,2,0,18–24,Female,TikTok
+R0426,3,4,4,4,4,4,1,18–24,Male,Facebook
+R0427,3,2,2,1,1,1,0,18–24,Female,Facebook
+R0428,3,2,4,1,1,3,0,18–24,Male,Instagram
+R0429,2,3,3,3,3,2,1,18–24,Male,Facebook
+R0430,1,1,1,1,1,1,0,25–34,Other,Facebook
+R0431,3,4,4,4,4,4,1,18–24,Male,Facebook
+R0432,1,2,4,1,1,3,0,Below 18,Female,TikTok
+R0433,3,3,2,4,3,4,1,18–24,Male,Facebook
+R0434,2,2,2,2,2,3,0,18–24,Female,Twitter
+R0435,3,4,4,4,4,4,1,18–24,Male,Facebook
+R0436,3,3,3,2,2,3,0,18–24,Female,Snapchat
+R0437,1,2,4,1,1,3,0,Below 18,Female,TikTok
+R0438,3,4,4,4,3,4,1,25–34,Other,Snapchat
+R0439,2,3,3,3,4,2,1,18–24,Male,YouTube
+R0440,3,3,3,3,3,4,1,18–24,Male,LinkedIn
+R0441,3,4,4,4,3,4,1,25–34,Other,Snapchat
+R0442,3,3,3,3,3,3,1,Below 18,Male,TikTok
+R0443,3,2,2,3,1,2,0,18–24,Male,Facebook
+R0444,2,2,3,2,1,3,0,18–24,Female,Facebook
+R0445,1,2,2,2,1,3,0,25–34,Female,Twitter
+R0446,2,2,3,1,2,3,0,18–24,Male,Facebook
+R0447,2,3,3,2,1,3,0,Below 18,Female,Facebook
+R0448,1,2,2,2,2,2,0,25–34,Male,Instagram
+R0449,2,4,3,3,2,3,0,18–24,Female,Facebook
+R0450,1,2,2,2,1,2,0,25–34,Female,LinkedIn
+R0451,2,2,3,3,2,3,0,25–34,Male,Instagram
+R0452,3,3,3,3,3,3,1,18–24,Male,Facebook
+R0453,3,2,2,2,3,2,1,25–34,Female,Instagram
+R0454,2,2,3,3,2,3,0,25–34,Male,Instagram
+R0455,2,2,2,1,2,2,0,25–34,Male,Others
+R0456,2,3,4,3,3,3,1,18–24,Male,Snapchat
+R0457,3,3,3,3,3,3,1,18–24,Male,TikTok
+R0458,2,1,3,1,3,1,1,18–24,Female,Instagram
+R0459,3,3,3,3,3,3,1,18–24,Female,LinkedIn
+R0460,2,3,3,2,3,2,1,25–34,Male,Facebook
+R0461,2,1,1,2,2,2,0,18–24,Male,TikTok
+R0462,3,2,3,2,3,2,1,25–34,Female,Facebook
+R0463,3,3,3,3,4,4,1,18–24,Male,Facebook
+R0464,1,1,1,1,1,1,0,25–34,Other,Facebook
+R0465,3,3,3,3,3,3,1,18–24,Male,TikTok
+R0466,2,4,2,4,3,2,1,18–24,Male,Facebook
+R0467,3,4,4,3,3,4,1,18–24,Male,Facebook
+R0468,2,2,4,3,2,2,0,18–24,Male,Facebook
+R0469,2,4,4,4,3,4,1,18–24,Female,YouTube
+R0470,3,3,2,3,4,4,1,Below 18,Male,Snapchat
+R0471,2,1,2,2,2,1,0,25–34,Male,Facebook
+R0472,3,3,2,2,2,2,0,18–24,Male,YouTube
+R0473,3,3,4,4,3,4,1,18–24,Male,Facebook
+R0474,1,1,1,1,1,1,0,25–34,Female,Facebook
+R0475,2,3,3,3,3,2,1,18–24,Female,Facebook
+R0476,2,2,2,2,2,2,0,18–24,Female,Facebook
+R0477,3,2,3,2,2,3,0,18–24,Female,Facebook
+R0478,3,2,2,2,3,2,1,18–24,Male,Facebook
+R0479,3,3,2,3,2,2,0,25–34,Male,Facebook
+R0480,2,2,2,2,2,2,0,Below 18,Female,Others
+R0481,2,2,2,2,2,3,0,18–24,Female,TikTok
+R0482,2,1,3,2,2,2,0,25–34,Male,YouTube
+R0483,3,3,3,3,3,3,1,18–24,Female,LinkedIn
+R0484,3,3,3,2,2,4,0,Below 18,Male,Facebook
+R0485,1,1,1,1,1,1,0,Below 18,Female,Facebook
+R0486,3,4,3,3,3,3,1,18–24,Female,Facebook
+R0487,3,4,4,3,4,4,1,Below 18,Male,YouTube
+R0488,3,2,2,2,2,2,0,Below 18,Female,YouTube
+R0489,3,2,2,2,1,2,0,18–24,Male,Facebook
+R0490,3,3,3,3,3,3,1,18–24,Male,Facebook
+R0491,3,3,3,3,3,4,1,18–24,Female,Instagram
+R0492,3,2,2,4,4,3,1,Below 18,Male,Facebook
+R0493,3,2,3,3,2,2,0,18–24,Other,LinkedIn
+R0494,3,2,2,2,2,2,0,18–24,Male,TikTok
+R0495,3,1,2,1,3,1,1,18–24,Female,Facebook
+R0496,3,2,2,2,1,2,0,18–24,Male,Facebook
+R0497,3,4,4,4,3,4,1,Below 18,Male,Facebook
+R0498,3,2,3,2,1,2,0,18–24,Male,YouTube
+R0499,3,4,4,4,4,4,1,18–24,Female,YouTube
+R0500,3,3,3,1,3,2,1,18–24,Male,Facebook
+R0501,3,3,2,2,3,2,1,18–24,Female,Facebook
+R0502,3,3,3,3,3,3,1,18–24,Female,Facebook
+R0503,3,3,3,2,2,2,0,Below 18,Male,Instagram
+R0504,3,4,4,4,4,4,1,18–24,Male,YouTube
+R0505,3,3,4,2,2,3,0,18–24,Female,Facebook
+R0506,2,2,2,1,2,2,0,25–34,Male,Others
+R0507,2,3,2,3,2,3,0,Below 18,Male,TikTok
+R0508,2,2,3,2,3,1,1,25–34,Male,Snapchat
+R0509,2,2,2,2,1,2,0,18–24,Female,TikTok
+R0510,3,3,4,3,3,3,1,25–34,Male,Facebook
+R0511,3,3,4,2,2,3,0,18–24,Female,Facebook
+R0512,3,2,2,2,1,2,0,25–34,Female,Others
+R0513,3,3,3,3,3,4,1,18–24,Female,Facebook
+R0514,1,1,1,1,1,1,0,25–34,Other,Facebook
+R0515,1,2,2,2,1,2,0,25–34,Female,LinkedIn
+R0516,2,1,2,1,2,1,0,18–24,Male,Facebook
+R0517,3,2,3,3,2,2,0,18–24,Other,LinkedIn
+R0518,2,3,1,3,3,3,1,18–24,Male,Facebook
+R0519,3,3,2,1,3,2,1,18–24,Female,Facebook
+R0520,1,4,2,1,3,3,1,Below 18,Male,Facebook
+R0521,3,3,3,1,3,2,1,18–24,Male,Facebook
+R0522,3,4,3,3,3,4,1,Below 18,Female,TikTok
+R0523,3,4,4,3,4,4,1,18–24,Male,TikTok
+R0524,3,3,3,4,2,2,0,18–24,Male,YouTube
+R0525,1,1,1,3,2,2,0,18–24,Male,Facebook
+R0526,1,1,1,2,2,2,0,25–34,Female,Twitter
+R0527,2,1,1,2,2,2,0,18–24,Male,TikTok
+R0528,3,2,1,2,1,1,0,18–24,Male,Facebook
+R0529,3,3,3,4,3,4,1,25–34,Male,Others
+R0530,3,4,3,3,3,4,1,18–24,Male,Snapchat
+R0531,3,3,4,3,3,3,1,18–24,Male,Facebook
+R0532,3,3,3,3,3,4,1,18–24,Female,Instagram
+R0533,2,4,3,4,4,3,1,18–24,Female,YouTube
+R0534,2,2,3,2,1,3,0,18–24,Female,Facebook
+R0535,3,3,3,3,2,3,0,18–24,Male,Facebook
+R0536,2,2,2,2,2,2,0,18–24,Female,LinkedIn
+R0537,3,4,4,4,4,4,1,Below 18,Male,Others
+R0538,1,2,1,2,1,2,0,Below 18,Male,Facebook
+R0539,1,1,2,1,1,1,0,25–34,Male,Facebook
+R0540,1,1,1,2,2,2,0,25–34,Female,Facebook
+R0541,1,4,3,4,3,2,1,18–24,Male,Facebook
+R0542,2,2,2,2,2,2,0,Below 18,Female,Facebook
+R0543,2,1,1,2,2,2,0,18–24,Male,TikTok
+R0544,3,4,4,4,4,4,1,18–24,Female,YouTube
+R0545,2,4,3,3,4,4,1,18–24,Male,Twitter
+R0546,2,3,3,4,4,3,1,Below 18,Female,Instagram
+R0547,3,4,4,3,4,4,1,25–34,Female,Snapchat
+R0548,3,3,2,4,4,4,1,18–24,Male,Facebook
+R0549,3,3,4,3,3,3,1,Below 18,Female,YouTube
+R0550,1,4,4,3,4,3,1,18–24,Male,Facebook
+R0551,2,1,2,1,2,1,0,25–34,Male,Twitter
+R0552,3,2,3,2,1,2,0,18–24,Male,YouTube
+R0553,3,3,3,3,3,4,1,18–24,Female,Instagram
+R0554,3,3,3,2,3,1,1,18–24,Female,YouTube
+R0555,3,3,3,3,3,4,1,18–24,Female,Instagram
+R0556,2,4,2,1,2,2,0,25–34,Female,YouTube
+R0557,3,2,2,4,4,3,1,Below 18,Male,Facebook
+R0558,3,4,4,4,4,4,1,Below 18,Male,Others
+R0559,3,4,3,3,3,2,1,25–34,Female,YouTube
+R0560,3,3,3,3,3,3,1,18–24,Male,TikTok
+R0561,3,3,3,3,4,4,1,18–24,Male,Facebook
+R0562,1,2,2,2,1,3,0,25–34,Female,Twitter
+R0563,1,1,1,1,1,1,0,25–34,Other,Facebook
+R0564,2,4,2,4,4,4,1,18–24,Male,YouTube
+R0565,1,2,1,2,1,2,0,Below 18,Female,Facebook
+R0566,3,4,4,4,4,4,1,18–24,Male,Facebook
+R0567,3,3,3,2,2,4,0,Below 18,Male,Facebook
+R0568,3,3,3,3,2,3,0,18–24,Male,Facebook
+R0569,1,1,3,4,2,1,0,18–24,Male,YouTube
+R0570,3,3,3,4,4,3,1,18–24,Male,Facebook
+R0571,3,2,2,2,2,2,0,18–24,Male,Facebook
+R0572,1,1,2,2,1,1,0,Below 18,Male,Twitter
+R0573,3,4,4,2,3,4,1,Below 18,Female,Instagram
+R0574,3,2,2,4,3,3,1,Below 18,Other,TikTok
+R0575,2,3,3,3,4,2,1,18–24,Male,YouTube
+R0576,2,4,2,3,3,4,1,18–24,Female,YouTube
+R0577,2,3,2,2,2,3,0,18–24,Female,Twitter
+R0578,2,3,2,3,2,3,0,Below 18,Male,TikTok
+R0579,3,3,3,3,2,2,0,25–34,Female,YouTube
+R0580,3,4,3,2,3,3,1,18–24,Female,Facebook
+R0581,2,2,2,2,3,3,1,18–24,Female,Facebook
+R0582,3,3,3,3,3,4,1,18–24,Female,Instagram
+R0583,3,3,3,4,4,3,1,18–24,Male,Facebook
+R0584,3,3,3,3,4,3,1,18–24,Female,Facebook
+R0585,3,4,4,4,2,3,0,18–24,Male,Facebook
+R0586,3,3,3,3,4,4,1,18–24,Male,Facebook
+R0587,3,3,3,3,3,3,1,18–24,Female,Facebook
+R0588,3,3,3,3,3,4,1,18–24,Male,LinkedIn
+R0589,1,3,1,3,2,3,0,25–34,Female,Instagram
+R0590,1,1,1,1,1,1,0,18–24,Male,YouTube
+R0591,3,2,4,3,2,2,0,25–34,Male,Twitter
+R0592,3,1,2,1,1,2,0,25–34,Female,Facebook
+R0593,2,1,2,3,1,1,0,25–34,Male,LinkedIn
+R0594,2,2,2,1,2,1,0,Below 18,Male,YouTube
+R0595,2,3,2,2,2,3,0,18–24,Female,Twitter
+R0596,2,2,2,2,2,2,0,Below 18,Female,Others
+R0597,3,2,2,1,1,1,0,18–24,Female,Facebook
+R0598,3,1,2,1,1,2,0,25–34,Female,Facebook
+R0599,3,3,3,4,4,3,1,18–24,Female,TikTok
+R0600,2,4,2,4,4,4,1,18–24,Male,YouTube
+R0601,3,2,3,2,2,2,0,18–24,Male,Facebook
+R0602,3,3,4,3,1,3,0,18–24,Male,Facebook
+R0603,2,2,2,2,2,2,0,25–34,Female,Snapchat
+R0604,2,4,4,3,3,3,1,18–24,Male,YouTube
+R0605,3,3,3,4,2,2,0,18–24,Male,YouTube
+R0606,3,4,4,4,3,4,1,Below 18,Male,Facebook
+R0607,2,2,2,3,3,2,1,25–34,Male,YouTube
+R0608,2,1,3,1,4,2,1,Below 18,Male,YouTube
+R0609,2,2,3,3,2,3,0,25–34,Male,Instagram
+R0610,3,2,2,4,3,3,1,Below 18,Other,TikTok
+R0611,2,1,2,2,2,1,0,25–34,Male,Facebook
+R0612,2,2,2,2,1,2,0,18–24,Female,TikTok
+R0613,2,2,2,1,1,1,0,25–34,Male,LinkedIn
+R0614,2,2,3,2,3,2,1,18–24,Female,Facebook
+R0615,1,3,2,3,3,1,1,18–24,Female,YouTube
+R0616,1,2,4,4,2,4,0,25–34,Female,Facebook
+R0617,3,3,2,2,2,2,0,18–24,Male,Facebook
+R0618,3,3,3,4,3,3,1,18–24,Male,Facebook
+R0619,3,3,4,3,1,3,0,18–24,Male,Facebook
+R0620,3,2,3,2,3,2,1,25–34,Female,Facebook
+R0621,2,2,2,2,2,2,0,Below 18,Female,Others
+R0622,3,3,3,3,2,3,0,18–24,Male,Facebook
+R0623,3,3,3,2,2,2,0,Below 18,Male,Instagram
+R0624,3,3,4,2,2,3,0,18–24,Female,Facebook
+R0625,2,2,2,2,1,2,0,18–24,Female,Twitter
+R0626,3,3,3,2,3,3,1,25–34,Female,YouTube
+R0627,3,3,2,1,3,2,1,18–24,Female,Facebook
+R0628,2,1,2,2,2,1,0,18–24,Female,Instagram
+R0629,3,2,3,2,3,2,1,25–34,Female,Facebook
+R0630,3,3,2,3,2,3,0,25–34,Male,Facebook
+R0631,2,3,3,3,4,4,1,25–34,Male,Others
+R0632,1,2,4,4,2,4,0,25–34,Female,Facebook
+R0633,3,3,3,3,3,2,1,25–34,Male,Facebook
+R0634,3,4,3,3,3,4,1,Below 18,Female,TikTok
+R0635,1,2,2,2,1,2,0,25–34,Female,LinkedIn
+R0636,3,4,3,3,2,4,0,18–24,Female,Facebook
+R0637,3,3,3,4,3,4,1,25–34,Male,Others
+R0638,2,4,2,4,3,2,1,18–24,Male,Facebook
+R0639,3,1,2,3,2,1,0,Below 18,Male,TikTok
+R0640,2,4,3,4,4,4,1,Below 18,Male,Facebook
+R0641,3,3,3,3,3,3,1,18–24,Male,Facebook
+R0642,3,3,3,4,4,3,1,18–24,Female,Instagram
+R0643,2,3,4,3,3,3,1,18–24,Female,Instagram
+R0644,3,4,3,3,3,4,1,Below 18,Male,Instagram
+R0645,2,3,2,1,3,2,1,18–24,Female,Facebook
+R0646,3,4,3,3,3,3,1,18–24,Male,Facebook
+R0647,3,4,4,3,4,4,1,18–24,Male,Facebook
+R0648,3,3,2,4,4,4,1,18–24,Male,Facebook
+R0649,3,2,2,2,1,2,0,18–24,Male,Facebook
+R0650,3,2,4,4,3,4,1,Below 18,Female,TikTok
+R0651,3,4,4,4,3,4,1,25–34,Female,Facebook
+R0652,3,2,2,4,3,3,1,Below 18,Other,TikTok
+R0653,3,3,4,1,3,3,1,18–24,Female,YouTube
+R0654,2,3,3,3,3,2,1,18–24,Female,Facebook
+R0655,3,3,3,4,4,3,1,18–24,Female,TikTok
+R0656,3,3,3,3,4,4,1,18–24,Male,Facebook
+R0657,2,2,2,2,2,2,0,25–34,Male,Instagram
+R0658,3,3,3,4,4,3,1,Below 18,Male,TikTok
+R0659,3,4,4,2,3,4,1,Below 18,Female,Instagram
+R0660,2,2,3,2,2,2,0,18–24,Male,TikTok
+R0661,3,4,4,4,4,4,1,25–34,Male,Others
+R0662,2,2,2,3,2,2,0,Below 18,Female,Facebook
+R0663,1,2,2,1,2,2,0,25–34,Female,YouTube
+R0664,3,3,3,3,2,3,0,18–24,Male,Facebook
+R0665,2,1,2,3,1,1,0,25–34,Male,LinkedIn
+R0666,3,3,3,3,3,3,1,Below 18,Male,TikTok
+R0667,2,4,2,4,4,4,1,18–24,Male,YouTube
+R0668,2,2,3,2,1,3,0,18–24,Female,Instagram
+R0669,2,4,4,3,4,3,1,25–34,Female,YouTube
+R0670,3,3,3,4,3,4,1,25–34,Male,Others
+R0671,1,1,1,1,1,1,0,Below 18,Female,Facebook
+R0672,3,1,1,1,4,2,1,18–24,Female,Facebook
+R0673,2,1,3,1,4,2,1,Below 18,Male,YouTube
+R0674,3,4,4,4,3,4,1,18–24,Male,YouTube
+R0675,3,3,4,4,3,4,1,18–24,Male,Facebook
+R0676,3,4,4,4,4,3,1,18–24,Male,Facebook
+R0677,1,1,1,1,1,1,0,25–34,Female,Facebook
+R0678,3,2,4,3,3,4,1,18–24,Male,Snapchat
+R0679,3,3,4,3,2,2,0,Below 18,Female,YouTube
+R0680,3,2,2,3,2,1,0,18–24,Male,Facebook
+R0681,3,2,3,2,2,3,0,18–24,Female,Facebook
+R0682,2,2,2,2,2,2,0,Below 18,Female,Others
+R0683,2,2,1,2,1,1,0,18–24,Male,Facebook
+R0684,2,2,3,2,1,3,0,18–24,Female,Facebook
+R0685,2,1,3,1,1,1,0,25–34,Male,Facebook
+R0686,3,3,3,3,3,4,1,18–24,Female,Instagram
+R0687,3,1,2,1,2,2,0,18–24,Male,Facebook
+R0688,3,2,2,2,2,2,0,18–24,Male,Facebook
+R0689,3,3,3,4,3,3,1,18–24,Male,Facebook
+R0690,3,2,2,3,2,2,0,25–34,Male,Facebook
+R0691,3,3,3,3,3,3,1,18–24,Male,Facebook
+R0692,2,3,2,2,2,2,0,18–24,Male,Instagram
+R0693,1,2,2,1,2,2,0,25–34,Female,YouTube
+R0694,2,2,2,2,2,2,0,18–24,Female,Facebook
+R0695,3,3,4,3,2,3,0,18–24,Male,Facebook
+R0696,3,4,3,3,3,3,1,18–24,Male,Facebook
+R0697,2,2,2,2,2,2,0,25–34,Female,LinkedIn
+R0698,2,3,2,3,2,3,0,Below 18,Male,TikTok
+R0699,3,2,4,1,1,3,0,18–24,Male,Instagram
+R0700,3,3,2,2,2,2,0,18–24,Male,Facebook
+R0701,2,2,3,3,2,2,0,25–34,Female,Others
+R0702,1,3,3,3,3,3,1,18–24,Male,Twitter
+R0703,3,3,3,3,3,2,1,25–34,Male,Facebook
+R0704,2,4,2,4,3,2,1,18–24,Male,Facebook
+R0705,3,3,4,3,1,3,0,18–24,Male,Facebook
+R0706,3,4,2,3,3,2,1,25–34,Male,Facebook
+R0707,2,4,4,1,2,2,0,25–34,Female,YouTube
+R0708,3,2,3,2,3,2,1,25–34,Female,Facebook
+R0709,3,4,4,4,4,4,1,18–24,Female,YouTube
+R0710,3,3,3,2,2,3,0,18–24,Female,TikTok
+R0711,3,2,4,3,3,4,1,18–24,Male,Snapchat
+R0712,2,3,2,4,4,4,1,Below 18,Female,Instagram
+R0713,3,3,2,3,2,2,0,25–34,Male,Facebook
+R0714,3,4,4,4,3,3,1,25–34,Male,YouTube
+R0715,2,4,3,3,4,4,1,18–24,Male,Twitter
+R0716,3,2,3,4,3,2,1,18–24,Female,TikTok
+R0717,3,3,3,3,3,3,1,18–24,Female,YouTube
+R0718,3,3,3,4,2,3,0,25–34,Male,Facebook
+R0719,1,3,3,3,3,3,1,18–24,Male,Twitter
+R0720,1,2,2,2,1,2,0,Below 18,Female,Instagram
+R0721,3,2,2,3,1,2,0,18–24,Male,Facebook
+R0722,2,2,2,1,2,2,0,18–24,Male,Instagram
+R0723,3,3,3,3,3,3,1,18–24,Male,Facebook
+R0724,3,4,3,4,4,4,1,18–24,Male,Facebook
+R0725,1,2,2,1,1,2,0,25–34,Female,Others
+R0726,3,2,1,3,1,2,0,18–24,Male,Facebook
+R0727,3,3,3,3,3,4,1,18–24,Female,Facebook
+R0728,1,3,1,4,3,4,1,18–24,Male,Facebook
+R0729,3,2,3,2,2,2,0,18–24,Male,Facebook
+R0730,3,1,1,1,4,2,1,18–24,Female,Facebook
+R0731,1,2,2,2,2,2,0,18–24,Female,Facebook
+R0732,3,2,4,4,3,4,1,Below 18,Female,TikTok
+R0733,3,4,4,2,4,4,1,18–24,Male,Facebook
+R0734,3,3,3,3,2,3,0,18–24,Male,Facebook
+R0735,2,2,2,2,2,2,0,25–34,Female,YouTube
+R0736,3,2,2,2,2,2,0,18–24,Male,TikTok
+R0737,2,4,4,4,3,4,1,18–24,Female,YouTube
+R0738,3,3,2,3,2,2,0,18–24,Male,Facebook
+R0739,3,2,2,4,4,3,1,Below 18,Male,Facebook
+R0740,2,2,3,3,2,3,0,25–34,Male,Instagram
+R0741,3,3,3,3,3,4,1,18–24,Female,Instagram
+R0742,3,4,4,4,3,4,1,Below 18,Male,Facebook
+R0743,2,2,3,2,2,1,0,18–24,Male,YouTube
+R0744,2,4,3,3,2,3,0,18–24,Female,Facebook
+R0745,3,3,4,3,4,3,1,25–34,Male,LinkedIn
+R0746,3,4,2,4,1,3,0,18–24,Female,YouTube
+R0747,2,1,2,1,1,1,0,18–24,Male,Facebook
+R0748,2,3,3,3,3,2,1,18–24,Female,Facebook
+R0749,3,3,3,1,3,2,1,18–24,Male,Facebook
+R0750,3,3,3,2,2,3,0,18–24,Female,TikTok
+R0751,2,3,4,3,3,3,1,18–24,Female,Facebook
+R0752,3,3,3,4,3,4,1,18–24,Male,Snapchat
+R0753,2,2,2,2,3,1,1,18–24,Female,Facebook
+R0754,3,3,3,3,3,3,1,18–24,Male,Facebook
+R0755,2,1,2,1,1,2,0,18–24,Male,Facebook
+R0756,3,3,4,2,2,3,0,18–24,Male,Facebook
+R0757,3,3,2,1,3,2,1,18–24,Female,Facebook
+R0758,2,2,2,3,2,2,0,18–24,Male,Facebook
+R0759,3,2,2,3,2,1,0,18–24,Male,Facebook
+R0760,3,3,3,3,3,4,1,18–24,Female,Facebook
+R0761,3,4,4,4,4,4,1,Below 18,Female,Snapchat
+R0762,1,2,2,2,1,2,0,25–34,Female,LinkedIn
+R0763,3,4,3,4,3,3,1,25–34,Female,Facebook
+R0764,3,3,3,4,1,2,0,18–24,Female,Facebook
+R0765,3,4,3,3,3,4,1,Below 18,Female,TikTok
+R0766,3,3,1,2,4,4,1,25–34,Female,Instagram
+R0767,1,4,2,1,1,1,0,Below 18,Male,Instagram
+R0768,2,2,2,2,2,2,0,18–24,Female,Facebook
+R0769,2,2,2,3,2,2,0,18–24,Male,Facebook
+R0770,3,1,2,1,1,2,0,25–34,Female,Facebook
+R0771,3,3,2,3,2,2,0,25–34,Male,Facebook
+R0772,1,1,1,1,1,1,0,Below 18,Female,Facebook
+R0773,3,2,2,2,2,2,0,18–24,Female,TikTok
+R0774,1,1,1,3,2,2,0,18–24,Male,Facebook
+R0775,3,3,3,1,3,2,1,18–24,Male,Facebook
+R0776,3,2,2,2,3,2,1,18–24,Male,Facebook
+R0777,3,4,4,4,3,4,1,Below 18,Female,TikTok
+R0778,3,3,2,4,2,3,0,18–24,Male,Facebook
+R0779,2,3,4,3,4,3,1,18–24,Male,Instagram
+R0780,2,3,2,1,3,2,1,18–24,Female,Facebook
+R0781,2,2,2,2,2,2,0,18–24,Female,Facebook
+R0782,1,2,1,2,3,2,1,25–34,Female,Instagram
+R0783,2,2,2,1,2,2,0,25–34,Male,Facebook
+R0784,3,2,2,3,3,3,1,18–24,Male,Facebook
+R0785,1,2,2,2,1,2,0,Below 18,Female,Instagram
+R0786,2,2,3,2,2,1,0,18–24,Female,Facebook
+R0787,2,2,3,2,2,2,0,18–24,Male,TikTok
+R0788,3,3,4,2,2,3,0,18–24,Female,Facebook
+R0789,2,4,4,4,3,4,1,18–24,Female,YouTube
+R0790,2,2,2,1,2,2,0,25–34,Male,Facebook
+R0791,2,2,2,2,1,2,0,18–24,Female,TikTok
+R0792,2,1,1,4,1,1,0,18–24,Male,Facebook
+R0793,1,1,1,3,1,2,0,18–24,Male,Facebook
+R0794,2,3,2,4,4,4,1,Below 18,Female,Instagram
+R0795,3,3,2,1,2,2,0,18–24,Male,Facebook
+R0796,3,4,2,3,4,3,1,25–34,Female,Twitter
+R0797,2,2,2,2,2,3,0,18–24,Female,Twitter
+R0798,2,1,2,1,2,1,0,18–24,Male,Facebook
+R0799,3,4,4,3,4,4,1,18–24,Male,Facebook
+R0800,2,1,2,1,2,1,0,18–24,Male,Facebook
+R0801,3,3,4,4,4,4,1,Below 18,Female,TikTok
+R0802,1,3,1,3,3,3,1,25–34,Male,YouTube
+R0803,3,4,2,3,3,3,1,Below 18,Female,TikTok
+R0804,3,3,3,2,3,3,1,18–24,Female,YouTube
+R0806,2,3,2,2,2,2,0,18–24,Male,Facebook
+R0807,2,1,2,1,1,1,0,18–24,Male,Facebook
+R0808,1,2,2,2,2,2,0,25–34,Male,Instagram
+R0809,2,3,4,4,3,3,1,18–24,Male,Instagram
+R0810,3,4,4,3,4,4,1,18–24,Male,TikTok
+R0811,2,1,2,2,2,1,0,25–34,Male,Facebook
+R0812,3,3,3,4,4,4,1,18–24,Male,Twitter
+R0813,2,2,1,2,1,1,0,18–24,Male,Facebook
+R0814,1,1,1,1,1,1,0,25–34,Other,Facebook
+R0815,1,1,1,2,2,2,0,18–24,Female,Instagram
+R0816,2,1,2,1,1,2,0,18–24,Male,Facebook
+R0817,3,4,3,3,4,4,1,18–24,Male,Instagram
+R0818,3,4,4,3,4,2,1,Below 18,Male,Facebook
+R0819,1,1,1,2,2,2,0,25–34,Female,Facebook
+R0820,3,3,3,3,2,2,0,18–24,Female,Facebook
+R0821,3,3,2,4,2,3,0,18–24,Male,Facebook
+R0822,3,4,4,3,4,4,1,18–24,Male,Facebook
+R0823,3,3,3,2,3,3,1,25–34,Female,YouTube
+R0824,3,3,3,2,2,4,0,Below 18,Male,Facebook
+R0825,3,4,4,4,3,4,1,18–24,Male,YouTube
+R0826,3,2,1,2,1,1,0,18–24,Male,Facebook
+R0827,2,1,2,2,2,1,0,18–24,Female,Instagram
+R0828,3,1,2,1,2,1,0,25–34,Female,Instagram
+R0829,3,3,4,3,1,4,0,25–34,Female,Facebook
+R0830,3,4,4,4,3,4,1,25–34,Female,Facebook
+R0831,3,2,4,3,3,4,1,18–24,Male,Snapchat
+R0832,2,3,2,4,4,4,1,Below 18,Female,Instagram
+R0833,3,3,3,3,2,2,0,18–24,Female,Facebook
+R0834,2,3,2,3,2,3,0,Below 18,Male,TikTok
+R0835,2,3,3,4,2,2,0,18–24,Male,Instagram
+R0836,3,2,2,4,3,3,1,Below 18,Other,TikTok
+R0837,2,2,2,2,3,1,1,18–24,Female,Facebook
+R0838,3,3,3,3,2,3,0,18–24,Male,Facebook
+R0839,2,3,2,2,2,2,0,18–24,Male,Facebook
+R0840,3,3,3,3,3,3,1,18–24,Male,Facebook
+R0841,2,2,3,2,2,1,0,18–24,Male,YouTube
+R0842,3,1,2,4,1,1,0,18–24,Male,Facebook
+R0843,3,3,2,4,2,4,0,18–24,Male,Facebook
+R0844,2,2,2,2,2,3,0,18–24,Female,TikTok
+R0845,2,4,4,3,4,4,1,18–24,Female,YouTube
+R0846,3,4,4,3,4,4,1,25–34,Female,Snapchat
+R0847,3,2,2,2,3,2,1,18–24,Male,Facebook
+R0848,3,4,4,4,3,3,1,18–24,Male,TikTok
+R0849,2,4,3,3,3,4,1,18–24,Female,Facebook
+R0850,3,4,4,3,4,2,1,Below 18,Male,Facebook
+R0851,1,4,4,3,4,3,1,18–24,Male,Facebook
+R0852,1,4,2,1,3,3,1,Below 18,Male,Facebook
+R0853,2,2,2,2,2,3,0,18–24,Female,Twitter
+R0854,2,2,2,2,2,2,0,18–24,Female,LinkedIn
+R0855,3,2,2,2,3,3,1,18–24,Female,TikTok
+R0856,2,2,2,2,2,2,0,25–34,Female,TikTok
+R0857,3,3,3,3,3,4,1,18–24,Male,LinkedIn
+R0858,3,3,4,2,2,3,0,18–24,Female,Facebook
+R0859,3,3,2,4,4,3,1,18–24,Male,Facebook
+R0860,3,3,3,4,4,3,1,18–24,Female,Instagram
+R0861,1,1,1,1,1,1,0,Below 18,Female,Facebook
+R0862,1,1,1,2,2,2,0,25–34,Female,Facebook
+R0863,3,2,2,2,1,2,0,18–24,Male,Facebook
+R0864,3,3,2,4,3,4,1,18–24,Male,Facebook
+R0865,2,4,3,2,3,3,1,18–24,Male,Facebook
+R0866,3,2,2,4,3,3,1,Below 18,Other,TikTok
+R0867,3,2,2,3,2,2,0,18–24,Female,YouTube
+R0868,3,4,4,4,3,4,1,Below 18,Female,TikTok
+R0869,3,2,3,3,2,2,0,25–34,Male,Facebook
+R0870,3,3,3,3,3,3,1,18–24,Female,Facebook
+R0871,3,4,4,2,4,4,1,18–24,Male,Facebook
+R0872,2,2,2,2,3,3,1,18–24,Female,Facebook
+R0873,3,3,3,4,3,4,1,18–24,Male,Snapchat
+R0874,3,3,3,3,3,3,1,18–24,Female,LinkedIn
+R0875,2,2,3,2,2,1,0,18–24,Male,YouTube
+R0876,3,3,3,3,2,3,0,18–24,Male,Facebook
+R0877,3,3,2,3,2,2,0,18–24,Male,Facebook
+R0878,3,3,2,4,3,4,1,18–24,Male,Facebook
+R0879,3,1,2,1,1,2,0,25–34,Female,Facebook
+R0880,3,3,4,1,3,3,1,18–24,Female,YouTube
+R0881,1,1,1,1,1,1,0,Below 18,Female,Facebook
+R0882,2,2,2,2,2,2,0,18–24,Female,Snapchat
+R0883,2,2,1,2,2,2,0,18–24,Male,Facebook
+R0884,3,3,2,4,4,3,1,18–24,Male,Facebook
+R0885,2,2,2,3,2,2,0,18–24,Male,Facebook
+R0886,2,3,2,2,3,2,1,25–34,Female,TikTok
+R0887,3,3,4,3,2,2,0,Below 18,Female,YouTube
+R0888,2,3,3,4,3,4,1,25–34,Female,Facebook
+R0889,2,2,3,2,1,3,0,18–24,Female,Instagram
+R0890,2,3,2,3,3,2,1,18–24,Male,YouTube
+R0891,3,2,2,2,3,2,1,25–34,Female,Instagram
+R0892,2,3,4,3,3,3,1,18–24,Female,Instagram
+R0893,2,1,1,2,1,1,0,25–34,Female,LinkedIn
+R0894,3,2,2,3,1,2,0,18–24,Male,Facebook
+R0895,2,2,1,3,2,2,0,18–24,Female,Facebook
+R0896,3,3,2,1,3,2,1,18–24,Female,Facebook
+R0897,2,3,3,3,3,3,1,18–24,Male,Facebook
+R0898,3,4,3,3,3,3,1,18–24,Male,Facebook
+R0899,3,3,3,3,3,3,1,18–24,Male,Facebook
+R0901,3,2,3,2,2,2,0,18–24,Male,Facebook
+R0902,2,3,2,2,2,3,0,18–24,Female,Twitter
+R0903,2,3,3,3,3,3,1,18–24,Male,Facebook
+R0904,3,2,2,2,2,1,0,18–24,Male,Instagram
+R0905,3,4,3,3,3,4,1,18–24,Male,Snapchat
+R0906,2,3,2,2,2,2,0,18–24,Male,Facebook
+R0907,3,4,2,3,4,3,1,25–34,Female,Twitter
+R0908,2,1,1,1,2,1,0,18–24,Female,Facebook
+R0909,2,1,2,1,2,1,0,18–24,Male,Facebook
+R0910,3,2,1,2,1,1,0,18–24,Male,Facebook
+R0911,2,2,3,2,3,2,1,18–24,Female,Facebook
+R0912,3,1,2,3,3,1,1,18–24,Other,Instagram
+R0913,2,2,3,2,2,1,0,18–24,Male,YouTube
+R0914,3,3,2,4,4,4,1,18–24,Male,Facebook
+R0915,2,1,1,2,2,2,0,18–24,Male,TikTok
+R0916,2,2,2,2,2,2,0,25–34,Female,Twitter
+R0917,2,2,2,1,3,2,1,18–24,Male,LinkedIn
+R0918,3,3,4,3,4,3,1,18–24,Male,Facebook
+R0919,2,3,3,4,4,3,1,Below 18,Female,Instagram
+R0920,3,4,2,3,4,3,1,25–34,Female,Twitter
+R0921,3,3,3,3,3,3,1,18–24,Male,TikTok
+R0922,3,3,4,3,4,4,1,25–34,Male,Facebook
+R0923,3,3,3,3,3,2,1,18–24,Male,Facebook
+R0924,3,2,2,2,2,2,0,18–24,Male,Facebook
+R0925,2,2,1,2,2,2,0,25–34,Female,Twitter
+R0926,3,4,4,4,4,4,1,18–24,Male,YouTube
+R0927,2,2,1,2,2,2,0,18–24,Male,Facebook
+R0928,1,1,1,1,1,1,0,25–34,Other,Facebook
+R0929,2,2,1,2,2,2,0,18–24,Female,Instagram
+R0930,3,2,3,2,2,2,0,18–24,Male,Facebook
+R0931,2,2,3,2,3,3,1,Below 18,Male,Facebook
+R0932,3,3,4,3,4,3,1,18–24,Male,Facebook
+R0933,3,2,3,2,2,2,0,18–24,Male,Facebook
+R0934,3,4,3,4,3,3,1,25–34,Female,Facebook
+R0935,1,1,1,3,2,1,0,18–24,Male,Facebook
+R0936,3,1,2,3,2,1,0,Below 18,Male,TikTok
+R0937,3,3,3,3,3,3,1,18–24,Female,Facebook
+R0938,2,2,1,2,2,2,0,18–24,Female,Instagram
+R0939,2,1,1,4,1,1,0,18–24,Male,Facebook
+R0940,1,1,1,1,1,1,0,Below 18,Female,Facebook
+R0941,3,3,3,4,1,2,0,18–24,Female,Facebook
+R0942,3,2,2,2,2,2,0,18–24,Female,TikTok
+R0943,3,3,3,3,3,4,1,18–24,Female,Facebook
+R0945,3,2,2,3,2,2,0,18–24,Female,YouTube
+R0946,3,3,3,4,3,4,1,18–24,Male,TikTok
+R0947,2,2,2,2,2,2,0,25–34,Female,Snapchat
+R0948,3,2,3,2,1,2,0,18–24,Male,YouTube
+R0949,2,4,3,4,3,4,1,18–24,Female,Instagram
+R0950,3,2,2,2,3,2,1,25–34,Female,Instagram
+R0951,3,3,3,3,2,3,0,18–24,Male,Facebook
+R0952,1,2,1,3,2,1,0,25–34,Female,Facebook
+R0953,3,4,4,3,4,4,1,18–24,Male,TikTok
+R0954,3,3,3,3,3,3,1,18–24,Male,Facebook
+R0955,3,3,3,2,2,3,0,18–24,Female,Snapchat
+R0956,3,3,3,3,4,3,1,18–24,Female,Facebook
+R0957,2,1,2,1,1,1,0,18–24,Male,Facebook
+R0958,2,3,3,3,3,3,1,18–24,Male,Facebook
+R0959,3,4,4,4,3,4,1,Below 18,Female,TikTok
+R0960,2,2,2,3,2,2,0,18–24,Male,YouTube
+R0961,3,3,3,4,4,3,1,18–24,Male,Facebook
+R0962,3,2,4,3,3,4,1,18–24,Male,Snapchat
+R0963,3,4,4,4,3,4,1,Below 18,Male,Facebook
+R0964,2,2,2,2,2,1,0,18–24,Male,Facebook
+R0965,2,2,2,2,2,2,0,18–24,Female,Snapchat
+R0966,2,3,3,4,3,3,1,Below 18,Male,YouTube
+R0967,3,4,4,4,4,4,1,Below 18,Male,Others
+R0968,3,4,4,4,3,4,1,18–24,Male,YouTube
+R0969,3,3,2,3,2,3,0,25–34,Male,Facebook
+R0970,2,4,4,3,4,4,1,18–24,Female,YouTube
+R0971,2,3,3,3,4,2,1,18–24,Male,Instagram
+R0972,3,3,3,2,2,2,0,25–34,Male,Facebook
+R0973,3,3,3,3,3,3,1,18–24,Male,Facebook
+R0974,2,2,2,2,2,2,0,18–24,Female,LinkedIn
+R0975,3,3,3,2,2,2,0,Below 18,Male,Instagram
+R0976,2,2,3,2,2,1,0,18–24,Male,YouTube
+R0977,1,1,1,1,1,1,0,Below 18,Female,Facebook
+R0978,1,2,1,2,1,2,0,Below 18,Female,Facebook
+R0979,1,2,1,2,1,2,0,Below 18,Female,Facebook
+R0980,3,4,3,2,3,3,1,18–24,Female,Facebook
+R0981,3,3,3,2,2,2,0,25–34,Male,Facebook
+R0982,3,3,3,3,3,2,1,25–34,Male,Facebook
+R0983,3,3,2,4,4,3,1,18–24,Male,Facebook
+R0984,2,2,2,2,2,1,0,25–34,Female,YouTube
+R0985,2,1,2,1,1,2,0,18–24,Male,Facebook
+R0986,3,3,3,3,2,2,0,25–34,Female,YouTube
+R0987,3,3,4,3,3,3,1,18–24,Male,Facebook
+R0988,2,2,2,1,3,2,1,18–24,Male,LinkedIn
+R0989,2,3,2,1,3,2,1,18–24,Female,Facebook
+R0990,2,1,3,1,3,1,1,18–24,Female,Instagram
+R0991,3,4,4,3,4,4,1,Below 18,Male,YouTube
+R0992,2,3,3,4,4,3,1,Below 18,Female,Instagram
+R0993,1,1,1,3,1,2,0,18–24,Male,Facebook
+R0994,2,2,2,3,2,2,0,Below 18,Female,Facebook
+R0995,3,4,4,4,3,4,1,25–34,Female,Facebook
+R0996,3,3,3,3,3,3,1,18–24,Male,Facebook
+R0997,3,2,3,2,1,2,0,18–24,Male,YouTube
+R0998,2,3,4,4,3,3,1,18–24,Male,Instagram
+R0999,2,3,3,4,3,3,1,Below 18,Male,YouTube
+R1000,3,1,2,4,1,1,0,18–24,Male,Facebook
+R1002,3,3,3,2,3,3,1,25–34,Female,YouTube
+R1003,2,2,2,3,3,2,1,25–34,Male,YouTube
+R1004,1,2,2,2,1,3,0,25–34,Female,Twitter
+R1005,2,3,2,2,2,2,0,18–24,Male,Instagram
+R1006,2,3,2,2,2,3,0,18–24,Female,Twitter
+R1007,1,2,2,2,2,2,0,18–24,Female,Facebook
+R1008,3,3,2,3,2,2,0,18–24,Male,Facebook
+R1009,3,2,3,3,2,2,0,25–34,Male,Facebook
+R1010,3,3,2,3,3,2,1,18–24,Male,Twitter
+R1011,3,3,3,2,2,2,0,Below 18,Male,Instagram
+R1012,3,2,2,4,3,3,1,Below 18,Other,TikTok
+R1013,2,2,2,2,2,3,0,18–24,Female,TikTok
+R1014,2,3,3,3,3,2,1,18–24,Male,Facebook
+R1015,2,2,2,1,3,2,1,18–24,Male,LinkedIn
+R1016,3,2,2,3,2,2,0,18–24,Female,YouTube
+R1017,3,3,3,2,3,1,1,18–24,Female,YouTube
+R1018,3,2,2,2,1,2,0,25–34,Female,Others
+R1019,3,3,2,2,2,2,0,18–24,Male,YouTube
+R1020,2,3,3,2,1,3,0,Below 18,Female,Facebook
+R1021,2,4,2,3,3,4,1,18–24,Female,YouTube
+R1022,1,1,1,3,2,1,0,18–24,Male,Facebook
+R1023,3,2,3,2,3,2,1,25–34,Female,Facebook
+R1024,3,4,4,4,4,4,1,Below 18,Female,Snapchat
+R1025,1,3,1,3,3,3,1,25–34,Male,YouTube
+R1026,2,3,3,2,1,3,0,Below 18,Female,Facebook
+R1027,3,3,3,3,4,4,1,18–24,Male,Facebook
+R1028,2,3,3,3,4,4,1,25–34,Male,Others
+R1029,3,3,2,4,4,3,1,18–24,Male,Facebook
+R1030,3,4,3,3,3,4,1,Below 18,Male,Instagram
+R1031,2,2,3,2,3,1,1,25–34,Male,Snapchat
+R1032,3,3,2,3,4,4,1,Below 18,Male,Snapchat
+R1033,2,2,3,3,2,2,0,25–34,Female,Others
+R1034,3,3,4,2,2,3,0,18–24,Female,Facebook
+R1035,2,2,2,3,2,2,0,18–24,Male,Facebook
+R1036,2,4,2,4,3,4,1,25–34,Male,Facebook
+R1037,3,3,3,2,2,3,0,18–24,Female,TikTok
+R1038,1,3,1,3,3,3,1,25–34,Male,YouTube
+R1039,3,3,4,3,2,3,0,18–24,Male,Facebook
+R1040,1,1,1,3,2,2,0,18–24,Male,Facebook
+R1041,2,3,3,3,4,2,1,18–24,Male,Instagram
+R1042,3,2,3,2,2,2,0,18–24,Male,Facebook
+R1043,1,2,4,4,2,4,0,25–34,Female,Facebook
+R1044,3,3,4,4,4,4,1,Below 18,Female,TikTok
+R1045,2,2,2,2,1,2,0,18–24,Female,TikTok
+R1046,3,3,4,3,4,4,1,25–34,Male,Facebook
+R1047,2,1,1,2,2,2,0,18–24,Male,TikTok
+R1048,3,2,2,3,2,2,0,25–34,Male,Facebook
+R1049,1,2,1,3,2,1,0,25–34,Female,Facebook
+R1050,2,4,3,4,4,3,1,18–24,Female,YouTube
+R1051,1,2,2,1,2,3,0,18–24,Male,TikTok
+R1052,3,4,3,3,3,4,1,18–24,Male,Snapchat
+R1053,3,3,4,4,4,4,1,Below 18,Female,TikTok
+R1054,2,4,4,3,4,3,1,25–34,Female,YouTube
+R1055,3,4,4,4,3,4,1,Below 18,Female,TikTok
+R1056,3,3,1,2,4,4,1,25–34,Female,Instagram
+R1057,3,4,2,3,3,2,1,25–34,Male,Facebook
+R1058,3,3,3,4,3,3,1,18–24,Male,Facebook
+R1059,2,4,3,3,4,4,1,18–24,Female,YouTube
+R1060,3,3,3,3,3,3,1,18–24,Male,TikTok
+R1061,3,3,4,3,4,4,1,25–34,Male,Facebook
+R1062,2,4,3,3,4,4,1,18–24,Male,Twitter
+R1063,2,2,3,2,3,1,1,25–34,Male,Snapchat
+R1064,2,2,3,2,2,3,0,18–24,Female,Snapchat
+R1065,3,4,3,3,2,4,0,18–24,Female,Facebook
+R1066,1,2,2,2,1,3,0,25–34,Female,Twitter
+R1067,3,3,3,3,3,3,1,18–24,Male,Facebook
+R1068,3,4,2,3,4,3,1,25–34,Female,Twitter
+R1069,2,2,3,2,1,3,0,18–24,Female,Facebook
+R1070,2,3,4,3,3,3,1,18–24,Female,Facebook
+R1071,1,2,2,2,2,1,0,18–24,Female,YouTube
+R1072,3,2,2,2,2,2,0,18–24,Male,Facebook
+R1073,3,4,4,4,4,4,1,18–24,Male,Facebook
+R1074,2,1,2,2,2,1,0,25–34,Female,Facebook
+R1075,3,4,4,3,4,2,1,Below 18,Male,Facebook
+R1076,2,2,3,2,2,1,0,18–24,Female,Facebook
+R1077,3,4,4,4,3,3,1,25–34,Male,YouTube
+R1078,3,3,2,4,4,4,1,Below 18,Male,Instagram
+R1079,2,2,3,2,2,1,0,18–24,Female,Facebook
+R1080,3,3,3,3,3,3,1,18–24,Female,LinkedIn
+R1081,2,3,4,3,3,3,1,18–24,Male,Snapchat
+R1082,2,1,1,4,1,1,0,18–24,Male,Facebook
+R1083,1,2,2,2,2,2,0,25–34,Male,Instagram
+R1084,3,3,3,2,3,3,1,25–34,Female,YouTube
+R1085,2,3,3,4,3,3,1,Below 18,Male,YouTube
+R1086,3,2,2,3,3,2,1,18–24,Female,Instagram
+R1087,3,2,2,2,2,2,0,25–34,Male,Facebook
+R1088,3,4,4,4,3,3,1,18–24,Male,TikTok
+R1089,1,3,1,4,3,4,1,18–24,Male,Facebook
+R1090,2,3,3,3,2,3,0,18–24,Male,Facebook
+R1091,1,2,1,3,2,1,0,25–34,Female,Facebook
+R1092,1,1,3,3,2,2,0,Below 18,Female,TikTok
+R1093,2,4,3,4,4,4,1,Below 18,Male,Facebook
+R1094,1,1,1,2,2,2,0,25–34,Female,Facebook
+R1095,3,2,3,2,2,3,0,18–24,Female,Facebook
+R1096,2,1,2,1,1,2,0,18–24,Male,Facebook
+R1097,2,2,3,3,2,2,0,25–34,Female,Others
+R1098,3,3,2,2,2,2,0,18–24,Male,Facebook
+R1099,2,2,1,2,2,2,0,18–24,Male,Facebook
+R1100,3,4,4,2,4,4,1,18–24,Male,Facebook
+R1101,2,2,2,1,2,1,0,Below 18,Male,YouTube
+R1102,2,2,2,2,2,2,0,18–24,Female,Snapchat
+R1103,3,4,4,4,4,4,1,25–34,Male,Others
+R1104,3,1,2,3,3,1,1,18–24,Other,Instagram
+R1105,3,3,3,2,2,2,0,Below 18,Male,Instagram
+R1106,1,1,1,2,2,2,0,18–24,Female,Instagram
+R1107,3,3,4,3,3,3,1,Below 18,Female,YouTube
+R1108,2,1,1,1,2,1,0,18–24,Female,Facebook
+R1109,1,1,1,2,2,2,0,25–34,Female,Twitter
+R1110,2,2,2,2,2,3,0,18–24,Female,TikTok
+R1111,3,4,4,4,4,4,1,Below 18,Male,Others
+R1112,2,2,3,2,2,1,0,18–24,Male,YouTube
+R1113,1,3,1,3,2,3,0,25–34,Female,Instagram
+R1114,2,2,3,2,3,3,1,Below 18,Male,Facebook
+R1115,2,3,3,2,1,3,0,Below 18,Female,Facebook
+R1116,3,2,4,1,1,3,0,18–24,Male,Instagram
+R1117,3,3,3,4,2,2,0,18–24,Male,YouTube
+R1118,2,2,2,2,2,1,0,25–34,Male,Facebook
+R1119,2,2,2,2,2,2,0,Below 18,Female,Instagram
+R1120,3,3,3,2,2,3,0,18–24,Female,TikTok
+R1121,2,4,3,4,4,4,1,Below 18,Male,Facebook
+R1122,3,3,3,4,4,3,1,18–24,Female,TikTok
+R1123,2,2,2,2,2,1,0,25–34,Male,Facebook
+R1124,2,2,3,2,2,2,0,18–24,Male,TikTok
+R1125,3,4,4,4,4,4,1,18–24,Female,Facebook
+R1126,3,1,2,1,2,1,0,25–34,Female,Instagram
+R1127,1,1,1,2,2,2,0,25–34,Female,Twitter
+R1128,1,1,1,1,1,1,0,25–34,Female,Facebook
+R1129,3,2,3,2,1,2,0,25–34,Male,Facebook
+R1130,2,4,4,3,4,4,1,18–24,Female,YouTube
+R1131,2,4,4,3,3,3,1,18–24,Male,YouTube
+R1132,1,1,3,3,2,2,0,Below 18,Female,TikTok
+R1133,2,2,3,2,3,2,1,18–24,Female,Facebook
+R1134,3,4,4,2,3,4,1,Below 18,Male,Instagram
+R1135,3,4,4,3,3,4,1,18–24,Male,Facebook
+R1136,3,3,3,3,3,3,1,18–24,Male,TikTok
+R1137,3,3,3,2,2,2,0,25–34,Male,Facebook
+R1138,1,1,1,2,2,2,0,18–24,Female,Instagram
+R1139,3,3,2,1,2,2,0,18–24,Male,Facebook
+R1140,1,2,2,2,2,2,0,18–24,Male,Instagram
+R1141,3,3,2,3,2,2,0,18–24,Male,Facebook
+R1142,1,1,1,2,2,2,0,25–34,Female,Facebook
+R1143,2,2,2,2,2,2,0,25–34,Male,Instagram
+R1144,3,3,2,3,2,2,0,25–34,Male,Facebook
+R1145,2,2,2,1,1,1,0,25–34,Male,LinkedIn
+R1146,1,1,1,2,2,2,0,25–34,Female,Facebook
+R1147,1,3,1,3,2,3,0,25–34,Female,Instagram
+R1148,3,2,2,2,2,2,0,18–24,Male,Facebook
+R1149,3,3,3,3,3,3,1,18–24,Male,TikTok
+R1150,2,3,3,4,4,3,1,Below 18,Female,Instagram
+R1151,3,1,1,2,3,1,1,18–24,Male,Facebook
+R1152,3,3,2,1,3,2,1,18–24,Female,Facebook
+R1153,2,3,3,3,3,2,1,18–24,Male,Facebook
+R1154,2,3,2,2,2,2,0,18–24,Male,Facebook
+R1155,1,2,1,2,1,2,0,Below 18,Female,Facebook
+R1156,3,2,2,3,2,2,0,25–34,Male,Facebook
+R1157,3,3,3,2,3,1,1,18–24,Female,YouTube
+R1158,2,4,2,1,2,2,0,25–34,Female,YouTube
+R1159,2,3,4,3,3,3,1,18–24,Female,Facebook
+R1160,3,2,3,2,1,2,0,25–34,Male,Facebook
+R1161,3,2,1,3,1,2,0,18–24,Male,Facebook
+R1162,1,2,2,1,2,2,0,25–34,Female,YouTube
+R1163,3,2,1,3,1,2,0,18–24,Male,Facebook
+R1164,3,3,3,3,3,3,1,Below 18,Male,TikTok
+R1165,3,4,4,2,3,4,1,Below 18,Male,Instagram
+R1166,3,4,4,4,3,3,1,25–34,Male,YouTube
+R1167,3,3,3,3,3,3,1,18–24,Male,Facebook
+R1168,3,4,4,2,4,4,1,18–24,Male,Facebook
+R1169,2,1,2,1,1,1,0,18–24,Male,Facebook
+R1170,3,4,4,3,3,4,1,18–24,Male,Facebook
+R1171,2,2,2,2,2,2,0,18–24,Male,Facebook
+R1172,3,4,4,4,4,4,1,Below 18,Female,Snapchat
+R1173,3,3,4,3,3,4,1,18–24,Female,Facebook
+R1174,1,3,3,3,3,3,1,18–24,Male,Twitter
+R1175,3,4,3,3,3,2,1,25–34,Female,YouTube
+R1176,3,3,3,4,2,2,0,18–24,Male,YouTube
+R1177,3,2,1,3,1,2,0,18–24,Male,Facebook
+R1178,3,4,4,4,4,4,1,18–24,Male,Facebook
+R1179,2,1,2,1,1,2,0,25–34,Male,YouTube
+R1180,3,3,3,2,3,1,1,18–24,Female,YouTube
+R1181,3,2,2,3,3,3,1,18–24,Male,Facebook
+R1182,3,4,4,3,4,4,1,18–24,Male,TikTok
+R1183,3,3,2,3,2,2,0,18–24,Male,Facebook
+R1184,3,4,4,4,2,3,0,18–24,Male,Facebook
+R1185,2,3,2,3,3,2,1,18–24,Male,YouTube
+R1186,3,4,3,3,3,4,1,Below 18,Male,Instagram
+R1187,2,1,2,2,2,1,0,25–34,Female,Facebook
+R1188,2,2,2,2,2,2,0,25–34,Female,LinkedIn
+R1189,3,3,4,3,2,2,0,Below 18,Female,YouTube
+R1190,2,4,3,3,3,4,1,18–24,Female,Facebook
+R1191,2,2,3,2,2,1,0,18–24,Female,Facebook
+R1192,3,3,3,3,3,3,1,18–24,Male,TikTok
+R1193,1,1,1,2,1,2,0,18–24,Female,Instagram
+R1194,3,3,3,4,2,2,0,18–24,Male,YouTube
+R1195,2,4,2,4,4,4,1,18–24,Male,YouTube
+R1196,2,4,3,2,3,3,1,18–24,Male,Facebook
+R1197,2,2,2,2,2,2,0,25–34,Female,YouTube
+R1198,3,1,1,2,3,1,1,18–24,Male,Facebook
+R1199,3,3,3,4,4,3,1,18–24,Female,Instagram
+R1200,2,2,2,2,2,1,0,25–34,Male,Facebook
+R1201,3,4,4,4,3,4,1,Below 18,Female,TikTok
+R1202,3,3,2,3,2,2,0,25–34,Male,Facebook
+R1203,1,1,1,2,1,2,0,18–24,Female,Instagram
+R1204,3,4,3,3,3,4,1,Below 18,Female,TikTok
+R1206,2,1,3,1,4,2,1,Below 18,Male,YouTube
+R1207,1,3,1,3,2,3,0,25–34,Female,Instagram
+R1208,1,2,2,1,2,3,0,18–24,Male,TikTok
+R1209,3,3,2,1,3,2,1,18–24,Female,Facebook
+R1210,2,2,2,3,2,2,0,Below 18,Female,Facebook
+R1211,2,1,3,2,2,2,0,25–34,Male,YouTube
+R1212,2,1,2,1,1,2,0,25–34,Male,YouTube
+R1213,2,2,2,2,2,2,0,18–24,Female,LinkedIn
+R1214,3,2,3,3,2,2,0,18–24,Other,LinkedIn
+R1215,2,2,3,2,2,2,0,18–24,Male,TikTok
+R1216,3,2,2,3,2,1,0,18–24,Male,Facebook
+R1217,2,2,2,2,2,2,0,25–34,Female,Twitter
+R1218,2,4,4,1,2,2,0,25–34,Female,YouTube
+R1219,2,3,1,3,3,3,1,18–24,Male,Facebook
+R1220,2,2,3,2,3,2,1,18–24,Female,Facebook
+R1221,2,2,3,2,2,1,0,18–24,Male,YouTube
+R1222,2,3,4,3,3,3,1,18–24,Female,Facebook
+R1223,1,2,2,2,2,2,0,25–34,Male,Instagram
+R1224,2,2,2,2,2,2,0,25–34,Female,LinkedIn
+R1225,3,2,3,4,3,2,1,18–24,Female,TikTok
+R1226,1,1,1,3,1,2,0,18–24,Male,Facebook
+R1227,3,3,2,1,3,2,1,25–34,Female,YouTube
+R1228,2,2,3,2,3,1,1,25–34,Male,Snapchat
+R1229,3,3,3,3,3,3,1,18–24,Male,Facebook
+R1230,2,2,3,1,2,3,0,18–24,Male,Facebook
+R1231,3,4,4,3,3,3,1,Below 18,Other,Facebook
+R1232,3,2,2,2,2,2,0,18–24,Male,Facebook
+R1233,2,2,2,2,1,2,0,18–24,Male,YouTube
+R1234,3,4,4,4,4,4,1,Below 18,Female,Snapchat
+R1235,2,2,3,1,2,3,0,18–24,Male,Facebook
+R1236,2,2,2,2,3,1,1,18–24,Female,Facebook
+R1237,2,4,3,4,4,4,1,Below 18,Male,Facebook
+R1238,3,3,3,4,3,4,1,18–24,Male,TikTok
+R1239,3,4,4,4,2,3,0,18–24,Male,Facebook
+R1240,3,4,4,3,4,4,1,18–24,Male,TikTok
+R1241,3,2,2,4,3,3,1,Below 18,Other,TikTok
+R1242,2,1,3,1,3,1,1,18–24,Female,Instagram
+R1243,3,4,4,3,4,2,1,Below 18,Male,Facebook
+R1244,3,1,1,1,4,2,1,18–24,Female,Facebook
+R1245,3,3,3,3,4,3,1,18–24,Female,Facebook
+R1246,2,2,2,2,3,1,1,18–24,Female,Facebook
+R1247,1,1,1,1,2,1,0,Below 18,Male,Snapchat
+R1248,3,4,3,4,4,4,1,18–24,Male,Facebook
+R1249,3,2,3,2,1,2,0,18–24,Male,Facebook
+R1250,3,2,4,3,2,2,0,25–34,Male,Twitter
+R1251,3,2,3,2,1,2,0,18–24,Male,YouTube
+R1252,2,2,2,3,2,2,0,18–24,Male,Facebook
+R1253,2,2,2,1,2,2,0,25–34,Male,Facebook
+R1254,3,2,3,3,2,2,0,18–24,Other,LinkedIn
+R1255,3,4,4,3,4,4,1,18–24,Male,TikTok
+R1256,2,2,3,3,2,3,0,25–34,Male,Instagram
+R1257,1,2,2,2,2,1,0,18–24,Female,YouTube
+R1258,2,2,2,2,1,2,0,25–34,Female,YouTube
+R1259,1,2,1,3,2,1,0,25–34,Female,Facebook
+R1260,3,4,3,3,3,3,1,18–24,Female,Facebook
+R1261,3,2,2,3,2,2,0,18–24,Female,YouTube
+R1262,3,3,3,4,3,4,1,18–24,Male,Snapchat
+R1263,3,3,2,2,3,2,1,18–24,Female,Facebook
+R1264,3,4,4,4,3,4,1,25–34,Other,Snapchat
+R1265,2,2,3,2,2,3,0,18–24,Female,Snapchat
+R1266,3,4,4,4,3,3,1,18–24,Male,TikTok
+R1267,1,1,1,2,2,2,0,18–24,Female,Instagram
+R1268,3,4,3,3,3,4,1,18–24,Male,Snapchat
+R1269,3,3,2,3,2,3,0,25–34,Male,Facebook
+R1270,3,3,2,1,3,2,1,25–34,Female,YouTube
+R1271,1,2,2,2,2,1,0,18–24,Female,YouTube
+R1272,3,3,2,3,2,2,0,25–34,Male,Facebook
+R1273,2,1,1,2,2,2,0,18–24,Male,TikTok
+R1274,3,3,4,3,4,3,1,18–24,Male,Facebook
+R1275,3,3,3,1,3,2,1,18–24,Male,Facebook
+R1276,3,3,3,3,3,4,1,18–24,Female,Facebook
+R1277,3,3,3,4,1,2,0,18–24,Female,Facebook
+R1278,3,2,2,2,2,2,0,18–24,Male,Facebook
+R1279,2,2,3,2,2,2,0,18–24,Male,TikTok
+R1280,2,4,4,3,4,4,1,18–24,Female,YouTube
+R1281,2,2,2,2,2,3,0,18–24,Female,Twitter
+R1282,2,3,1,3,3,3,1,18–24,Male,Facebook
+R1283,3,3,3,4,4,3,1,18–24,Female,Instagram
+R1284,1,2,2,2,2,2,0,18–24,Female,Facebook
+R1285,3,3,3,2,3,1,1,18–24,Female,YouTube
+R1286,1,3,1,3,4,1,1,Below 18,Female,YouTube
+R1287,3,3,3,3,3,3,1,18–24,Male,Facebook
+R1288,3,2,2,2,2,2,0,18–24,Male,Facebook
+R1289,3,2,3,2,1,1,0,18–24,Female,Facebook
+R1290,3,3,3,3,3,3,1,18–24,Male,Facebook
+R1291,3,4,3,3,3,4,1,18–24,Male,Snapchat
+R1292,3,3,3,2,3,1,1,18–24,Female,YouTube
+R1293,3,3,3,4,3,3,1,18–24,Male,Facebook
+R1294,3,3,3,3,3,2,1,18–24,Male,Facebook
+R1295,2,1,2,1,1,2,0,18–24,Male,Facebook
+R1296,2,1,3,1,3,1,1,18–24,Female,Instagram
+R1297,3,2,3,3,4,4,1,25–34,Female,Twitter
+R1298,2,4,4,3,4,3,1,25–34,Female,YouTube
+R1299,2,3,2,3,3,2,1,18–24,Male,YouTube
+R1300,3,4,4,4,4,4,1,Below 18,Male,Others
+R1301,3,1,1,2,3,1,1,18–24,Male,Facebook
+R1302,2,2,2,2,2,2,0,25–34,Female,LinkedIn
+R1303,3,3,3,2,2,2,0,Below 18,Male,Instagram
+R1304,2,2,3,2,3,2,1,18–24,Female,Facebook
+R1305,3,3,3,3,3,4,1,18–24,Female,Instagram
+R1306,3,3,4,3,1,3,0,18–24,Male,Facebook
+R1307,3,3,3,2,2,3,0,18–24,Female,TikTok
+R1308,3,3,3,3,2,3,0,18–24,Male,Facebook
+R1309,1,2,2,2,2,2,0,25–34,Male,Instagram
+R1310,3,1,2,1,3,1,1,18–24,Female,Facebook
+R1311,3,2,2,4,4,3,1,Below 18,Male,Facebook
+R1312,2,2,2,3,2,2,0,Below 18,Female,Facebook
+R1313,2,1,2,2,2,1,0,25–34,Female,Facebook
+R1314,3,2,3,3,2,2,0,18–24,Other,LinkedIn
+R1315,2,2,3,3,2,2,0,25–34,Female,Others
+R1316,3,4,4,2,3,4,1,Below 18,Male,Instagram
+R1317,2,2,1,2,1,1,0,18–24,Male,Facebook
+R1318,1,3,1,3,4,1,1,Below 18,Female,YouTube
+R1319,3,4,4,4,4,4,1,18–24,Male,YouTube
+R1320,2,1,2,2,2,1,0,25–34,Male,Facebook
+R1321,3,2,3,2,1,2,0,25–34,Male,Facebook
+R1322,3,4,3,4,3,3,1,25–34,Female,Facebook
+R1323,2,4,4,3,4,4,1,18–24,Female,YouTube
+R1324,2,2,3,2,2,3,0,18–24,Female,Snapchat
+R1325,2,2,2,2,2,1,0,25–34,Male,Facebook
+R1326,3,3,3,3,3,3,1,18–24,Female,YouTube
+R1328,3,3,4,3,2,3,0,18–24,Male,Facebook
+R1329,1,2,2,2,2,2,0,25–34,Male,Instagram
+R1330,2,3,3,3,4,2,1,18–24,Male,Instagram
+R1331,1,4,3,4,3,2,1,18–24,Male,Facebook
+R1332,3,3,3,3,3,3,1,18–24,Male,Facebook
+R1333,3,3,2,4,3,4,1,18–24,Male,Facebook
+R1334,3,3,2,3,2,3,0,25–34,Male,Facebook
+R1335,2,1,2,1,1,2,0,18–24,Male,Facebook
+R1336,2,2,1,3,2,2,0,18–24,Female,Facebook
+R1337,3,3,3,3,3,3,1,18–24,Female,LinkedIn
+R1338,3,3,3,4,4,4,1,18–24,Male,Twitter
+R1339,1,1,1,1,1,1,0,18–24,Male,Facebook
+R1340,2,2,2,3,3,2,1,25–34,Male,YouTube
+R1341,2,1,2,2,2,1,0,25–34,Male,Facebook
+R1342,3,4,4,4,4,4,1,18–24,Female,Facebook
+R1343,2,3,2,2,2,2,0,18–24,Male,Facebook
+R1344,3,3,3,3,3,3,1,18–24,Male,Facebook
+R1345,2,2,1,2,2,2,0,18–24,Male,Facebook
+R1346,2,3,3,4,2,2,0,18–24,Male,Instagram
+R1347,1,2,2,4,3,2,1,25–34,Male,Facebook
+R1348,3,3,2,2,2,2,0,18–24,Male,YouTube
+R1349,2,1,1,4,1,1,0,18–24,Male,Facebook
+R1350,3,1,1,1,4,2,1,18–24,Female,Facebook
+R1351,3,4,4,3,4,4,1,25–34,Female,Snapchat
+R1352,3,2,3,3,2,1,0,18–24,Male,Facebook
+R1353,1,1,1,2,1,2,0,Below 18,Male,Instagram
+R1354,2,3,2,4,4,4,1,Below 18,Female,Instagram
+R1355,1,3,1,3,4,1,1,Below 18,Female,YouTube
+R1356,3,3,4,3,1,4,0,25–34,Female,Facebook
+R1357,2,2,1,2,2,2,0,25–34,Female,Twitter
+R1358,2,2,2,2,1,2,0,18–24,Female,TikTok
+R1359,1,1,3,3,3,2,1,Below 18,Female,LinkedIn
+R1360,3,4,4,4,3,4,1,Below 18,Male,Facebook
+R1361,3,3,2,4,4,3,1,18–24,Male,Facebook
+R1362,1,2,2,2,1,3,0,25–34,Female,Twitter
+R1363,3,3,3,4,4,3,1,18–24,Female,Instagram
+R1364,3,2,2,4,4,3,1,Below 18,Male,Facebook
+R1365,3,4,4,3,3,3,1,Below 18,Other,Facebook
+R1366,3,3,4,3,2,2,0,Below 18,Female,YouTube
+R1367,3,2,4,1,2,3,0,18–24,Male,Facebook
+R1368,3,2,4,1,2,3,0,18–24,Male,Facebook
+R1369,3,2,2,2,2,2,0,18–24,Female,TikTok
+R1370,2,2,3,2,3,2,1,25–34,Male,Facebook
+R1371,3,3,3,4,4,3,1,18–24,Female,TikTok
+R1372,3,2,2,2,2,2,0,18–24,Male,Facebook
+R1373,3,3,3,3,4,3,1,18–24,Female,Facebook
+R1374,2,1,1,1,2,1,0,18–24,Female,Facebook
+R1375,3,4,4,4,3,4,1,18–24,Male,YouTube
+R1376,3,3,4,3,3,3,1,25–34,Male,Facebook
+R1377,2,3,4,3,3,3,1,18–24,Male,Snapchat
+R1378,2,2,3,2,3,1,1,25–34,Male,Snapchat
+R1379,3,3,3,4,3,4,1,25–34,Male,Others
+R1380,3,3,3,3,3,3,1,18–24,Male,Facebook
+R1381,3,3,3,4,4,3,1,18–24,Male,Facebook
+R1382,1,2,2,2,1,3,0,25–34,Female,Twitter
+R1383,3,4,3,4,4,4,1,18–24,Male,Facebook
+R1384,2,2,3,2,3,2,1,25–34,Male,Facebook
+R1385,3,4,2,3,3,3,1,Below 18,Female,TikTok
+R1386,3,3,2,1,2,2,0,18–24,Male,Facebook
+R1387,2,2,2,1,2,2,0,25–34,Male,Facebook
+R1388,1,2,2,2,1,2,0,Below 18,Female,Instagram
+R1389,2,4,4,4,3,4,1,18–24,Female,YouTube
+R1390,3,2,2,3,3,3,1,18–24,Male,Facebook
+R1391,2,1,2,1,2,1,0,18–24,Male,Facebook
+R1392,3,3,3,3,3,4,1,18–24,Male,LinkedIn
+R1393,2,3,3,2,3,2,1,25–34,Female,YouTube
+R1394,3,1,1,2,3,1,1,18–24,Male,Facebook
+R1395,2,3,3,3,4,2,1,18–24,Male,YouTube
+R1396,1,1,3,4,2,1,0,18–24,Male,YouTube
+R1397,1,1,1,1,1,1,0,Below 18,Male,Twitter
+R1398,1,1,1,2,2,2,0,18–24,Female,Instagram
+R1399,2,1,2,1,1,2,0,18–24,Male,Facebook
+R1400,3,3,2,4,4,3,1,18–24,Male,Facebook
+R1401,2,2,2,2,2,2,0,18–24,Female,Facebook
+R1402,1,3,1,3,3,3,1,25–34,Male,YouTube
+R1403,1,2,1,3,2,1,0,25–34,Female,Facebook
+R1404,1,2,2,1,2,2,0,18–24,Male,YouTube
+R1405,3,3,2,3,3,2,1,18–24,Male,Twitter
+R1406,2,2,2,2,2,2,0,18–24,Female,Snapchat
+R1407,3,3,2,3,2,3,0,25–34,Male,Facebook
+R1408,3,3,3,4,4,3,1,18–24,Male,Facebook
+R1409,1,2,2,1,2,3,0,18–24,Male,TikTok
+R1410,2,4,3,3,3,4,1,18–24,Male,LinkedIn
+R1411,3,4,2,3,3,2,1,25–34,Male,Facebook
+R1412,2,4,4,3,4,4,1,18–24,Female,YouTube
+R1413,3,4,4,2,3,4,1,Below 18,Male,Instagram
+R1414,3,4,4,4,3,3,1,25–34,Male,YouTube
+R1415,3,1,2,3,3,1,1,18–24,Other,Instagram
+R1416,2,2,2,2,1,2,0,18–24,Male,YouTube
+R1417,1,1,1,1,1,1,0,Below 18,Female,Facebook
+R1418,3,4,3,3,4,4,1,18–24,Male,Instagram
+R1419,2,4,3,3,2,3,0,18–24,Female,Facebook
+R1420,3,3,3,2,3,3,1,18–24,Female,YouTube
+R1421,3,4,3,3,3,4,1,Below 18,Male,Instagram
+R1422,3,4,4,4,4,4,1,18–24,Male,Facebook
+R1423,1,1,1,1,1,1,0,18–24,Male,YouTube
+R1424,3,3,3,1,3,2,1,18–24,Male,Facebook
+R1425,3,2,2,2,2,2,0,18–24,Male,Facebook
+R1426,2,4,3,4,3,4,1,18–24,Female,Instagram
+R1427,3,3,4,3,3,4,1,18–24,Female,Facebook
+R1428,3,2,2,3,3,3,1,18–24,Male,Facebook
+R1429,1,1,3,4,2,1,0,18–24,Male,YouTube
+R1430,1,1,1,2,1,2,0,18–24,Female,Instagram
+R1431,3,3,3,3,3,3,1,18–24,Male,Facebook
+R1432,2,3,4,3,3,3,1,18–24,Female,Instagram
+R1433,1,2,2,1,2,3,0,18–24,Male,TikTok
+R1434,1,2,2,2,2,2,0,25–34,Male,Instagram
+R1435,3,3,3,4,4,3,1,18–24,Female,TikTok
+R1436,2,2,1,3,2,2,0,18–24,Female,Facebook
+R1437,2,3,4,3,4,3,1,18–24,Male,Instagram
+R1438,3,2,2,2,1,2,0,18–24,Male,Facebook
+R1439,3,3,3,3,3,4,1,18–24,Female,Facebook
+R1440,3,2,2,3,3,3,1,18–24,Male,Facebook
+R1441,1,2,1,2,3,2,1,25–34,Female,Instagram
+R1442,2,4,2,4,3,2,1,18–24,Male,Facebook
+R1443,3,3,3,2,2,3,0,18–24,Female,TikTok
+R1444,3,4,4,3,3,3,1,Below 18,Other,Facebook
+R1445,3,2,3,3,2,1,0,18–24,Male,Facebook
+R1446,3,4,4,3,3,3,1,Below 18,Other,Facebook
+R1447,3,2,3,3,2,2,0,25–34,Male,Facebook
+R1448,1,1,2,1,1,1,0,Below 18,Female,Snapchat
+R1449,3,3,3,2,3,3,1,18–24,Female,YouTube
+R1450,2,2,2,3,3,2,1,25–34,Male,YouTube
+R1451,3,2,3,3,2,2,0,18–24,Other,LinkedIn
+R1452,3,1,2,3,3,1,1,18–24,Other,Instagram
+R1453,3,2,2,2,2,2,0,18–24,Male,Facebook
+R1454,3,2,2,2,2,2,0,Below 18,Female,YouTube
+R1455,2,2,3,2,2,3,0,18–24,Female,Snapchat
+R1456,1,2,1,3,2,1,0,25–34,Female,Facebook
+R1457,3,1,4,1,1,1,0,25–34,Male,Facebook
+R1458,3,4,3,3,3,4,1,18–24,Male,Snapchat
+R1459,2,2,2,2,2,2,0,25–34,Female,Snapchat
+R1460,3,2,4,2,1,3,0,25–34,Male,YouTube
+R1461,2,4,4,3,4,3,1,25–34,Female,YouTube
+R1462,2,1,1,1,2,1,0,18–24,Female,Facebook
+R1463,3,3,3,3,3,4,1,18–24,Male,LinkedIn
+R1464,3,3,2,3,2,2,0,18–24,Male,Facebook
+R1465,3,4,4,4,3,3,1,18–24,Male,TikTok
+R1466,2,2,1,2,2,2,0,18–24,Male,Facebook
+R1467,3,4,4,4,2,3,0,18–24,Male,Facebook
+R1468,2,3,3,3,3,2,1,18–24,Female,Facebook
+R1469,3,4,3,3,4,4,1,18–24,Male,Instagram
+R1470,3,2,4,3,3,4,1,18–24,Male,Snapchat
+R1471,3,3,3,3,3,3,1,Below 18,Male,TikTok
+R1472,2,2,3,3,2,3,0,25–34,Male,Instagram
+R1473,2,3,2,2,2,2,0,18–24,Male,Facebook
+R1474,2,1,1,4,1,3,0,18–24,Male,Facebook
+R1475,1,2,2,2,2,2,0,18–24,Male,Instagram
+R1476,2,2,2,2,2,2,0,18–24,Male,Others
+R1477,1,2,2,1,2,2,0,18–24,Male,YouTube
+R1478,2,2,2,2,3,1,1,18–24,Female,Facebook
+R1479,1,1,1,1,1,1,0,25–34,Female,Facebook
+R1480,2,1,1,1,2,1,0,18–24,Female,Facebook
+R1481,3,4,4,4,3,4,1,Below 18,Male,Facebook
+R1482,2,4,2,4,3,4,1,25–34,Male,Facebook
+R1483,3,3,3,3,4,3,1,18–24,Female,Facebook
+R1484,3,2,2,4,3,3,1,Below 18,Other,TikTok
+R1485,3,2,4,1,1,3,0,18–24,Male,Instagram
+R1486,3,3,2,3,2,3,0,25–34,Male,Facebook
+R1487,1,2,4,4,2,4,0,25–34,Female,Facebook
+R1488,1,2,1,2,2,2,0,18–24,Male,Instagram
+R1489,2,2,2,2,2,2,0,25–34,Female,TikTok
+R1490,3,1,1,1,4,2,1,18–24,Female,Facebook
+R1491,3,4,3,3,3,4,1,18–24,Male,Snapchat
+R1492,3,4,4,4,4,4,1,18–24,Male,Facebook
+R1493,3,4,4,4,4,3,1,18–24,Male,Facebook
+R1494,3,2,3,2,2,3,0,18–24,Female,Facebook
+R1495,3,2,2,2,3,2,1,25–34,Female,Instagram
+R1496,1,1,1,1,1,1,0,25–34,Female,Facebook
+R1497,3,2,2,3,3,3,1,18–24,Male,Facebook
+R1498,2,4,2,4,4,4,1,18–24,Male,YouTube
+R1499,3,2,2,2,3,2,1,18–24,Male,Facebook
+R1500,3,3,3,3,3,2,1,18–24,Male,Facebook
+R1501,1,3,1,3,2,3,0,25–34,Female,Instagram

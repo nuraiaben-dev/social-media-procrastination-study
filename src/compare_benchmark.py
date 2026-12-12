@@ -12,15 +12,15 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from analyze import derive_participant_level
-from aggregation import derive_participant_level_proposed
+from analyze import derive_respondent_level
+from aggregation import derive_respondent_level_proposed
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 METHODS = {
-    "baseline": derive_participant_level,
-    "proposed": derive_participant_level_proposed,
+    "baseline": derive_respondent_level,
+    "proposed": derive_respondent_level_proposed,
 }
 
 
@@ -48,7 +48,7 @@ def command_output(command):
 
 
 def make_workload(sample, copies, id_column):
-    """Repeat the synthetic sample with unique participant IDs."""
+    """Repeat the synthetic sample with unique respondent IDs."""
     parts = []
 
     for copy_number in range(copies):
@@ -178,7 +178,7 @@ def main():
 
         print(
             f"Outputs match: {len(data)} input rows, "
-            f"{expected_rows} participants.",
+            f"{expected_rows} respondents.",
             flush=True,
         )
 
@@ -238,13 +238,13 @@ def main():
         "experiment": "baseline_vs_proposed_aggregation",
         "data_type": "repeated synthetic sample",
         "workload_note": (
-            "Sample copies have unique participant IDs. "
+            "Sample copies have unique respondent IDs. "
             "This tests input size and group-count scaling, "
             "not real student behaviour."
         ),
         "methods": {
-            "baseline": "analyze.derive_participant_level",
-            "proposed": "aggregation.derive_participant_level_proposed",
+            "baseline": "analyze.derive_respondent_level",
+            "proposed": "aggregation.derive_respondent_level_proposed",
         },
         "equivalence_check": "passed for all workloads",
         "python": sys.version,

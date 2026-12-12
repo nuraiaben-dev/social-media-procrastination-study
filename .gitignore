@@ -14,7 +14,7 @@ ENV/
 .ipynb_checkpoints/
 *.ipynb_checkpoints
 
-# The collected, pseudonymised diary data (data/raw/real_data.csv) and the
+# The collected, anonymous questionnaire data (data/raw/Social_Media_Impact_OnStudents.csv) and the
 # derived tables in data/processed/ ARE committed so the analysis is reproducible.
 data/interim/
 

@@ -1,4 +1,4 @@
-# The Impact of Short-Form Video Content on Student Procrastination and Academic Deadline Adherence
+# The Impact of Social Media Use on Student Procrastination and Perceived Academic Impact
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/downloads/release/python-3119/)
@@ -11,28 +11,28 @@
 
 **Institution:** [Narxoz]  
 
-**Date:** October–November 2026
+**Date:** October–December 2026
 
 ---
 
 ## Overview & Research Aim
 
-This repository contains the research protocol, methodology passport card, and reproducible analysis pipeline (including the analysis of the collected diary data) for an observational study examining whether short-form video consumption (TikTok, Instagram Reels, YouTube Shorts) is associated with increased procrastination and reduced academic deadline adherence among university students.
+This repository contains the research protocol, methodology passport card, and reproducible analysis pipeline (including the analysis of the collected questionnaire data) for an observational study examining whether students' social media use (daily time, use during study sessions, notification disruption) is associated with more frequent procrastination and with more frequent negative academic impact.
 
 **Research Question(s):**
 
-- **RQ1** (descriptive): What are students' average daily short-form video viewing time and baseline procrastination scores?
-- **RQ2** (associational): Is daily viewing time positively associated with procrastination?
-- **RQ3** (associational): Are viewing during academic tasks and viewing before bedtime associated with a higher proportion of missed academic deadlines?
+- **RQ1** (descriptive): How much time do students spend on social media per day, how often do they procrastinate, and how often do they report that their academic performance is affected?
+- **RQ2** (associational): Is more daily social media time associated with more frequent procrastination?
+- **RQ3** (associational): Are use of social media during study sessions and disruption of study by notifications associated with a higher chance of frequent negative academic impact?
 
-**Core hypothesis (H1 for RQ2):** There is a positive association (Spearman ρ > 0) between daily short-form video viewing time and procrastination scores.
+**Core hypothesis (H1 for RQ2):** There is a positive association (Spearman ρ > 0) between daily social media time and procrastination frequency.
 
-**Study Design:** Mixed-Methods — primary quantitative observational design (14-day diary + questionnaire + device screen-time evidence), with optional qualitative follow-up interviews.
+**Study Design:** Quantitative observational cross-sectional survey (one questionnaire, 1,501 rows in the provided file), with optional qualitative follow-up interviews proposed for a future study.
 
-**Two kinds of results live here.** (1) The analysis of the collected 14-day diary data
-(200 students), reported in [Analysis of the collected data](#analysis-of-the-collected-data).
-The design is observational, so the findings are associations, not causal effects.
-(2) A synthetic-data benchmark of the aggregation code ([Week 7 Benchmark](#week-7-benchmark)
+**Two kinds of results live here.** (1) The analysis of the collected questionnaire data
+(1,492 valid respondents), reported in [Analysis of the collected data](#analysis-of-the-collected-data).
+The design is observational and cross-sectional, so the findings are associations, not causal effects.
+(2) A synthetic-data benchmark of the derivation code ([Week 7 Benchmark](#week-7-benchmark)
 and [Task 3 Results](#task-3-results-and-discussion)), which evaluates software performance
 only and says nothing about student behaviour.
 
@@ -62,7 +62,7 @@ only and says nothing about student behaviour.
 ## Repository Structure
 
 ```
-shortform-video-procrastination-study/
+social-media-procrastination-study/
 │
 ├── README.md
 ├── LICENSE
@@ -78,16 +78,16 @@ shortform-video-procrastination-study/
 │   ├── sample/
 │   │   └── sample_data.csv            # synthetic, 10 rows
 │   ├── raw/
-│   │   ├── real_data.csv              # collected data (pseudonymised)
+│   │   ├── Social_Media_Impact_OnStudents.csv   # collected questionnaire data (anonymous)
 │   │   ├── test_run.jsonl             # benchmark logs (synthetic)
 │   │   ├── test_run_metadata.json
 │   │   ├── test_run_summary.json
 │   │   ├── comparison_run.jsonl
 │   │   └── comparison_run_metadata.json
 │   └── processed/
-│       ├── metrics_summary.csv        # benchmark statistics
-│       ├── real_results_summary.csv   # aggregate results, collected data
-│       └── real_participant_level.csv # one row per participant
+│       ├── metrics_summary.csv               # benchmark statistics
+│       ├── survey_results_summary.csv        # aggregate results, collected data
+│       └── survey_respondent_level.csv       # one row per respondent
 │
 ├── docs/
 │   ├── methodology.md
@@ -99,17 +99,17 @@ shortform-video-procrastination-study/
 │
 ├── reports/
 │   ├── figures/
-│   │   ├── real_fig1_viewing_vs_procrastination.{png,pdf}
-│   │   ├── real_fig2_irr_forest.{png,pdf}
+│   │   ├── real_fig1_usage_vs_procrastination.{png,pdf}
+│   │   ├── real_fig2_or_forest.{png,pdf}
 │   │   ├── fig1_latency_vs_load.{png,pdf}        # benchmark
 │   │   └── fig2_distribution_boxplot.{png,pdf}   # benchmark
 │   ├── paper_section_4.md
 │   └── task3_report.md                # benchmark report
 │
 └── src/
-    ├── common.py                      # shared helpers (late-task derivation)
-    ├── analyze.py                     # validation, X/S/B/P/L/A, RQ1-RQ3
-    ├── aggregation.py                 # one-pass aggregation (benchmark)
+    ├── common.py                      # shared helpers (ordinal coding, frequent flag)
+    ├── analyze.py                     # validation, X/P/S/N/R, RQ1-RQ3, guardrails
+    ├── aggregation.py                 # one-pass derivation (benchmark)
     ├── benchmark.py
     ├── compare_benchmark.py
     ├── process_data.py                # benchmark statistics
@@ -121,23 +121,23 @@ shortform-video-procrastination-study/
 
 ### Option A — Conda (Recommended)
 
-Run the pipeline in a few commands (the collected data are in `data/raw/real_data.csv`):
+Run the pipeline in a few commands (the collected data are in `data/raw/Social_Media_Impact_OnStudents.csv`):
 
 ```bash
 # 1. Clone the repository and enter directory
-git clone https://github.com/nuraiaben-dev/shortform-video-procrastination-study.git
-cd shortform-video-procrastination-study
+git clone https://github.com/nuraiaben-dev/social-media-procrastination-study.git
+cd social-media-procrastination-study
 
 # 2. Create and activate environment
 conda env create -f environment.yml
-conda activate shortform-study
+conda activate socialmedia-study
 # 3. Analyse the collected data (RQ1-RQ3, guardrails) and save the tables
-python src/analyze.py --config configs/config.yaml --input data/raw/real_data.csv --save
+python src/analyze.py --config configs/config.yaml --input data/raw/Social_Media_Impact_OnStudents.csv --save
 
 # 4. Or smoke-test the same pipeline on the synthetic sample (no real data needed)
-python src/analyze.py --config configs/config.yaml --input data/sample/sample_data.csv --min-valid-days 1
+python src/analyze.py --config configs/config.yaml --input data/sample/sample_data.csv
 
-# 5. Aggregation benchmark (synthetic sample only)
+# 5. Derivation benchmark (synthetic sample only)
 python src/benchmark.py --config configs/config.yaml
 ```
 
@@ -145,14 +145,14 @@ python src/benchmark.py --config configs/config.yaml
 
 ```bash
 # 1. Build the image
-docker build -t shortform-study .
+docker build -t socialmedia-study .
 
 # 2. Run the pipeline inside the container
-docker run --rm -v "$PWD":/work shortform-study \
-    python src/analyze.py --config configs/config.yaml --input data/sample/sample_data.csv --min-valid-days 1
+docker run --rm -v "$PWD":/work socialmedia-study \
+    python src/analyze.py --config configs/config.yaml --input data/sample/sample_data.csv
 ```
 
-**Expected output:** the script prints the data-quality report, descriptive estimates, the Spearman ρ with a directional p-value, the incidence-rate-ratio model and the viewing-pattern groups, and writes a log file to `results/run.log`. With `--save` it also writes `data/processed/real_results_summary.csv` and `data/processed/real_participant_level.csv`.
+**Expected output:** the script prints the data-quality report, descriptive estimates, the Spearman ρ with a directional p-value, the odds-ratio model, the usage-pattern groups and the guardrail checks, and writes a log file to `results/run.log`. With `--save` it also writes `data/processed/survey_results_summary.csv` and `data/processed/survey_respondent_level.csv`.
 
 ---
 
@@ -162,16 +162,16 @@ The table below summarises the metrics defined in the protocol. Estimated values
 
 | Metric | Role | Formula / Definition | Collection Source | Expected Direction |
 |---|---|---|---|---|
-| Procrastination score **P** | Primary (RQ2 outcome) | Sum of 16-item Tuckman scale (reverse-coded) | Baseline questionnaire | — |
-| Mean daily viewing **X** | Primary (RQ2 predictor) | Total valid viewing minutes / valid diary days | 14-day diary + device | — |
-| Late-submission rate **R** | Primary (RQ3 outcome) | 100 × L / A, for A > 0 | Deadline log | — |
+| Procrastination **P** | Primary (RQ2 outcome) | Frequency code 1–4 (*Rarely* … *Always*) | Questionnaire item `Procrastination` | — |
+| Daily social media time **X** | Primary (RQ2 predictor) | Category code 1–3 (< 1 h, 1–3 h, > 3 h) | Questionnaire item `SocialMediaHours` | — |
+| Frequent-impact rate **R** | Primary (RQ3 outcome) | 100 × respondents with `AcademicImpact` ≥ *Often* / respondents | Questionnaire item `AcademicImpact` | — |
 | Spearman **ρs** | Primary (RQ2 effect) | Rank correlation between X and P | Derived | ρs > 0 (H1) |
-| Adjusted **IRR** | Primary (RQ3 effect) | exp(β) from Poisson/NegBinom with log(A) offset | Derived | IRR > 1 (H1) |
-| Diary completeness | Guardrail | 100 × valid days / 14 (≥ 10 required) | Diary | ≥ 71% |
-| Proxy discrepancy | Guardrail | Diary minutes vs. app minutes | Diary vs. device | Report only |
-| On-time rate | Guardrail (secondary) | 100 × (A − L) / A | Deadline log | — |
+| Adjusted **OR** | Primary (RQ3 effect) | exp(β) from logistic regression of R on S, N, X (per answer category) | Derived | OR > 1 (H1) |
+| Item completeness | Guardrail | 100 × valid rows / file rows (≥ 95% required) | Questionnaire file | ≥ 95% |
+| Duplicate patterns | Guardrail | Share of rows identical to an earlier row; RQ2/RQ3 repeated on unique patterns | Questionnaire file | Report only |
+| S vs C consistency | Guardrail (secondary) | Spearman between `UsageDuringStudy` and `CheckingDuringStudy` | Questionnaire file | Report only |
 
-**Baseline / Reference group:** Students reporting *neither* study-time viewing *nor* bedtime viewing (the "neither" pattern group). Continuous predictors X, S, B are the primary adjusted predictors.
+**Baseline / Reference group:** Students with infrequent use of social media during study *and* infrequent notification disruption (the "neither" pattern group). Ordinal predictors S, N, X are the primary adjusted predictors.
 
 ---
 
@@ -181,7 +181,7 @@ The full **Methodology Passport Card** (Task 2 submission document) is available
 
 📄 [`docs/methodology.md`](docs/methodology.md)
 
-It contains: research type, hypotheses H0/H1, variable matrix (independent / dependent / controlled), primary and guardrail metrics, and the baseline definition.
+It contains: research type, hypotheses H0/H1, variable matrix (independent / dependent / controlled), primary and guardrail metrics, the baseline definition, and a table of how the earlier diary-based protocol was adapted to the questionnaire data.
 
 ---
 
@@ -197,11 +197,11 @@ It contains: research type, hypotheses H0/H1, variable matrix (independent / dep
 
 ## Data & Privacy
 
-- The collected diary data (`data/raw/real_data.csv`, 200 participants, 14 days, one row per participant-day) are published in this repository so that the analysis can be reproduced. They were collected following the protocol in [`docs/methodology.md`](docs/methodology.md) (informed consent, random study IDs).
-- The file contains only pseudonymised study IDs (`P001`…), age, gender and diary/questionnaire values. Names, contact information and the ID-to-person key are stored separately and never enter the repository.
-- Please do not attempt to re-identify participants.
-- A synthetic `data/sample/sample_data.csv` (10 rows) is included for pipeline testing and the aggregation benchmark.
-- Derived outputs (`data/processed/real_participant_level.csv`, `data/processed/real_results_summary.csv`) and figures are produced by `src/analyze.py` and the notebook.
+- The collected questionnaire data (`data/raw/Social_Media_Impact_OnStudents.csv`, 1,501 rows, one row per respondent) are published in this repository so that the analysis can be reproduced.
+- The file contains no names, contact details or identifiers: only age group, gender, most used platform and ordinal answers. The pipeline assigns `R0001`… from the row order for internal use only.
+- Please do not attempt to re-identify respondents.
+- A synthetic `data/sample/sample_data.csv` (10 rows) is included for pipeline testing and the derivation benchmark.
+- Derived outputs (`data/processed/survey_respondent_level.csv`, `data/processed/survey_results_summary.csv`) and figures are produced by `src/analyze.py` and the notebook.
 
 ---
 
@@ -210,14 +210,14 @@ It contains: research type, hypotheses H0/H1, variable matrix (independent / dep
 If you reference this protocol, please cite:
 
 ```bibtex
-@misc{akniet2026shortform,
+@misc{akniet2026socialmedia,
   author       = {Akniet, Nuray},
-  title        = {The Impact of Short-Form Video Content on Student Procrastination
-                  and Academic Deadline Adherence: Research Protocol and Reproducible Pipeline},
+  title        = {The Impact of Social Media Use on Student Procrastination
+                  and Perceived Academic Impact: Research Protocol and Reproducible Pipeline},
   year         = {2026},
   publisher    = {GitHub},
-  howpublished = {\url{https://github.com/nuraiaben-dev/shortform-video-procrastination-study}},
-  note         = {Research protocol and analysis of diary data}
+  howpublished = {\url{https://github.com/nuraiaben-dev/social-media-procrastination-study}},
+  note         = {Research protocol and analysis of questionnaire data}
 }
 ```
 
@@ -237,38 +237,38 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 
 ## Analysis of the collected data
 
-**Data.** 200 students, 2,360 participant-days (10–14 valid diary days each; no participant or day was excluded). The unit of analysis is the **participant**: the procrastination score is measured once per student, so the 2,360 days are aggregated to one row per participant before any test, and bootstrap intervals resample participants.
+**Data.** 1,501 questionnaire rows, 1,492 valid respondents (9 rows excluded: 3 with a missing answer and 6 where a question text had been pasted into the answer column). The unit of analysis is the **respondent**: every row is one student answering once, so there is no aggregation across days, and bootstrap intervals resample respondents. All answers are ordinal, so the tests are rank-based (Spearman) or use a binary outcome (logistic model); ORs are per one answer category.
 
 | Question | Result (95% CI) |
 |---|---|
-| RQ1: mean daily viewing X | 73.1 (69.5–76.7) min/day |
-| RQ1: mean Tuckman score P | 36.5 (34.7–38.3) points |
-| RQ1: late-task rate | 23.9 (22.0–25.8) % |
-| RQ2: Spearman ρ (X vs P), one-sided | 0.97 (0.96–0.98), p < 0.001 |
-| RQ3a: IRR for study-time viewing S (Holm p < 0.001) | 1.75 (1.26–2.42) |
-| RQ3b: IRR for bedtime viewing B (Holm p = 0.18) | 1.17 (0.83–1.64) |
-| IRR per +100 min/day of viewing | 3.66 (2.73–4.91) |
+| RQ1: respondents with more than 3 h of social media per day | 52.8 (50.3–55.4) % |
+| RQ1: procrastinate often or always | 52.2 (49.5–54.6) % |
+| RQ1: academic performance affected often or always (R) | 49.9 (47.2–52.3) % |
+| RQ2: Spearman ρ (X vs P), one-sided | 0.40 (0.36–0.45), p < 0.001 |
+| RQ3a: OR for use during study S (Holm p < 0.001) | 2.00 (1.70–2.35) per category |
+| RQ3b: OR for notification disruption N (Holm p < 0.001) | 2.60 (2.21–3.07) per category |
+| OR for daily time X (one-sided p < 0.001) | 1.51 (1.22–1.86) per category |
 
-Daily viewing and procrastination are strongly positively associated (H1 for RQ2 supported). Viewing during study time is associated with more late tasks; bedtime viewing is not clearly associated. The association is unusually strong, so the measurement of X and P should be discussed when reporting. The data are observational, so these are associations, not causal effects. Limitations (convenience sample, protocol covariates not collected, derivation of late tasks) are listed in the notebook.
+Daily social media time and procrastination are moderately and positively associated (H1 for RQ2 supported). Frequent use during study and frequent notification disruption are each associated with higher odds of frequent academic impact; descriptively, 15.3% of respondents with neither pattern report frequent impact versus 80.6% of those with both. Adding age group and gender hardly changes the estimates. **Robustness:** 75.3% of the 1,492 rows are exact copies of another row (369 unique response patterns). On the unique patterns the results for RQ2 (ρ = 0.38, 95% CI 0.28–0.48), S (OR 1.99) and N (OR 2.51) are almost unchanged, but the association of daily time X becomes weaker and its interval includes 1 (OR 1.31, 95% CI 0.87–1.97). The data are cross-sectional and self-reported, so these are associations, not causal effects. Limitations (unknown sampling, duplicate rows, only item names known for most questions, protocol covariates not collected) are listed in the notebook.
 
-![Viewing time and procrastination](reports/figures/real_fig1_viewing_vs_procrastination.png)
+![Procrastination by daily social media time](reports/figures/real_fig1_usage_vs_procrastination.png)
 
-![Incidence-rate ratios for late tasks](reports/figures/real_fig2_irr_forest.png)
+![Odds ratios for frequent academic impact](reports/figures/real_fig2_or_forest.png)
 
 **Reproduce:**
 
 ```bash
-python src/analyze.py --config configs/config.yaml --input data/raw/real_data.csv --save
+python src/analyze.py --config configs/config.yaml --input data/raw/Social_Media_Impact_OnStudents.csv --save
 jupyter notebook notebooks/01_data_analysis.ipynb
 ```
 
-Artifacts: [executed notebook](notebooks/01_data_analysis.ipynb), [aggregate results](data/processed/real_results_summary.csv), [domain model](docs/domain_model.md), [methodology](docs/methodology.md).
+Artifacts: [executed notebook](notebooks/01_data_analysis.ipynb), [aggregate results](data/processed/survey_results_summary.csv), [domain model](docs/domain_model.md), [methodology](docs/methodology.md).
 
 ## Week 7 Benchmark
 
 The benchmark measures the execution time of
-`derive_participant_level` on the 10-row synthetic sample.
-CSV reading, file writing and console output are outside
+`derive_respondent_level` on the 10-row synthetic sample.
+CSV reading, validation, file writing and console output are outside
 the timed section.
 
 ### Run
@@ -276,7 +276,7 @@ the timed section.
 With the project environment installed:
 
 ```bash
-conda activate shortform-study
+conda activate socialmedia-study
 python src/benchmark.py --config configs/config.yaml
 ```
 
@@ -291,10 +291,10 @@ All 100 measured runs completed successfully.
 |---|---:|
 | Successful runs | 100 |
 | Failed runs | 0 |
-| Mean | 3.520 ms |
-| Median | 3.516 ms |
-| p95 | 3.552 ms |
-| p99 | 3.566 ms |
+| Mean | 4.939 ms |
+| Median | 4.904 ms |
+| p95 | 5.179 ms |
+| p99 | 5.292 ms |
 
 These timings describe one local test on synthetic data.
 They are not findings about student behaviour.
@@ -312,14 +312,15 @@ Benchmark outputs use the synthetic sample only.
 
 ## Task 3 Results and Discussion
 
-*Performance benchmark of the aggregation step. All data in this section are synthetic.*
+*Performance benchmark of the derivation step. All data in this section are synthetic.*
 
 ### Experimental setup
 
-We compared two implementations of participant-level diary aggregation:
+We compared two implementations of the respondent-level derivation
+(answer labels to ordinal codes X, P, S, N, Y, C and the frequent-impact flag R):
 
-- **Baseline:** separate grouped aggregations followed by table merges.
-- **Proposed:** one grouped aggregation producing the same variables.
+- **Baseline:** one frame per variable followed by table merges on the respondent ID.
+- **Proposed:** one table built in a single pass from the coded columns.
 
 Both methods were tested on 10, 100, 1,000 and 10,000 synthetic rows.
 Outputs matched for every workload before timing.
@@ -327,6 +328,8 @@ Outputs matched for every workload before timing.
 Each method completed 10 warm-up and 100 measured runs per workload.
 Warm-up runs were excluded from final statistics. Method order was
 randomized within paired repetitions. All 800 measured runs succeeded.
+The runs were made in a Linux x86-64 cloud container (2 CPU cores, about 7 GiB RAM,
+Python 3.13, pandas 3.0.5); see `data/raw/comparison_run_metadata.json`.
 
 ### Results
 
@@ -336,10 +339,10 @@ p95, p99 and bootstrap 95% confidence intervals.
 
 | Input size (rows) | Baseline median (p25–p75), ms | Proposed median (p25–p75), ms | Speedup |
 |---:|---:|---:|---:|
-| 10 | 3.537 (3.517–3.571) | 1.910 (1.903–1.920) | 1.85× |
-| 100 | 3.635 (3.622–3.658) | 1.929 (1.921–1.938) | 1.88× |
-| 1,000 | 5.016 (4.991–5.171) | 2.193 (2.176–2.291) | 2.29× |
-| 10,000 | 20.647 (20.481–21.025) | 4.852 (4.797–4.975) | 4.26× |
+| 10 | 5.255 (5.151–5.456) | 1.694 (1.644–1.748) | 3.10× |
+| 100 | 5.565 (5.458–5.831) | 1.712 (1.663–1.759) | 3.25× |
+| 1,000 | 6.867 (6.526–7.514) | 1.883 (1.827–2.011) | 3.65× |
+| 10,000 | 13.499 (13.428–13.645) | 2.833 (2.792–2.879) | 4.77× |
 
 Speedup is the baseline median divided by the proposed median.
 
@@ -381,7 +384,7 @@ See the [study domain model, analysis pipeline and benchmark measurement boundar
 ### Limitations
 
 The benchmark used one computer and repeated synthetic sample data.
-Increasing workload size increased both row count and participant-group
+Increasing workload size increased both row count and respondent
 count. Their effects were not isolated.
 
 Bootstrap intervals use 5,000 resamples with seed 42 and describe

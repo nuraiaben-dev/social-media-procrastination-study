@@ -1,11 +1,11 @@
-participant_id,age,gender,date,viewing_minutes,viewing_during_study,viewing_before_bed,procrastination_score,tasks_planned,tasks_completed,deadline_status,screen_time_minutes,diary_completed
-S001,20,F,2026-10-01,95,1,1,52,2,1,late,100,1
-S001,20,F,2026-10-02,110,1,0,52,2,1,late,115,1
-S002,21,M,2026-10-01,40,0,0,31,3,3,on_time,45,1
-S002,21,M,2026-10-02,45,0,1,31,3,3,on_time,50,1
-S003,19,Other,2026-10-01,180,1,1,61,2,0,missed,190,1
-S003,19,Other,2026-10-02,165,1,1,61,2,0,missed,170,1
-S004,22,F,2026-10-01,25,0,0,28,3,3,on_time,30,1
-S004,22,F,2026-10-02,30,0,0,28,3,3,on_time,28,1
-S005,20,M,2026-10-01,140,1,0,59,2,1,late,150,1
-S005,20,M,2026-10-02,155,1,1,59,2,1,late,160,1
+respondent_id,AgeGroup,Gender,SocialMediaHours,UsageDuringStudy,FocusReduction,Procrastination,CheckingDuringStudy,CourseworkDistraction,TimeManagementDifficulty,NotificationDisruption,Multitasking,TimeLost,StudyDelay,UsageLimitation,AcademicImpact,ProductivityWithoutSM,MostUsedPlatform,BreakFrequency,ProductivityImpact
+S001,18–24,Female,More than 3 hours,Always,Significantly,Always,Always,Significantly,Significantly,Always,Always,Always,Often,Rarely,Always,Significantly,TikTok,Always,Significantly
+S002,25–34,Male,Less than 1 hour,Rarely,Not at all,Rarely,Rarely,Not at all,Slightly,Rarely,Rarely,Rarely,Rarely,Always,Rarely,Not at all,LinkedIn,Rarely,Not at all
+S003,18–24,Other,1–3 hours,Sometimes,Moderately,Sometimes,Often,Moderately,Moderately,Sometimes,Often,Sometimes,Sometimes,Often,Sometimes,Moderately,Instagram,Sometimes,Moderately
+S004,Below 18,Female,More than 3 hours,Often,Significantly,Often,Often,Moderately,Significantly,Often,Sometimes,Often,Often,Sometimes,Often,Significantly,YouTube,Often,Moderately
+S005,18–24,Male,1–3 hours,Sometimes,Slightly,Rarely,Sometimes,Slightly,Slightly,Often,Sometimes,Rarely,Sometimes,Often,Sometimes,Slightly,Facebook,Sometimes,Slightly
+S006,25–34,Female,Less than 1 hour,Rarely,Slightly,Sometimes,Rarely,Slightly,Not at all,Sometimes,Rarely,Rarely,Rarely,Often,Rarely,Slightly,Twitter,Rarely,Slightly
+S007,18–24,Male,More than 3 hours,Always,Moderately,Often,Always,Significantly,Moderately,Always,Often,Always,Always,Sometimes,Often,Moderately,Snapchat,Often,Significantly
+S008,Below 18,Female,1–3 hours,Often,Moderately,Sometimes,Sometimes,Moderately,Moderately,Often,Often,Sometimes,Often,Sometimes,Sometimes,Moderately,Instagram,Sometimes,Moderately
+S009,18–24,Male,More than 3 hours,Often,Significantly,Always,Often,Significantly,Significantly,Often,Always,Often,Always,Rarely,Always,Significantly,Facebook,Always,Significantly
+S010,25–34,Female,1–3 hours,Sometimes,Slightly,Sometimes,Sometimes,Slightly,Moderately,Rarely,Sometimes,Sometimes,Sometimes,Often,Sometimes,Slightly,Others,Sometimes,Slightly

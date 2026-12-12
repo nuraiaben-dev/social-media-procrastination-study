@@ -1,14 +1,14 @@
 # ============================================================
-# Dockerfile — reproducible environment for the short-form
-# video / procrastination study analysis pipeline.
+# Dockerfile — reproducible environment for the social media
+# / procrastination study analysis pipeline.
 #
-# Build:  docker build -t shortform-study .
+# Build:  docker build -t socialmedia-study .
 # Run (synthetic sample, works without the collected data):
-#         docker run --rm -v "$PWD":/work shortform-study \
+#         docker run --rm -v "$PWD":/work socialmedia-study \
 #             python src/analyze.py --config configs/config.yaml \
-#                                   --input data/sample/sample_data.csv --min-valid-days 1
-# Run (collected data, mount it at data/raw/real_data.csv):
-#         ... --input data/raw/real_data.csv --save
+#                                   --input data/sample/sample_data.csv
+# Run (collected data, in data/raw/Social_Media_Impact_OnStudents.csv):
+#         ... --input data/raw/Social_Media_Impact_OnStudents.csv --save
 # ============================================================
 
 # ---- Base image (pinned) ----
@@ -16,8 +16,8 @@ FROM continuumio/miniconda3:24.1.2-0
 
 # ---- Metadata ----
 LABEL maintainer="Nuray Akniet <nuraiaben-dev@users.noreply.github.com>"
-LABEL description="Analysis pipeline: short-form video & procrastination study"
-LABEL version="0.1.0"
+LABEL description="Analysis pipeline: social media & procrastination study"
+LABEL version="0.3.0"
 
 # ---- Working directory ----
 WORKDIR /work
@@ -30,10 +30,10 @@ RUN conda env create -f /work/environment.yml && \
     conda clean -afy
 
 # ---- Make 'conda run' the default entrypoint ----
-# This ensures all commands use the 'shortform-study' environment
+# This ensures all commands use the 'socialmedia-study' environment
 # without requiring 'conda activate' (which does not work in non-interactive
 # 'docker run' shells by default).
-SHELL ["conda", "run", "-n", "shortform-study", "/bin/bash", "-c"]
+SHELL ["conda", "run", "-n", "socialmedia-study", "/bin/bash", "-c"]
 
 # ---- Copy the rest of the project ----
 COPY . /work
@@ -41,5 +41,4 @@ COPY . /work
 # ---- Default command: run the analysis on the sample data ----
 CMD ["python", "src/analyze.py", \
      "--config", "configs/config.yaml", \
-     "--input", "data/sample/sample_data.csv", \
-     "--min-valid-days", "1"]
+     "--input", "data/sample/sample_data.csv"]

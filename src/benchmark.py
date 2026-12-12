@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from analyze import derive_participant_level
+from analyze import derive_respondent_level, validate_survey
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -50,17 +50,15 @@ def mac_hardware():
     }
 
 
-def check_guardrails(df):
-    """Verify that diary completeness matches research criteria (>=10 days)."""
-    # Считаем количество дней на каждого участника
-    days_per_participant = df.groupby("participant_id").size()
-    valid_participants = (days_per_participant >= 10).sum()
-    total_participants = len(days_per_participant)
-    
+def check_guardrails(report, cfg):
+    """Verify item completeness against the research criterion (outside timing)."""
+    share = report["rows_clean"] / report["rows_input"]
+    threshold = cfg["observation"]["min_complete_share"]
     print(
-        f"[INFO] Guardrail check: {valid_participants}/{total_participants} participants passed criteria (>=10 days)."
+        f"[INFO] Guardrail check: {report['rows_clean']}/{report['rows_input']} "
+        f"rows complete ({100 * share:.1f}%, required >= {100 * threshold:.0f}%)."
     )
-    return valid_participants == total_participants
+    return share >= threshold
 
 
 def main():
@@ -88,19 +86,17 @@ def main():
 
     np.random.seed(seed)
 
-    # ИЗМЕНЕНИЕ 1: Жестко задаем путь к нашим новым данным
     input_path = project_path(
-        settings.get("input_path", "data/raw/real_data.csv")
+        settings.get("input_path", "data/sample/sample_data.csv")
     )
     output_path = project_path(
         settings.get("output_path", "data/raw/test_run.jsonl")
     )
 
     # Reading the CSV is outside the timed function.
-    data = pd.read_csv(input_path)
-    
-    # ИЗМЕНЕНИЕ 2: Запускаем Guardrail проверку на новых данных
-    check_guardrails(data)
+    # Validation and the guardrail check are also outside the timed section.
+    data, report = validate_survey(pd.read_csv(input_path), cfg)
+    check_guardrails(report, cfg)
 
     records = []
 
@@ -114,7 +110,7 @@ def main():
         start = time.perf_counter_ns()
 
         try:
-            result = derive_participant_level(data, cfg)
+            result = derive_respondent_level(data, cfg)
         except Exception as exc:
             elapsed_ns = time.perf_counter_ns() - start
             error = {
@@ -186,7 +182,7 @@ def main():
 
     metadata = {
         "timestamp_utc": timestamp(),
-        "target_function": "derive_participant_level",
+        "target_function": "derive_respondent_level",
         "python": sys.version,
         "os": platform.platform(),
         **mac_hardware(),

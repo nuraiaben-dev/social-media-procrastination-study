@@ -1,23 +1,22 @@
-"""Shared helpers used by the analysis and the aggregation benchmark."""
+"""Shared helpers used by the analysis and the derivation benchmark."""
 
-import numpy as np
 import pandas as pd
 
 
-def add_late_tasks(df: pd.DataFrame, cfg: dict) -> pd.DataFrame:
-    """Add the day-level late-task count L_day.
+def encode_ordinal(series: pd.Series, mapping: dict) -> pd.Series:
+    """Translate answer labels into ordinal codes (1 = lowest category).
 
-    The diary records, for every day, how many tasks were planned and how
-    many were completed on time. A task that is not completed by its
-    deadline is late (submitted late) or missed (not submitted), and the
-    protocol counts both as late tasks:
-
-        L_day = max(tasks_planned - tasks_completed, 0)
-
-    Returns a copy; the input frame is not modified.
+    The input must already be validated: every label is a key of `mapping`.
+    Returns an int64 series with the same index as the input.
     """
-    col = cfg["columns"]
-    out = df.copy()
-    unfinished = out[col["tasks_due"]] - out[col["tasks_completed"]]
-    out[col["late_tasks"]] = unfinished.clip(lower=0)
-    return out
+    return series.map(mapping).astype("int64")
+
+
+def frequent_flag(codes: pd.Series, cfg: dict) -> pd.Series:
+    """1 when the answer is 'frequent' (code >= frequent_threshold), else 0.
+
+    With the frequency scale (Rarely=1 ... Always=4) and the default
+    threshold 3, "frequent" means *Often* or *Always*.
+    """
+    thr = cfg["analysis"]["frequent_threshold"]
+    return (codes >= thr).astype("int64")

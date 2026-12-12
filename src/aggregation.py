@@ -1,32 +1,31 @@
 import pandas as pd
 
-from common import add_late_tasks
+from common import encode_ordinal, frequent_flag
 
 
-def derive_participant_level_proposed(df, cfg):
-    """Aggregate diary data with one groupby operation."""
+def derive_respondent_level_proposed(df, cfg):
+    """Derive the respondent-level variables in one pass.
+
+    Builds the output table from a single dictionary of coded columns
+    instead of one frame per variable followed by merges. The result must
+    equal analyze.derive_respondent_level.
+    """
     col = cfg["columns"]
+    scales = cfg["scales"]
+    items = cfg["items"]
 
-    # Use the same filtering rule as the baseline.
-    data = df[df[col["viewing_minutes"]] >= 0]
-    data = add_late_tasks(data, cfg)
+    def code(key):
+        column = col[key]
+        return encode_ordinal(df[column], scales[items[column]]).reset_index(drop=True)
 
-    result = (
-        data.groupby(col["id"])
-        .agg(
-            valid_days=(col["viewing_minutes"], "size"),
-            sum_viewing=(col["viewing_minutes"], "sum"),
-            sum_study=(col["study_time_viewing"], "sum"),
-            sum_bedtime=(col["bedtime_viewing"], "sum"),
-            P=(col["tuckman_score"], "first"),
-            L=(col["late_tasks"], "sum"),
-            A=(col["tasks_due"], "sum"),
-        )
-        .reset_index()
-    )
-
-    result["X"] = result["sum_viewing"] / result["valid_days"]
-    result["S"] = result["sum_study"] / result["valid_days"]
-    result["B"] = result["sum_bedtime"] / result["valid_days"]
-
+    result = pd.DataFrame({
+        col["id"]: df[col["id"]].reset_index(drop=True),
+        "X": code("hours"),
+        "P": code("procrastination"),
+        "S": code("study_use"),
+        "N": code("notifications"),
+        "Y": code("academic_impact"),
+        "C": code("checking"),
+    })
+    result["R"] = frequent_flag(result["Y"], cfg)
     return result

@@ -1,7 +1,7 @@
 # Reproducibility & Audit Checklist
 
-**Project:** The Impact of Short-Form Video Content on Student Procrastination and Academic Deadline Adherence  
-**Repository:** https://github.com/nuraiaben-dev/shortform-video-procrastination-study  
+**Project:** The Impact of Social Media Use on Student Procrastination and Perceived Academic Impact  
+**Repository:** https://github.com/nuraiaben-dev/social-media-procrastination-study  
 **Reviewer time to complete this checklist:** ≤ 2 minutes
 
 ---
@@ -17,7 +17,7 @@ Open the repository in a browser. Tick each box. If **all 7 items** are checked,
 - [ ] `environment.yml` (or `requirements.txt`) exists in the repository root.
 - [ ] Every package has an **exact version** (e.g. `pandas=2.2.2`, not `pandas>=2.0`).
 - [ ] Python version is pinned (e.g. `python=3.11.9`).
-- [ ] Optionally, a `Dockerfile` is present and builds with `docker build -t shortform-study .`
+- [ ] Optionally, a `Dockerfile` is present and builds with `docker build -t socialmedia-study .`
 
 **Where to look:** [`environment.yml`](../environment.yml), [`Dockerfile`](../Dockerfile)
 
@@ -26,7 +26,7 @@ Open the repository in a browser. Tick each box. If **all 7 items** are checked,
 ## ✅ 2. Experiment parameters are externalised in a config file
 
 - [ ] A `config.yaml` (or `config.json`) exists.
-- [ ] All tunable parameters — observation window, minimum valid days, alpha, seed, paths — are in the config, **not hard-coded** in the script.
+- [ ] All tunable parameters — answer scales and column names, completeness threshold, alpha, seed, paths — are in the config, **not hard-coded** in the script.
 - [ ] The config is committed to the repository.
 
 **Where to look:** [`configs/config.yaml`](../configs/config.yaml)
@@ -36,7 +36,7 @@ Open the repository in a browser. Tick each box. If **all 7 items** are checked,
 ## ✅ 3. Entry-point script runs end-to-end on the sample data
 
 - [ ] An executable script exists under `src/` (e.g. `src/analyze.py`).
-- [ ] Running the three Quickstart commands from `README.md` completes **without errors**.
+- [ ] Running the Quickstart commands from `README.md` completes **without errors**.
 - [ ] The script produces a log file in `results/` and prints a summary to the console.
 
 **Where to look:** [`src/analyze.py`](../src/analyze.py), [`README.md` → Quickstart](../README.md#quickstart--reproducibility-guide)
@@ -45,9 +45,9 @@ Open the repository in a browser. Tick each box. If **all 7 items** are checked,
 
 ## ✅ 4. Sample data is included for pipeline testing
 
-- [ ] A small synthetic sample (5–10 rows) exists under `data/sample/`.
+- [ ] A small synthetic sample (5–10 rows) exists under `data/sample/` (10 synthetic respondents).
 - [ ] The sample schema matches the columns the analysis script expects.
-- [ ] The committed collected data (`data/raw/real_data.csv`) contain only pseudonymised study IDs, age and gender, with no names or contact details.
+- [ ] The committed collected data (`data/raw/Social_Media_Impact_OnStudents.csv`) contain only age group, gender, platform and ordinal answers, with no names, identifiers or contact details.
 
 **Where to look:** [`data/sample/sample_data.csv`](../data/sample/sample_data.csv)
 

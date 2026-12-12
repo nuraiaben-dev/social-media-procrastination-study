@@ -4,8 +4,8 @@
   "failed_runs": 0,
   "error_rate": 0.0,
   "latency_scope": "successful measured runs only",
-  "mean_ms": 3.51957496,
-  "median_ms": 3.516458,
-  "p95_ms": 3.5519621999999997,
-  "p99_ms": 3.56595208
+  "mean_ms": 4.93942615,
+  "median_ms": 4.904446999999999,
+  "p95_ms": 5.1790485,
+  "p99_ms": 5.2921746800000005
 }

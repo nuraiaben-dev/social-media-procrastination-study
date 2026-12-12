@@ -34,7 +34,7 @@ $$
 S = \frac{median(x_{baseline})}{median(x_{proposed})}
 $$
 
-A value $S > 1$ indicates that the proposed method is faster than the baseline; e.g., $S = 4.26$ means the proposed method is 4.26 times faster.
+A value $S > 1$ indicates that the proposed method is faster than the baseline; e.g., $S = 4.77$ means the proposed method is 4.77 times faster.
 
 ### 4.2 Notation Table
 
@@ -55,14 +55,14 @@ Table 1 summarizes the symbols used in the formal definitions above.
 ### 4.3 Baseline vs. Proposed: Execution-Time Comparison
 
 <a id="table1"></a>
-**Table 1.** Median execution time (ms) with interquartile range (p25–p75) and speedup for baseline and proposed aggregation methods across four input sizes. Best median per row in **bold**.
+**Table 1.** Median execution time (ms) with interquartile range (p25–p75) and speedup for baseline and proposed derivation methods across four input sizes. Best median per row in **bold**; the speedup is not bold.
 
 | Input rows | Baseline median (ms) | Proposed median (ms) | Speedup $S$ |
 |---:|---:|---:|---:|
-| 10 | 3.537 (3.517–3.571) | **1.910** (1.903–1.920) | 1.85× |
-| 100 | 3.635 (3.622–3.658) | **1.929** (1.921–1.938) | 1.88× |
-| 1,000 | 5.016 (4.992–5.171) | **2.193** (2.176–2.291) | 2.29× |
-| 10,000 | 20.647 (20.481–21.025) | **4.852** (4.797–4.975) | **4.26×** |
+| 10 | 5.255 (5.151–5.456) | **1.694** (1.644–1.748) | 3.10× |
+| 100 | 5.565 (5.458–5.831) | **1.712** (1.663–1.759) | 3.25× |
+| 1,000 | 6.867 (6.526–7.514) | **1.883** (1.827–2.011) | 3.65× |
+| 10,000 | 13.499 (13.428–13.645) | **2.833** (2.792–2.879) | 4.77× |
 
 *Note.* Speedup is defined as $S = median(x_{baseline}) / median(x_{proposed})$. A value $S > 1$ indicates that the proposed method is faster. Both methods produced matching outputs on every tested workload; all 800 measured runs completed without errors (error rate = 0%).
 
@@ -74,25 +74,25 @@ The quantitative results from [Table 1](#table1) are visualized in the figures b
 <a id="figure1"></a>
 ![Figure 1](figures/fig1_latency_vs_load.png)
 
-**Figure 1.** Median execution time (ms) versus input size (logarithmic scale) for the baseline and proposed aggregation methods. Vertical bars represent bootstrap 95% confidence intervals for the median ($B = 5000$ resamples, seed = 42). The proposed method has a lower median at every tested input size; the gap widens with input size, reaching a 4.26× speedup at 10,000 rows. The shaded bars indicate that the median is estimated precisely within each session, but they do not capture variation across machines or sessions.
+**Figure 1.** Median execution time (ms) versus input size (logarithmic scale) for the baseline and proposed derivation methods. Vertical bars represent bootstrap 95% confidence intervals for the median ($B = 5000$ resamples, seed = 42). The proposed method has a lower median at every tested input size; the gap widens with input size, reaching a 4.77× speedup at 10,000 rows. The shaded bars indicate that the median is estimated precisely within each session, but they do not capture variation across machines or sessions.
 
 <a id="figure2"></a>
 ![Figure 2](figures/fig2_distribution_boxplot.png)
 
-**Figure 2.** Distribution of execution time (ms) for the baseline and proposed methods across four input sizes. Each box represents the interquartile range (p25–p75); whiskers extend to the most extreme observations within 1.5×IQR of the box; points beyond the whiskers are retained as outliers. Offset markers and bars show medians and their bootstrap 95% confidence intervals. Each panel uses its own vertical scale to accommodate the growth in execution time with input size. The baseline exhibits a longer upper tail at 10,000 rows (p99 ≈ 33 ms), whereas the proposed method remains tightly concentrated (p99 ≈ 5.9 ms).
+**Figure 2.** Distribution of execution time (ms) for the baseline and proposed methods across four input sizes. Each box represents the interquartile range (p25–p75); whiskers extend to the most extreme observations within 1.5×IQR of the box; points beyond the whiskers are retained as outliers. Offset markers and bars show medians and their bootstrap 95% confidence intervals. Each panel uses its own vertical scale to accommodate the growth in execution time with input size. The baseline exhibits a longer upper tail at 10,000 rows (p99 ≈ 18.9 ms), whereas the proposed method remains tightly concentrated (p99 ≈ 3.1 ms).
 
 ### 4.5 Discussion and Limitations
 
-As shown in [Table 1](#table1), the proposed aggregation method consistently reduced median execution time relative to the baseline across all tested input sizes. At 10,000 rows, the median dropped from 20.647 ms to 4.852 ms, corresponding to a 4.26× speedup. [Figure 2](#figure2) further suggests that the proposed method is more stable: the baseline's 99th percentile reached approximately 33 ms, whereas the proposed method remained below 6 ms. A plausible explanation is that the baseline performs separate grouped aggregations followed by table merges, so its cost grows with the number of participant groups as well as with row count, whereas the proposed method performs a single grouped aggregation. Within the tested workload range, these results suggest that one-pass aggregation is preferable for participant-level diary aggregation at 10,000+ rows.
+As shown in [Table 1](#table1), the proposed derivation method consistently reduced median execution time relative to the baseline across all tested input sizes. At 10,000 rows, the median dropped from 13.499 ms to 2.833 ms, corresponding to a 4.77× speedup. [Figure 2](#figure2) further suggests that the proposed method is more stable: the baseline's 99th percentile reached approximately 19 ms, whereas the proposed method remained near 3 ms. A plausible explanation is that the baseline builds one frame per variable and merges them on the respondent ID, so it pays a fixed merge cost for every variable in addition to a cost that grows with row count, whereas the proposed method builds the table in a single pass without merges. Within the tested workload range, these results suggest that one-pass derivation is preferable for the respondent-level coding step at 10,000+ rows.
 
-These results concern computational performance on synthetic data within a single session on one machine. They do not establish a behavioral association between short-form video use and student procrastination. The pipeline is validated only as a fast and reproducible tool for future analysis of real participant data.
+These results concern computational performance on synthetic data within a single session on one machine. They do not establish a behavioral association between social media use and student procrastination; the behavioural results are reported separately in the README and the notebook. The pipeline is validated only as a fast and reproducible tool for the analysis of questionnaire data.
 
 #### 4.5.1 Threats to Validity
 
 **Internal validity.** All measurements were collected on a single machine in a single session. The bootstrap confidence intervals ($B = 5000$, seed = 42) describe within-session uncertainty under an independent-run assumption; they do not capture variation across machines, operating systems, or separate sessions. With $n = 100$ measurements per condition, p99 estimates are approximate, and should be interpreted as indicative rather than precise. Warm-up runs ($n_{warmup} = 10$) were discarded to reduce cold-start effects, but residual order effects cannot be excluded.
 
-**External validity.** Both methods were evaluated on synthetic rows derived from the committed 10-row sample, using a single Python/pandas implementation stack. The results therefore may not generalize to real diary data with realistic missingness, to alternative implementations (e.g., SQL-based aggregation), or to other hardware configurations. In addition, the experimental workload increased row count and participant-group count together; their separate effects were not isolated, so the observed speedup cannot be attributed to either factor alone.
+**External validity.** Both methods were evaluated on synthetic rows derived from the committed 10-row sample, using a single Python/pandas implementation stack, in a Linux x86-64 cloud container (2 CPU cores, Python 3.13, pandas 3.0.5). The results therefore may not generalize to real questionnaire data with missing or invalid answers, to alternative implementations (e.g., SQL-based coding), or to other hardware configurations. In addition, the experimental workload increased row count and the number of distinct respondent IDs together; their separate effects were not isolated, so the observed speedup cannot be attributed to either factor alone.
 
-**Construct validity.** Execution time was measured only for the `derive_participant_level` function; CSV reading, file writing, and console output were outside the timed section. The reported timings therefore reflect the aggregation step in isolation, not end-to-end pipeline latency. Speedup $S$ is a ratio of medians and does not by itself characterize tail behavior, which is why percentile-based summaries are reported alongside it.
+**Construct validity.** Execution time was measured only for the `derive_respondent_level` function; CSV reading, file writing, and console output were outside the timed section. The reported timings therefore reflect the derivation step in isolation, not end-to-end pipeline latency. Speedup $S$ is a ratio of medians and does not by itself characterize tail behavior, which is why percentile-based summaries are reported alongside it.
 
-**Scope of claims.** Within the tested envelope (10–10,000 synthetic rows, one machine, one session, pandas implementation), the results suggest that one-pass aggregation reduces median execution time by a factor of 1.85× to 4.26×. These findings evaluate software performance only and should not be read as evidence for or against any behavioral hypothesis about short-form video consumption and academic procrastination.
+**Scope of claims.** Within the tested envelope (10–10,000 synthetic rows, one machine, one session, pandas implementation), the results suggest that one-pass derivation reduces median execution time by a factor of 3.10× to 4.77×. These findings evaluate software performance only and should not be read as evidence for or against any behavioral hypothesis about social media use and academic procrastination.
