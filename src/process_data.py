@@ -150,6 +150,43 @@ def summarize_measurements(data, seed=42, n_bootstrap=5000):
     return pd.DataFrame(rows)
 
 
+def speedup_intervals(data, seed=42, n_bootstrap=5000,
+                      reference="baseline"):
+    """Speedup of every method versus `reference`, with bootstrap 95% CIs.
+
+    S = median(reference) / median(method) and the same ratio for p95 and
+    p99. Both methods run in every paired repetition, so repetitions are
+    resampled as pairs (same indices for both methods).
+    """
+    rng = np.random.default_rng(seed)
+    rows = []
+    ok = data.loc[data["success"] == True]
+    for input_rows, group in ok.groupby("input_rows", sort=True):
+        wide = group.pivot(index="repetition", columns="method",
+                           values="duration_ms").dropna()
+        if reference not in wide or len(wide) < 2:
+            continue
+        idx = rng.integers(0, len(wide), size=(n_bootstrap, len(wide)))
+        for method in wide.columns:
+            if method == reference:
+                continue
+            ref = wide[reference].to_numpy()
+            met = wide[method].to_numpy()
+            row = {"method": method, "reference": reference,
+                   "input_rows": int(input_rows), "paired_runs": len(wide),
+                   "bootstrap_resamples": n_bootstrap, "bootstrap_seed": seed}
+            for label, q in (("median", 0.50), ("p95", 0.95), ("p99", 0.99)):
+                point = np.quantile(ref, q) / np.quantile(met, q)
+                boot = (np.quantile(ref[idx], q, axis=1)
+                        / np.quantile(met[idx], q, axis=1))
+                lo, hi = np.quantile(boot, [0.025, 0.975])
+                row[f"speedup_{label}"] = float(point)
+                row[f"speedup_{label}_ci_low"] = float(lo)
+                row[f"speedup_{label}_ci_high"] = float(hi)
+            rows.append(row)
+    return pd.DataFrame(rows)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -178,6 +215,11 @@ def main():
     output_path.parent.mkdir(parents=True, exist_ok=True)
     summary.to_csv(output_path, index=False)
 
+    speedup = speedup_intervals(measured, seed=args.seed,
+                                n_bootstrap=args.bootstrap)
+    speedup_path = output_path.with_name(output_path.stem + "_speedup.csv")
+    speedup.to_csv(speedup_path, index=False)
+
     columns = [
         "method", "input_rows", "successful_runs",
         "failed_runs", "median_ms",
@@ -186,7 +228,12 @@ def main():
     ]
 
     print(summary[columns].round(4).to_string(index=False))
+    print("\nSpeedup versus baseline (ratio of medians, bootstrap 95% CI):")
+    print(speedup[["method", "input_rows", "speedup_median",
+                   "speedup_median_ci_low", "speedup_median_ci_high",
+                   "speedup_p95", "speedup_p99"]].round(2).to_string(index=False))
     print(f"\nSummary saved to: {output_path}")
+    print(f"Speedup table saved to: {speedup_path}")
 
 
 if __name__ == "__main__":

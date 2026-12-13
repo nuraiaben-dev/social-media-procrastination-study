@@ -1,4 +1,4 @@
-# The Impact of Social Media Use on Student Procrastination and Perceived Academic Impact
+# Associations Between Social Media Use and Student Procrastination and Perceived Academic Impact
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/downloads/release/python-3119/)
@@ -212,7 +212,7 @@ If you reference this protocol, please cite:
 ```bibtex
 @misc{akniet2026socialmedia,
   author       = {Akniet, Nuray},
-  title        = {The Impact of Social Media Use on Student Procrastination
+  title        = {Associations Between Social Media Use and Student Procrastination
                   and Perceived Academic Impact: Research Protocol and Reproducible Pipeline},
   year         = {2026},
   publisher    = {GitHub},
@@ -310,45 +310,82 @@ Timings may differ across machines and runs.
 Only synthetic benchmark outputs are committed.
 Benchmark outputs use the synthetic sample only.
 
+## One-command run and tests
+
+```bash
+bash run_all.sh            # tests, analysis, benchmark processing, memory, figures, tables
+bash run_all.sh --rerun    # additionally repeats the two timing sessions (timings will differ)
+python -m pytest -q tests  # 13 correctness tests (hand-calculated cases, edge cases)
+```
+
+The numbers in the README, reports and paper tables come from
+`python src/benchmark_tables.py`, which reads `data/processed/*.csv`.
+Ethics, risks and trade-offs: [docs/ethics_risks_tradeoffs.md](docs/ethics_risks_tradeoffs.md).
+
 ## Task 3 Results and Discussion
 
 *Performance benchmark of the derivation step. All data in this section are synthetic.*
 
 ### Experimental setup
 
-We compared two implementations of the respondent-level derivation
+Three implementations of the respondent-level derivation were compared
 (answer labels to ordinal codes X, P, S, N, Y, C and the frequent-impact flag R):
 
 - **Baseline:** one frame per variable followed by table merges on the respondent ID.
+- **Tuned baseline:** one Series per variable indexed by the respondent ID and joined once.
+  It was added so that the proposed method is not compared only with a weak reference.
 - **Proposed:** one table built in a single pass from the coded columns.
 
-Both methods were tested on 10, 100, 1,000 and 10,000 synthetic rows.
-Outputs matched for every workload before timing.
+**Benchmark input.** The workloads are the committed 10-row synthetic sample repeated
+to 10, 100, 1,000 and 10,000 rows with unique respondent IDs. One row is one respondent,
+so row count and number of distinct IDs grow together; their separate effects were not
+isolated. The real survey (1,492 valid rows) is not used for timing.
 
-Each method completed 10 warm-up and 100 measured runs per workload.
-Warm-up runs were excluded from final statistics. Method order was
-randomized within paired repetitions. All 800 measured runs succeeded.
-The runs were made in a Linux x86-64 cloud container (2 CPU cores, about 7 GiB RAM,
-Python 3.13, pandas 3.0.5); see `data/raw/comparison_run_metadata.json`.
+**Percentile convention.** All percentiles (p25, p75, p95, p99) use linear interpolation between order
+statistics (numpy default, "type 7"): p_q = x_(j) + g (x_(j+1) - x_(j)), with h = (n-1) q/100,
+j = floor(h) and g = h - j.
+
+Outputs of all three methods matched for every workload before timing.
+Each method completed 10 warm-up and 100 measured runs per workload, in two independent
+sessions (seeds 42 and 43). Method order was randomized within paired repetitions.
+All measured runs succeeded (error rate 0%). Speedup S = median of the baseline divided by
+median of the compared method; its 95% CI is a paired bootstrap (5,000 resamples, seed 42).
+Peak memory was measured separately with `tracemalloc` (5 repeats).
+
+**Environment.** Linux x86-64 container, 2 CPU cores, about 7 GiB RAM, Python 3.13,
+pandas 3.0.5, numpy 2.5.3. Commands: `python src/compare_benchmark.py --seed 42`,
+`python src/compare_benchmark.py --seed 43 --output data/raw/comparison_run_session2.jsonl`,
+`python src/process_data.py`, `python src/memory_benchmark.py`, `python src/visualize.py`.
+Metadata: `data/raw/comparison_run_metadata.json`. The pinned `environment.yml` (Python 3.11,
+pandas 2.2.2) gives identical derived data (max difference about 1e-13); timings are machine dependent.
 
 ### Results
 
-The table below shows rounded median execution times.
-The executed notebook and CSV also report quartiles, mean, sample SD,
-p95, p99 and bootstrap 95% confidence intervals.
+Median execution time (ms), speedup S and 95% bootstrap CI, peak memory.
 
-| Input size (rows) | Baseline median (p25–p75), ms | Proposed median (p25–p75), ms | Speedup |
-|---:|---:|---:|---:|
-| 10 | 5.255 (5.151–5.456) | 1.694 (1.644–1.748) | 3.10× |
-| 100 | 5.565 (5.458–5.831) | 1.712 (1.663–1.759) | 3.25× |
-| 1,000 | 6.867 (6.526–7.514) | 1.883 (1.827–2.011) | 3.65× |
-| 10,000 | 13.499 (13.428–13.645) | 2.833 (2.792–2.879) | 4.77× |
+| Rows | Baseline, ms | Tuned baseline, ms | Proposed, ms | S tuned | S proposed (95% CI) | S proposed, session 2 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 10 | 5.03 | 2.04 | 1.61 | 2.46 | 3.12 (3.07–3.16) | 3.18 |
+| 100 | 5.22 | 2.01 | 1.59 | 2.60 | 3.29 (3.25–3.34) | 3.36 |
+| 1,000 | 6.00 | 2.16 | 1.71 | 2.77 | 3.52 (3.47–3.55) | 3.66 |
+| 10,000 | 13.52 | 3.44 | 2.75 | 3.93 | 4.93 (4.88–4.96) | 5.68 |
 
-Speedup is the baseline median divided by the proposed median.
+| Rows | Peak memory baseline, MiB | tuned, MiB | proposed, MiB | S p95 | S p99 |
+|---:|---:|---:|---:|---:|---:|
+| 10 | 0.051 | 0.040 | 0.020 | 2.88 | 2.98 |
+| 100 | 0.063 | 0.050 | 0.029 | 3.40 | 3.73 |
+| 1,000 | 0.221 | 0.133 | 0.119 | 3.63 | 4.08 |
+| 10,000 | 1.801 | 0.909 | 1.011 | 4.92 | 4.68 |
 
-The proposed method had lower median execution time at every tested
-input size. Its relative advantage was largest at 10,000 rows.
-Both methods had an observed error rate of 0% in this experiment.
+Medians of session 1 (ms) and speedups S relative to the baseline are shown above;
+the tables are generated by `python src/benchmark_tables.py`.
+
+The proposed method had the lowest median at every size, but the tuned baseline already
+removes much of the gap (S = 2.46 to 3.93). At 10,000 rows the proposed method uses slightly
+more peak memory than the tuned baseline (1.011 vs 0.909 MiB), so the gain is a speed-for-memory
+trade-off, not a free improvement. Speedup at 10,000 rows differed between sessions
+(4.93 vs 5.68), so single-session intervals understate real variability.
+These results are about the derivation function on synthetic data only.
 
 ### Scientific figures
 

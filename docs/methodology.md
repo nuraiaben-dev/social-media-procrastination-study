@@ -1,6 +1,6 @@
 # Methodology Passport Card
 
-**Project:** The Impact of Social Media Use on Student Procrastination and Perceived Academic Impact
+**Project:** Associations Between Social Media Use and Student Procrastination and Perceived Academic Impact
 
 **Authors:** Nuray Aben (nuraiaben-dev) & Akniet Abish
 

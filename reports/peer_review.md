@@ -1,6 +1,6 @@
 # Peer Review Report
 
-**Paper Title:** The Impact of Social Media Use on Student Procrastination and Perceived Academic Impact: Research Protocol and Reproducible Pipeline
+**Paper Title:** Associations Between Social Media Use and Student Procrastination and Perceived Academic Impact: Research Protocol and Reproducible Pipeline
 
 **Reviewer:** Aben Nurai & Abish Akniet
 
@@ -9,7 +9,7 @@
 ---
 
 ### 1. Summary of the Paper
-The paper presents a reproducible data-processing pipeline and the analysis of an observational questionnaire study on the relationship between social media use and student procrastination (1,492 valid respondents). The behavioural findings are reported as associations from cross-sectional, self-reported data. Separately, the authors evaluate the engineering readiness of their pipeline on synthetic data: a baseline derivation method (one frame per variable, merged) is compared with a proposed one-pass method across workloads from 10 to 10,000 rows. Results suggest the proposed method reduces median execution time by 3.10x to 4.77x with a 0% error rate. The benchmark claims no behavioral findings and validates the software as a fast and reproducible tool.
+The paper presents a reproducible data-processing pipeline and the analysis of an observational questionnaire study on the relationship between social media use and student procrastination (1,492 valid respondents). The behavioural findings are reported as associations from cross-sectional, self-reported data. Separately, the authors evaluate the engineering readiness of their pipeline on synthetic data: a baseline, a tuned baseline and a proposed one-pass method are compared across workloads from 10 to 10,000 rows. Results suggest the proposed method reduces median execution time by 3.12x to 4.93x relative to the baseline with a 0% error rate. The benchmark claims no behavioral findings and the pipeline is benchmarked only for this function.
 
 ### 2. Strengths of the Paper
 *   **Reproducibility:** The authors provide a fully executable Jupyter Notebook, fixed random seeds (42), and a clear `requirements` file, making the experiment highly reproducible.

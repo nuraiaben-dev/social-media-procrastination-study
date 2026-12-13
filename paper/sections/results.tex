@@ -18,7 +18,7 @@ where $x_{(1)} \le x_{(2)} \le \dots \le x_{(n)}$ is the ordered sample.
 
 \begin{equation}
 \label{eq:percentile}
-p_k = x_{(\lceil k \cdot n / 100 \rceil)}.
+p_q = x_{(j)} + g\,(x_{(j+1)} - x_{(j)}),\quad h=\tfrac{(n-1)q}{100},\ j=\lfloor h\rfloor,\ g=h-j.
 \end{equation}
 
 \begin{equation}
@@ -31,7 +31,7 @@ where $\theta_{0.025}$ and $\theta_{0.975}$ are the 2.5th and 97.5th percentiles
 \label{eq:speedup}
 S = \frac{\mathrm{median}(x_{\text{baseline}})}{\mathrm{median}(x_{\text{proposed}})}.
 \end{equation}
-A value $S > 1$ indicates that the proposed method is faster than the baseline; e.g., $S = 4.77$ means the proposed method is 4.77 times faster.
+A value $S > 1$ indicates that the proposed method is faster than the baseline; e.g., $S = 4.93$ means the proposed method is 4.93 times faster.
 
 \subsection{Notation}
 \label{sec:notation}
@@ -66,21 +66,21 @@ Table~\ref{tab:main} reports median execution time, interquartile range, and spe
 
 \begin{table}[htbp]
 \centering
-\caption{Median execution time (ms) with interquartile range (p25--p75) and speedup for baseline and proposed derivation methods across four input sizes. Best median per row in \textbf{bold}.}
+\caption{Median execution time (ms) of three derivation methods and speedup $S$ relative to the baseline (paired bootstrap 95\% CI), session 1.}
 \label{tab:main}
-\begin{tabular}{rrrr}
+\begin{tabular}{rrrrrr}
 \toprule
-Input rows & Baseline median (ms) & Proposed median (ms) & Speedup $S$ \\
+Rows & Baseline & Tuned & Proposed & $S$ tuned & $S$ proposed (95\% CI) \\
 \midrule
-10     & 5.255 (5.151--5.456)   & \textbf{1.694} (1.644--1.748) & 3.10$\times$ \\
-100    & 5.565 (5.458--5.831)   & \textbf{1.712} (1.663--1.759) & 3.25$\times$ \\
-1{,}000 & 6.867 (6.526--7.514) & \textbf{1.883} (1.827--2.011) & 3.65$\times$ \\
-10{,}000 & 13.499 (13.428--13.645) & \textbf{2.833} (2.792--2.879) & 4.77$\times$ \\
+10 & 5.03 & 2.04 & 1.61 & 2.46 & 3.12 (3.07--3.16) \\
+100 & 5.22 & 2.01 & 1.59 & 2.60 & 3.29 (3.25--3.34) \\
+1{,}000 & 6.00 & 2.16 & 1.71 & 2.77 & 3.52 (3.47--3.55) \\
+10{,}000 & 13.52 & 3.44 & 2.75 & 3.93 & 4.93 (4.88--4.96) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Speedup is defined as $S = \mathrm{median}(x_{\text{baseline}})/\mathrm{median}(x_{\text{proposed}})$ (Equation~\eqref{eq:speedup}). A value $S > 1$ indicates that the proposed method is faster. Both methods produced matching outputs on every tested workload; all 800 measured runs completed without errors (error rate = 0\%).
+Speedup is defined as $S = \mathrm{median}(x_{\text{baseline}})/\mathrm{median}(x_{\text{proposed}})$ (Equation~\eqref{eq:speedup}). A value $S > 1$ indicates that the proposed method is faster. All three methods produced matching outputs on every tested workload; all 800 measured runs completed without errors (error rate = 0\%).
 
 \subsection{Visual Comparison}
 \label{sec:visual}
@@ -90,7 +90,7 @@ The quantitative results from Table~\ref{tab:main} are visualized in Figures~\re
 \begin{figure}[htbp]
 \centering
 \includegraphics[width=0.85\linewidth]{../reports/figures/fig1_latency_vs_load.pdf}
-\caption{Median execution time (ms) versus input size (logarithmic scale) for the baseline and proposed derivation methods. Vertical bars represent bootstrap 95\% confidence intervals for the median ($B = 5000$ resamples, seed = 42). The proposed method has a lower median at every tested input size; the gap widens with input size, reaching a 4.77$\times$ speedup at 10{,}000 rows. The bars indicate that the median is estimated precisely within each session, but they do not capture variation across machines or sessions.}
+\caption{Median execution time (ms) versus input size (logarithmic scale) for the baseline and proposed derivation methods. Vertical bars represent bootstrap 95\% confidence intervals for the median ($B = 5000$ resamples, seed = 42). The proposed method has a lower median at every tested input size; the gap widens with input size, reaching a 4.93$\times$ speedup at 10{,}000 rows. The bars indicate that the median is estimated precisely within each session, but they do not capture variation across machines or sessions.}
 \label{fig:latency}
 \end{figure}
 
@@ -104,16 +104,16 @@ The quantitative results from Table~\ref{tab:main} are visualized in Figures~\re
 \subsection{Discussion and Limitations}
 \label{sec:discussion}
 
-As shown in Table~\ref{tab:main}, the proposed derivation method consistently reduced median execution time relative to the baseline across all tested input sizes. At 10{,}000 rows, the median dropped from 13.499~ms to 2.833~ms, corresponding to a 4.77$\times$ speedup. Figure~\ref{fig:dist} further suggests that the proposed method is more stable: the baseline's 99th percentile reached approximately 19~ms, whereas the proposed method remained near 3~ms. A plausible explanation is that the baseline builds one frame per variable and merges them on the respondent ID, so it pays a fixed merge cost for every variable in addition to a cost that grows with row count, whereas the proposed method builds the table in a single pass without merges. Within the tested workload range, these results suggest that one-pass derivation is preferable for the respondent-level coding step at 10{,}000+ rows.
+As shown in Table~\ref{tab:main}, the proposed derivation method consistently reduced median execution time relative to the baseline across all tested input sizes. At 10{,}000 rows, the median dropped from 13.52~ms to 2.75~ms, corresponding to a 4.93$\times$ speedup. The tuned baseline already reaches $S=2.46$--$3.93$, and at 10{,}000 rows the proposed method uses slightly more peak memory (1.011 vs 0.909~MiB) than the tuned baseline; a second session gave $S=5.68$. Figure~\ref{fig:dist} further suggests that the proposed method is more stable: the p99 speedup is 4.68 at 10{,}000 rows. A plausible explanation is that the baseline builds one frame per variable and merges them on the respondent ID, so it pays a fixed merge cost for every variable in addition to a cost that grows with row count, whereas the proposed method builds the table in a single pass without merges. Within the tested workload range, these results suggest that one-pass derivation is preferable for the respondent-level coding step up to 10{,}000 rows.
 
-These results concern computational performance on synthetic data within a single session on one machine. They do not establish a behavioral association between social media use and student procrastination; the behavioural results are reported in the repository README and notebook. The pipeline is validated only as a fast and reproducible tool for the analysis of the collected questionnaire data.
+These results concern computational performance on synthetic data within two sessions on one machine. They do not establish a behavioral association between social media use and student procrastination; the behavioural results are reported in the repository README and notebook. The derivation function was only benchmarked and checked for equal output on the tested workloads.
 
 \subsubsection{Threats to Validity}
 
-\textbf{Internal validity.} All measurements were collected on a single machine in a single session. The bootstrap confidence intervals ($B = 5000$, seed = 42) describe within-session uncertainty under an independent-run assumption; they do not capture variation across machines, operating systems, or separate sessions. With $n = 100$ measurements per condition, p99 estimates are approximate and should be interpreted as indicative rather than precise. Warm-up runs ($n_{\text{warmup}} = 10$) were discarded to reduce cold-start effects, but residual order effects cannot be excluded.
+\textbf{Internal validity.} All measurements were collected on a single machine in a two sessions. The bootstrap confidence intervals ($B = 5000$, seed = 42) describe within-session uncertainty under an independent-run assumption; they do not capture variation across machines, operating systems, or separate sessions. With $n = 100$ measurements per condition, p99 estimates are approximate and should be interpreted as indicative rather than precise. Warm-up runs ($n_{\text{warmup}} = 10$) were discarded to reduce cold-start effects, but residual order effects cannot be excluded.
 
-\textbf{External validity.} Both methods were evaluated on synthetic rows derived from the committed 10-row sample, using a single Python/pandas implementation stack in a Linux x86-64 cloud container (2 CPU cores, Python 3.13, pandas 3.0.5). The results therefore may not generalize to real questionnaire data with missing or invalid answers, to alternative implementations (e.g., SQL-based coding), or to other hardware configurations. In addition, the experimental workload increased row count and the number of distinct respondent IDs together; their separate effects were not isolated, so the observed speedup cannot be attributed to either factor alone.
+\textbf{External validity.} All three methods were evaluated on synthetic rows derived from the committed 10-row sample, using a single Python/pandas implementation stack in a Linux x86-64 cloud container (2 CPU cores, Python 3.13, pandas 3.0.5). The results therefore may not generalize to real questionnaire data with missing or invalid answers, to alternative implementations (e.g., SQL-based coding), or to other hardware configurations. In addition, the experimental workload increased row count and the number of distinct respondent IDs together; their separate effects were not isolated, so the observed speedup cannot be attributed to either factor alone.
 
 \textbf{Construct validity.} Execution time was measured only for the \texttt{derive\_respondent\_level} function; CSV reading, file writing, and console output were outside the timed section. The reported timings therefore reflect the derivation step in isolation, not end-to-end pipeline latency. Speedup $S$ is a ratio of medians (Equation~\eqref{eq:speedup}) and does not by itself characterize tail behavior, which is why percentile-based summaries are reported alongside it.
 
-\textbf{Scope of claims.} Within the tested envelope (10--10{,}000 synthetic rows, one machine, one session, pandas implementation), the results suggest that one-pass derivation reduces median execution time by a factor of 3.10$\times$ to 4.77$\times$. These findings evaluate software performance only and should not be read as evidence for or against any behavioral hypothesis about social media use and academic procrastination.
+\textbf{Scope of claims.} Within the tested envelope (10--10{,}000 synthetic rows, one machine, two sessions, pandas implementation), the results suggest that one-pass derivation reduces median execution time by a factor of 3.12$\times$ to 4.93$\times$ relative to the baseline. These findings evaluate software performance only and should not be read as evidence for or against any behavioral hypothesis about social media use and academic procrastination.

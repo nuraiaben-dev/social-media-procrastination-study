@@ -4,6 +4,7 @@ import matplotlib
 matplotlib.use("Agg")
 
 import matplotlib.pyplot as plt
+import matplotlib.ticker
 from matplotlib.lines import Line2D
 import numpy as np
 import pandas as pd
@@ -19,6 +20,12 @@ STYLES = {
         "marker": "o",
         "linestyle": "-",
         "label": "Baseline",
+    },
+    "tuned_baseline": {
+        "color": "#009E73",
+        "marker": "^",
+        "linestyle": ":",
+        "label": "Tuned baseline",
     },
     "proposed": {
         "color": "#D55E00",
@@ -78,8 +85,12 @@ def plot_latency_vs_load(summary):
         )
 
     ax.set_xscale("log")
+    ax.set_yscale("log")   # log scale keeps the narrow CIs visible
+    ax.set_yticks([1.5, 2, 3, 5, 10, 15])
+    ax.yaxis.set_major_formatter(matplotlib.ticker.ScalarFormatter())
+    ax.yaxis.set_minor_formatter(matplotlib.ticker.NullFormatter())
     ax.set_xlabel("Input size (rows, logarithmic scale)")
-    ax.set_ylabel("Execution time (ms)")
+    ax.set_ylabel("Execution time (ms, logarithmic scale)")
     ax.set_title("Median execution time with bootstrap 95% CI")
     ax.grid(True, alpha=0.25)
     ax.legend()
@@ -93,7 +104,7 @@ def plot_distribution(measured, summary):
 
     fig, axes = plt.subplots(
         1, len(sizes),
-        figsize=(3.3 * len(sizes), 4.5),
+        figsize=(4.2 * len(sizes), 5.2),
         squeeze=False,
     )
 
@@ -155,11 +166,13 @@ def plot_distribution(measured, summary):
                 zorder=3,
             )
 
-        ax.set_xticks([1, 2])
-        ax.set_xticklabels(["Baseline", "Proposed"])
-        ax.set_xlim(0.5, 2.7)
-        ax.set_title(f"{int(size):,} input rows")
-        ax.set_ylabel("Execution time (ms)")
+        ax.set_xticks([1, 2, 3])
+        ax.set_xticklabels(["Baseline", "Tuned\nbaseline", "Proposed"],
+                           fontsize=11)
+        ax.set_xlim(0.5, 3.7)
+        ax.tick_params(axis="y", labelsize=11)
+        ax.set_title(f"{int(size):,} input rows", fontsize=12)
+        ax.set_ylabel("Execution time (ms)", fontsize=11)
         ax.grid(axis="y", alpha=0.25)
 
     fig.suptitle(
@@ -205,6 +218,9 @@ def main():
     summary = pd.read_csv(
         ROOT / "data/processed/metrics_summary.csv"
     )
+    if set(measured["method"]) != set(summary["method"]):
+        raise ValueError("Log and summary contain different methods; "
+                         "run process_data.py first.")
 
     output_dir = ROOT / "reports/figures"
     figures = create_figures(measured, summary, output_dir)

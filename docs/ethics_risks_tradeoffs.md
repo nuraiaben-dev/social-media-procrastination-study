@@ -1,0 +1,28 @@
+# Ethics, risks, trade-offs and scope
+
+This note records the professional judgments behind the project (ABET PI 4.3).
+
+## Data and ethics
+- The survey file `Social_Media_Impact_OnStudents.csv` is a public, anonymous file. It has no names or contact data; no re-identification was attempted.
+- How respondents were recruited, whether consent was given and what the sample size target was are **not documented** in the file. Results therefore describe this file only and are not generalized to all students.
+- Only the original file and derived tables are stored. No personal data was added.
+
+## Risks and how they are handled
+| Risk | Handling in the project |
+|---|---|
+| 75.3% of rows are exact duplicates (1,123 of 1,492) | Reported, never silently removed; all models are re-run on the 369 unique patterns |
+| Self-reported ordinal answers; one source for all variables | Wording is "association", not "impact"; no causal claim |
+| Reverse causality (procrastinators may use social media more) | Stated as a limitation; cross-sectional data cannot separate the direction |
+| Pasted question text or missing answers (9 rows) | Excluded by a documented rule and counted in the validation report |
+| Several tests on one outcome | Holm correction across the usage-during-study and notification predictors |
+| Benchmark gain may not generalize | Two sessions, tuned baseline, CIs, memory; synthetic data only |
+
+## Trade-offs
+- **Speed vs. memory.** The one-pass method is fastest but at 10,000 rows uses slightly more peak memory (1.011 MiB) than the tuned baseline (0.909 MiB).
+- **Simplicity vs. speed.** The tuned baseline keeps the simple join logic and already gives S = 2.46–3.93.
+- **Own logistic regression vs. library.** The IRLS code was checked against a closed-form odds ratio in `tests/`; a library would be the first choice if the pipeline grows.
+- **Spearman vs. Pearson.** Answers are ordinal with ties, so rank correlation is used.
+- **Odds ratios per answer step.** Easy to read, but assume equal spacing between categories.
+
+## Scope
+The benchmark covers the `derive_respondent_level` step on synthetic rows (10 to 10,000), one machine, two sessions. It is *benchmarked and checked for equal output*, not "validated". The questionnaire analysis covers one survey file and reports associations only.

@@ -29,3 +29,33 @@ def derive_respondent_level_proposed(df, cfg):
     })
     result["R"] = frequent_flag(result["Y"], cfg)
     return result
+
+
+def derive_respondent_level_tuned(df, cfg):
+    """Tuned merge-based baseline: the same per-variable frames, but joined
+    on the respondent ID used as an index.
+
+    This keeps the structure of the baseline (one frame per variable) and
+    only removes the cost of repeated column merges, so it answers the
+    question whether the proposed one-pass method beats a reasonably
+    optimised merge-based version. The result must equal
+    analyze.derive_respondent_level.
+    """
+    col = cfg["columns"]
+    scales = cfg["scales"]
+    items = cfg["items"]
+    id_col = col["id"]
+    indexed = df.set_index(id_col)
+
+    frames = []
+    for name, key in (("X", "hours"), ("P", "procrastination"),
+                      ("S", "study_use"), ("N", "notifications"),
+                      ("Y", "academic_impact"), ("C", "checking")):
+        column = col[key]
+        frames.append(
+            encode_ordinal(indexed[column], scales[items[column]]).rename(name)
+        )
+
+    result = frames[0].to_frame().join(frames[1:]).reset_index()
+    result["R"] = frequent_flag(result["Y"], cfg)
+    return result

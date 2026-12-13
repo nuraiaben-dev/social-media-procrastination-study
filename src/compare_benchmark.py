@@ -1,6 +1,7 @@
 import argparse
 import hashlib
 import json
+import os
 import platform
 import subprocess
 import sys
@@ -13,13 +14,15 @@ import pandas as pd
 import yaml
 
 from analyze import derive_respondent_level
-from aggregation import derive_respondent_level_proposed
+from aggregation import (derive_respondent_level_proposed,
+                         derive_respondent_level_tuned)
 
 
 ROOT = Path(__file__).resolve().parents[1]
 
 METHODS = {
     "baseline": derive_respondent_level,
+    "tuned_baseline": derive_respondent_level_tuned,
     "proposed": derive_respondent_level_proposed,
 }
 
@@ -28,6 +31,17 @@ def timestamp():
     return datetime.now(timezone.utc).isoformat(
         timespec="microseconds"
     )
+
+
+def _linux_cpu_model():
+    try:
+        with open("/proc/cpuinfo", encoding="utf-8") as cpuinfo:
+            for line in cpuinfo:
+                if line.lower().startswith("model name"):
+                    return line.split(":", 1)[1].strip()
+    except OSError:
+        pass
+    return None
 
 
 def project_path(value):
@@ -63,23 +77,19 @@ def make_workload(sample, copies, id_column):
 
 
 def check_equivalence(data, cfg):
-    """Check outputs before benchmarking, outside timing."""
+    """Check that all methods give the same table, outside timing."""
     id_column = cfg["columns"]["id"]
 
-    baseline = METHODS["baseline"](data, cfg)
-    proposed = METHODS["proposed"](data, cfg)
+    def prepare(table, columns=None):
+        table = table.sort_values(id_column).reset_index(drop=True)
+        return table if columns is None else table[columns]
 
-    baseline = (
-        baseline.sort_values(id_column)
-        .reset_index(drop=True)
-    )
-    proposed = (
-        proposed.sort_values(id_column)
-        .reset_index(drop=True)
-    )
-    proposed = proposed[baseline.columns]
-
-    pd.testing.assert_frame_equal(baseline, proposed)
+    baseline = prepare(METHODS["baseline"](data, cfg))
+    for name, method in METHODS.items():
+        if name == "baseline":
+            continue
+        other = prepare(method(data, cfg), baseline.columns)
+        pd.testing.assert_frame_equal(baseline, other)
 
     return len(baseline)
 
@@ -127,6 +137,14 @@ def main():
         "--config",
         default="configs/config.yaml",
     )
+    parser.add_argument(
+        "--seed", type=int, default=None,
+        help="Override random_seed (used for an independent second session).",
+    )
+    parser.add_argument(
+        "--output", default=None,
+        help="Override the log path (used for an independent second session).",
+    )
     args = parser.parse_args()
 
     config_path = project_path(args.config)
@@ -139,7 +157,8 @@ def main():
     warmup_runs = int(settings["warmup_runs"])
     measured_runs = int(settings["measured_runs"])
     copies_list = [int(x) for x in settings["sample_copies"]]
-    seed = int(cfg["reproducibility"]["random_seed"])
+    seed = (args.seed if args.seed is not None
+            else int(cfg["reproducibility"]["random_seed"]))
 
     if warmup_runs < 1 or measured_runs < 100:
         raise ValueError(
@@ -156,7 +175,7 @@ def main():
     rng = np.random.default_rng(seed)
 
     input_path = project_path(settings["input_path"])
-    output_path = project_path(settings["output_path"])
+    output_path = project_path(args.output or settings["output_path"])
 
     # File reading and workload generation are outside timing.
     sample = pd.read_csv(input_path)
@@ -232,10 +251,17 @@ def main():
             )
 
     ram_bytes = command_output(["sysctl", "-n", "hw.memsize"])
+    if not ram_bytes:
+        try:
+            with open("/proc/meminfo", encoding="utf-8") as meminfo:
+                kib = int(meminfo.readline().split()[1])
+            ram_bytes = str(kib * 1024)
+        except (OSError, ValueError, IndexError):
+            ram_bytes = None
 
     metadata = {
         "timestamp_utc": timestamp(),
-        "experiment": "baseline_vs_proposed_aggregation",
+        "experiment": "baseline_vs_tuned_baseline_vs_proposed_derivation",
         "data_type": "repeated synthetic sample",
         "workload_note": (
             "Sample copies have unique respondent IDs. "
@@ -244,6 +270,7 @@ def main():
         ),
         "methods": {
             "baseline": "analyze.derive_respondent_level",
+            "tuned_baseline": "aggregation.derive_respondent_level_tuned",
             "proposed": "aggregation.derive_respondent_level_proposed",
         },
         "equivalence_check": "passed for all workloads",
@@ -251,6 +278,7 @@ def main():
         "os": platform.platform(),
         "cpu_model": (
             command_output(["sysctl", "-n", "machdep.cpu.brand_string"])
+            or _linux_cpu_model()
             or platform.processor()
             or "not reported"
         ),
@@ -259,6 +287,13 @@ def main():
             if ram_bytes and ram_bytes.isdigit()
             else None
         ),
+        "cpu_count": os.cpu_count(),
+        "blas_threads_env": {
+            key: os.environ.get(key)
+            for key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS",
+                        "MKL_NUM_THREADS")
+        },
+        "command": "python " + " ".join(sys.argv),
         "numpy": np.__version__,
         "pandas": pd.__version__,
         "pyyaml": yaml.__version__,
