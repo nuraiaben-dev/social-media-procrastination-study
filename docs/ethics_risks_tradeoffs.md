@@ -22,7 +22,8 @@ This note records the professional judgments behind the project (ABET PI 4.3).
 - **Simplicity vs. speed.** The tuned baseline keeps the simple join logic and already gives S = 2.46–3.93.
 - **Own logistic regression vs. library.** The IRLS code was checked against a closed-form odds ratio in `tests/`; a library would be the first choice if the pipeline grows.
 - **Spearman vs. Pearson.** Answers are ordinal with ties, so rank correlation is used.
-- **Odds ratios per answer step.** Easy to read, but assume equal spacing between categories.
+- **Odds ratios per answer step.** Easy to read, but assume equal spacing between categories. `src/spacing_check.py` tests this: the assumption is rejected (likelihood-ratio chi2 = 42.6, 4 df, p < 0.001); the step odds ratios are 1.25 / 2.66 / 1.42 for S and 0.73 / 4.66 / 2.49 for N. The per-category OR is an average and should not be read as a constant step. An ordinal (proportional-odds) model would be the next step.
+- **Single-item procrastination measure.** A validated multi-item scale and objective measures (grades, logged screen time) are not available in the file.
 
 ## Scope
 The benchmark covers the `derive_respondent_level` step on synthetic rows (10 to 10,000), one machine, two sessions. It is *benchmarked and checked for equal output*, not "validated". The questionnaire analysis covers one survey file and reports associations only.

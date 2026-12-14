@@ -26,7 +26,7 @@ We thank both reviewers. Our project changed its data source after the first sub
 |---|---|---|---|
 | M1 | Outcomes, inference, eligibility, recruitment, sample size, consent/privacy | Outcomes and tests specified (one-sided Spearman, logistic IRLS with HC1 SE, Holm). Recruitment, consent and target size are **not documented in the source file**; we say so, treat the file as anonymous convenience data and do not generalise. | Sec. II-A, II-B, IV; `docs/ethics_risks_tradeoffs.md` |
 | M2 | Synthetic workload unclear; vary row count and group count independently | Workload described. Row count and ID count still grow together; we state this as a limitation rather than claim a separation. | Sec. II-C, IV |
-| M3 | Aggregation correctness tests | 13 tests: hand-calculated codes, boundary of R, equal output of all methods on shuffled data, missing/invalid/duplicate/space cases, missing column, closed-form odds ratio, Holm. | `tests/`; Sec. II-C |
+| M3 | Aggregation correctness tests | 14 tests: hand-calculated codes, boundary of R, equal output of all methods on shuffled data, missing/invalid/duplicate/space cases, missing column, closed-form odds ratio, Holm. | `tests/`; Sec. II-C |
 | M4 | Reproducibility: machine, versions, archive, CI for speedup and tail latency, repeated sessions, memory | Environment table in README and Sec. II-C; paired bootstrap CIs for S (median) and S at p95/p99 in CSV; two sessions (seeds 42, 43); tracemalloc peak memory; release v1.0; `bash run_all.sh`. | Sec. II-C, III-B, III-C; README |
 | M5 | Limit validation claims; "mixed-methods" needs a qualitative part | "Mixed-methods" and "validated" removed. Speedup differed between sessions (4.93 vs 5.68) and the proposed method uses slightly more memory than the tuned baseline at 10,000 rows; both are reported. | Abstract, Sec. III-B, IV |
 
@@ -44,3 +44,11 @@ We thank both reviewers. Our project changed its data source after the first sub
 ## Not changed
 - The questionnaire cannot support causal claims; we kept this as a stated limitation and did not collect new data.
 - 75.3% of rows are exact duplicates. We could not verify their cause and report results on all rows and on 369 unique patterns.
+
+## Additional improvements made in the final revision
+- **Research gap and contribution** are now stated in the Introduction (modest, empirical: use during study and notifications beside daily time, plus sensitivity to repeated patterns).
+- **Robustness:** the text now says plainly that the daily-time odds ratio is not robust to removing repeated patterns (OR 1.31, CI 0.87–1.97, one-sided p = 0.099), while the correlation and the odds ratios for S and N are.
+- **Equal-step assumption** of the logistic model is tested (`src/spacing_check.py`): rejected (chi2 = 42.6, 4 df, p < 0.001); step odds ratios are reported and an ordinal model is listed as future work.
+- **Wording:** claims that when/how students use social media "matters more" than duration were weakened, because odds ratios of predictors on different scales do not rank importance; the correlation is described as moderate.
+- **Measurement limits** (single-item procrastination, self-reported impact, no objective data) are stated as threats to validity.
+- Test warnings removed; 14 tests now.

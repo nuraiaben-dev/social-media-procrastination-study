@@ -14,6 +14,7 @@ if [ "${1:-}" = "--rerun" ]; then
   python src/compare_benchmark.py --seed 43 --output data/raw/comparison_run_session2.jsonl
 fi
 
+python src/spacing_check.py
 python src/process_data.py
 python src/process_data.py --input data/raw/comparison_run_session2.jsonl --output data/processed/metrics_summary_session2.csv
 python src/memory_benchmark.py

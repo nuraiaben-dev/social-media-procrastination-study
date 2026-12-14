@@ -123,3 +123,11 @@ def test_end_to_end_on_synthetic_sample():
     assert out["completeness"]["passed"]
     assert len(out["respondents"]) == 10
     assert {"RQ1", "RQ2", "Guardrail"} <= set(out["results"]["Question"])
+
+
+def test_spacing_check_runs_on_real_derived_table():
+    import spacing_check as sc
+    d = pd.read_csv(ROOT / "data/processed/survey_respondent_level.csv")
+    X0, _ = sc.design(d, False)
+    X1, names = sc.design(d, True)
+    assert X1.shape[1] - X0.shape[1] == 4 and len(names) == X1.shape[1]

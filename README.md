@@ -315,7 +315,8 @@ Benchmark outputs use the synthetic sample only.
 ```bash
 bash run_all.sh            # tests, analysis, benchmark processing, memory, figures, tables
 bash run_all.sh --rerun    # additionally repeats the two timing sessions (timings will differ)
-python -m pytest -q tests  # 13 correctness tests (hand-calculated cases, edge cases)
+python src/spacing_check.py  # equal-step check for S and N (data/processed/spacing_check.csv)
+python -m pytest -q tests  # 14 correctness tests (hand-calculated cases, edge cases)
 ```
 
 The numbers in the README, reports and paper tables come from
