@@ -12,6 +12,7 @@ Pipeline
     2. derive_respondent_level   - X, P, S, N, Y, C and R per respondent
     3. RQ1  descriptive estimates with bootstrap 95% CI
     4. RQ2  one-sided Spearman correlation between X and P
+       (exploratory: the same correlation for S and N with P)
     5. RQ3  logistic model for frequent academic impact R
     6. guardrails: item completeness, duplicate response patterns,
        consistency of the two study-time items
@@ -312,12 +313,14 @@ def run_rq1(part: pd.DataFrame, cfg: dict, logger=None) -> pd.DataFrame:
 # ----------------------------------------------------------------------
 # RQ2 - Spearman
 # ----------------------------------------------------------------------
-def run_rq2(part: pd.DataFrame, cfg: dict, logger=None) -> dict:
-    """One-sided Spearman correlation between X and P (tie-corrected)."""
+def run_rq2(part: pd.DataFrame, cfg: dict, logger=None,
+            predictor: str = "X", label: str = "RQ2") -> dict:
+    """One-sided Spearman correlation between a predictor (X by default) and P
+    (tie-corrected), with a respondent-level bootstrap CI."""
     alt = cfg["analysis"]["spearman"].get("alternative", "greater")
     n_boot = cfg["reproducibility"]["n_bootstrap"]
     seed = cfg["reproducibility"]["random_seed"]
-    x, p = part["X"].to_numpy(), part["P"].to_numpy()
+    x, p = part[predictor].to_numpy(), part["P"].to_numpy()
     if len(x) < 3:
         return {"rho": np.nan, "p_value": np.nan, "n": len(x),
                 "ci_lower": np.nan, "ci_upper": np.nan}
@@ -332,14 +335,27 @@ def run_rq2(part: pd.DataFrame, cfg: dict, logger=None) -> dict:
            "ci_lower": float(lo), "ci_upper": float(hi),
            "alternative": alt}
     if logger:
-        logger.info("RQ2: Spearman rho = %.3f, 95%% bootstrap CI [%.3f, %.3f], "
+        logger.info("%s: Spearman rho (%s vs P) = %.3f, 95%% bootstrap CI [%.3f, %.3f], "
                     "p = %.3g (alternative: %s), n = %d respondents",
-                    rho, lo, hi, pval, alt, len(x))
-        if pval < cfg["analysis"]["alpha"]:
-            logger.info("RQ2 -> reject H0 at alpha=%.2f", cfg["analysis"]["alpha"])
-        else:
-            logger.info("RQ2 -> fail to reject H0")
+                    label, predictor, rho, lo, hi, pval, alt, len(x))
+        if label == "RQ2":
+            if pval < cfg["analysis"]["alpha"]:
+                logger.info("RQ2 -> reject H0 at alpha=%.2f", cfg["analysis"]["alpha"])
+            else:
+                logger.info("RQ2 -> fail to reject H0")
     return res
+
+
+def run_exploratory(part: pd.DataFrame, unique: pd.DataFrame, cfg: dict,
+                    logger=None) -> dict:
+    """Exploratory (no hypothesis was stated in advance): Spearman correlation
+    of S and N with P, on all respondents and on the unique response patterns."""
+    out = {}
+    for v in ("S", "N"):
+        out[v] = run_rq2(part, cfg, logger, predictor=v, label="Exploratory")
+        out[v + "_unique"] = run_rq2(unique, cfg, logger, predictor=v,
+                                     label="Exploratory, unique patterns")
+    return out
 
 
 # ----------------------------------------------------------------------
@@ -504,12 +520,17 @@ def consistency_checks(part: pd.DataFrame, cfg: dict, logger=None) -> dict:
 # Assemble flat results table
 # ----------------------------------------------------------------------
 def results_table(rq1, rq2, rq3, rq3_cov, groups, dup, consistency,
-                  completeness) -> pd.DataFrame:
+                  completeness, exploratory=None) -> pd.DataFrame:
     rows = []
     for _, r in rq1.iterrows():
         rows.append(("RQ1", r["Variable"], r["Mean"], r["CI95_Lower"], r["CI95_Upper"], np.nan, r["Unit"]))
     rows.append(("RQ2", "Spearman rho (X vs P)", rq2["rho"], rq2["ci_lower"],
                  rq2["ci_upper"], rq2["p_value"], f"n={rq2['n']}"))
+    for key, r in (exploratory or {}).items():
+        var, _, uniq = key.partition("_")
+        rows.append(("Exploratory",
+                     f"Spearman rho ({var} vs P)" + (" on unique patterns" if uniq else ""),
+                     r["rho"], r["ci_lower"], r["ci_upper"], r["p_value"], f"n={r['n']}"))
     for _, r in rq3.iterrows():
         rows.append(("RQ3", f"OR {r['Term']}", r["OR"], r["CI95_Lower"],
                      r["CI95_Upper"], r["p_holm"] if not np.isnan(r["p_holm"]) else r["p_one_sided"],
@@ -569,14 +590,16 @@ def run_pipeline(survey_raw: pd.DataFrame, cfg: dict, logger=None) -> dict:
                       cfg["analysis"]["rq3_model"]["sensitivity_covariates"])
     groups = usage_pattern_groups(part, cfg)
     dup = duplicate_pattern_check(clean, part, cfg, logger)
+    exploratory = run_exploratory(part, dup["part_unique"], cfg, logger)
     consistency = consistency_checks(part, cfg, logger)
     if logger:
         logger.info("Descriptive usage-pattern groups:\n%s",
                     groups.round(2).to_string(index=False))
     table = results_table(rq1, rq2, rq3, rq3_cov, groups, dup, consistency,
-                          completeness)
+                          completeness, exploratory)
     return {"survey": clean, "validation": report, "respondents": part,
             "completeness": completeness, "rq1": rq1, "rq2": rq2,
+            "exploratory": exploratory,
             "rq3": rq3, "rq3_cov": rq3_cov, "groups": groups,
             "duplicates": dup, "consistency": consistency, "results": table}
 

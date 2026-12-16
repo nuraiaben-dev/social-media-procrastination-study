@@ -3,8 +3,8 @@
 This note records the professional judgments behind the project (ABET PI 4.3).
 
 ## Data and ethics
-- The survey file `Social_Media_Impact_OnStudents.csv` is a public, anonymous file. It has no names or contact data; no re-identification was attempted.
-- How respondents were recruited, whether consent was given and what the sample size target was are **not documented** in the file. Results therefore describe this file only and are not generalized to all students.
+- The survey file `Social_Media_Impact_OnStudents.csv` is a public, anonymous file published on Mendeley Data under CC BY 4.0 (Ahmmed, J., & Ahmed, F. (2025). *Dataset on Social Media Usage, Academic Performance, and Productivity Behaviors among Students*. Mendeley Data, V1. https://doi.org/10.17632/zv45t3hx2r.1 (CC BY 4.0)). We did not collect it; it is an online survey of students in Dhaka, Bangladesh. It has no names or contact data; no re-identification was attempted.
+- How respondents were recruited, whether consent was given and what the sample size target was are **not documented** in the file or on its data page. Results therefore describe this file only and are not generalized to all students.
 - Only the original file and derived tables are stored. No personal data was added.
 
 ## Risks and how they are handled
@@ -18,7 +18,7 @@ This note records the professional judgments behind the project (ABET PI 4.3).
 | Benchmark gain may not generalize | Two sessions, tuned baseline, CIs, memory; synthetic data only |
 
 ## Trade-offs
-- **Speed vs. memory.** The one-pass method is fastest but at 10,000 rows uses slightly more peak memory (1.011 MiB) than the tuned baseline (0.909 MiB).
+- **Speed vs. memory.** The one-pass method is fastest but at 10,000 rows uses slightly more peak memory (1.011 MiB) than the tuned baseline (0.909 MiB). This ranking depends on the pandas version: with pandas 2.2.2 (Python 3.11) the peaks at 10,000 rows were 1.084 (one-pass), 4.584 (tuned) and 2.716 MiB (baseline); see `data/processed/memory_summary_pandas222.csv`.
 - **Simplicity vs. speed.** The tuned baseline keeps the simple join logic and already gives S = 2.46–3.93.
 - **Own logistic regression vs. library.** The IRLS code was checked against a closed-form odds ratio in `tests/`; a library would be the first choice if the pipeline grows.
 - **Spearman vs. Pearson.** Answers are ordinal with ties, so rank correlation is used.

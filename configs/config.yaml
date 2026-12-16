@@ -6,17 +6,17 @@
 
 project:
   name: "social-media-procrastination-study"
-  version: "0.3.0"
+  version: "1.1.0"
   description: >
     Observational (cross-sectional survey) study of social media use,
     procrastination and perceived academic impact among students. Analysis of
-    the collected survey data (data/raw/Social_Media_Impact_OnStudents.csv);
+    published survey data (data/raw/Social_Media_Impact_OnStudents.csv);
     a synthetic 10-row sample is kept for pipeline tests and the
     derivation benchmark.
 
 # ---------- Data paths ----------
 data:
-  real_path: "data/raw/Social_Media_Impact_OnStudents.csv"   # collected survey (anonymous)
+  real_path: "data/raw/Social_Media_Impact_OnStudents.csv"   # published survey, doi:10.17632/zv45t3hx2r.1
   sample_path: "data/sample/sample_data.csv"                 # synthetic, for tests/benchmark
   raw_dir: "data/raw/"
   processed_dir: "data/processed/"

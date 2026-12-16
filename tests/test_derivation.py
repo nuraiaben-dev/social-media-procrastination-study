@@ -131,3 +131,21 @@ def test_spacing_check_runs_on_real_derived_table():
     X0, _ = sc.design(d, False)
     X1, names = sc.design(d, True)
     assert X1.shape[1] - X0.shape[1] == 4 and len(names) == X1.shape[1]
+
+
+def test_exploratory_spearman_uses_the_requested_predictor():
+    """S rises with P (rho = 1) and N falls with P (rho = -1)."""
+    part = pd.DataFrame({"X": [1, 2, 2, 3], "S": [1, 2, 3, 4],
+                         "N": [4, 3, 2, 1], "P": [1, 2, 3, 4]})
+    assert A.run_rq2(part, CFG, predictor="S")["rho"] == pytest.approx(1)
+    assert A.run_rq2(part, CFG, predictor="N")["rho"] == pytest.approx(-1)
+
+
+def test_survey_figures_are_written(tmp_path):
+    import matplotlib
+    matplotlib.use("Agg")
+    import survey_figures as F
+    d = pd.read_csv(ROOT / "data/processed/survey_respondent_level.csv")
+    F.save(F.plot_usage_vs_procrastination(d, CFG), tmp_path, "a")
+    F.save(F.plot_or_forest(A.run_rq3(d, CFG)), tmp_path, "b")
+    assert sorted(f.name for f in tmp_path.iterdir()) == ["a.pdf", "a.png", "b.pdf", "b.png"]

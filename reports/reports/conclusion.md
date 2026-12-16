@@ -1,6 +1,6 @@
 ## 5. Conclusion and Future Work
 
-This work presented a research protocol, a reproducible analysis pipeline and the analysis of questionnaire data from 1,492 students on social media use, procrastination, and perceived academic impact \cite{akniet2026socialmedia}. All inference uses the respondent as the unit of analysis, because each student answered the questionnaire once; the answers are ordinal, so rank-based methods and a logistic model for a binary outcome were used.
+This work presented a research protocol, a reproducible analysis pipeline and the analysis of questionnaire data from 1,492 students on social media use, procrastination, and perceived academic impact \cite{aben2026repo}. All inference uses the respondent as the unit of analysis, because each student answered the questionnaire once; the answers are ordinal, so rank-based methods and a logistic model for a binary outcome were used.
 
 With respect to **RQ1**, 52.8% of respondents spent more than 3 hours a day on social media (95% CI 50.3–55.4), 52.2% procrastinated often or always (95% CI 49.5–54.6), and 49.9% reported that their academic performance was affected often or always (95% CI 47.2–52.3).
 

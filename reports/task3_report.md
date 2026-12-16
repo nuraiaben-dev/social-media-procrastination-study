@@ -1,7 +1,7 @@
 # Task 3 Research Results and Data Analysis
 
 **Authors:** Nuray Aben and Akniet Abish  
-**Repository:** https://github.com/nuraiaben-dev/shortform-video-procrastination-study
+**Repository:** https://github.com/nuraiaben-dev/social-media-procrastination-study
 
 ## 1. Aim and scope
 
@@ -81,7 +81,7 @@ The proposed method had the lowest median at every size, but the tuned baseline 
 removes much of the gap (S = 2.46 to 3.93). At 10,000 rows the proposed method uses slightly
 more peak memory than the tuned baseline (1.011 vs 0.909 MiB), so the gain is a speed-for-memory
 trade-off, not a free improvement. Speedup at 10,000 rows differed between sessions
-(4.93 vs 5.68), so single-session intervals understate real variability.
+(4.93 vs 5.68), so single-session intervals understate real variability. The memory ranking depends on the pandas version: with pandas 2.2.2 (Python 3.11) the peaks at 10,000 rows were 1.084 (one-pass), 4.584 (tuned) and 2.716 MiB (baseline); see `data/processed/memory_summary_pandas222.csv`.
 These results are about the derivation function on synthetic data only.
 
 ## 6. Scientific visualization

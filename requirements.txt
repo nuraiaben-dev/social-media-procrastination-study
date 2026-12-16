@@ -1,0 +1,12 @@
+# Exact versions used for every number in the paper (Python 3.13).
+# Install:  pip install -r requirements.txt
+numpy==2.5.3
+pandas==3.0.5
+scipy==1.18.1
+matplotlib==3.11.2
+PyYAML==6.0.3
+pytest==9.1.1
+
+# notebook only
+nbconvert==7.18.0
+ipykernel==7.4.0

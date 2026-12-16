@@ -1,15 +1,15 @@
 # Associations Between Social Media Use and Student Procrastination and Perceived Academic Impact
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.11](https://img.shields.io/badge/python-3.11-blue.svg)](https://www.python.org/downloads/release/python-3119/)
+[![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/downloads/latest/python-3.13/)
 [![Status: Analysis](https://img.shields.io/badge/status-data%20analysis-orange.svg)](#)
 [![Reproducible](https://img.shields.io/badge/reproducibility-100%25-brightgreen.svg)](#reproducibility)
 
 **Authors:** Nuray Aben (nuraiaben-dev) & Akniet Abish (aknietabish-cpu)
 
-**Course:** Research Methods — Task 2: Methodology Passport Card & Research Repository  
+**Course:** Research Methods — Final Exam (Paper + Pitch Defense)  
 
-**Institution:** [Narxoz]  
+**Institution:** School of Digital Technologies, Narxoz University, Almaty  
 
 **Date:** October–December 2026
 
@@ -17,7 +17,7 @@
 
 ## Overview & Research Aim
 
-This repository contains the research protocol, methodology passport card, and reproducible analysis pipeline (including the analysis of the collected questionnaire data) for an observational study examining whether students' social media use (daily time, use during study sessions, notification disruption) is associated with more frequent procrastination and with more frequent negative academic impact.
+This repository contains the research protocol, methodology passport card, and reproducible analysis pipeline (including the analysis of the published questionnaire data) for an observational study examining whether students' social media use (daily time, use during study sessions, notification disruption) is associated with more frequent procrastination and with more frequent negative academic impact.
 
 **Research Question(s):**
 
@@ -29,8 +29,8 @@ This repository contains the research protocol, methodology passport card, and r
 
 **Study Design:** Quantitative observational cross-sectional survey (one questionnaire, 1,501 rows in the provided file), with optional qualitative follow-up interviews proposed for a future study.
 
-**Two kinds of results live here.** (1) The analysis of the collected questionnaire data
-(1,492 valid respondents), reported in [Analysis of the collected data](#analysis-of-the-collected-data).
+**Two kinds of results live here.** (1) The analysis of the published questionnaire data
+(1,492 valid respondents), reported in [Analysis of the survey data](#analysis-of-the-survey-data).
 The design is observational and cross-sectional, so the findings are associations, not causal effects.
 (2) A synthetic-data benchmark of the derivation code ([Week 7 Benchmark](#week-7-benchmark)
 and [Task 3 Results](#task-3-results-and-discussion)), which evaluates software performance
@@ -53,7 +53,7 @@ only and says nothing about student behaviour.
 **Software:**
 
 - [Miniconda 23.x+](https://docs.conda.io/en/latest/miniconda.html) or [Anaconda 2023.x+](https://www.anaconda.com/)
-- Python 3.11.9 (installed automatically via `environment.yml`)
+- Python 3.13 (package versions are pinned in `requirements.txt`)
 - Git 2.30+
 - Optional: [Docker Desktop 4.x+](https://www.docker.com/products/docker-desktop/) (see `Dockerfile`)
 
@@ -68,7 +68,9 @@ social-media-procrastination-study/
 ├── LICENSE
 ├── .gitignore
 ├── .dockerignore
-├── environment.yml
+├── requirements.txt                   # exact versions used for the paper
+├── environment.yml                    # conda wrapper around requirements.txt
+├── run_all.sh                         # one command: every table and figure
 ├── Dockerfile
 │
 ├── configs/
@@ -78,7 +80,7 @@ social-media-procrastination-study/
 │   ├── sample/
 │   │   └── sample_data.csv            # synthetic, 10 rows
 │   ├── raw/
-│   │   ├── Social_Media_Impact_OnStudents.csv   # collected questionnaire data (anonymous)
+│   │   ├── Social_Media_Impact_OnStudents.csv   # published questionnaire data (anonymous)
 │   │   ├── test_run.jsonl             # benchmark logs (synthetic)
 │   │   ├── test_run_metadata.json
 │   │   ├── test_run_summary.json
@@ -86,7 +88,7 @@ social-media-procrastination-study/
 │   │   └── comparison_run_metadata.json
 │   └── processed/
 │       ├── metrics_summary.csv               # benchmark statistics
-│       ├── survey_results_summary.csv        # aggregate results, collected data
+│       ├── survey_results_summary.csv        # aggregate results, survey data
 │       └── survey_respondent_level.csv       # one row per respondent
 │
 ├── docs/
@@ -95,7 +97,7 @@ social-media-procrastination-study/
 │   └── reproducibility_checklist.md
 │
 ├── notebooks/
-│   └── 01_data_analysis.ipynb         # analysis of the collected data
+│   └── 01_data_analysis.ipynb         # analysis of the survey data
 │
 ├── reports/
 │   ├── figures/
@@ -108,6 +110,7 @@ social-media-procrastination-study/
 │
 └── src/
     ├── common.py                      # shared helpers (ordinal coding, frequent flag)
+    ├── survey_figures.py              # paper Fig. 1 and Fig. 2
     ├── analyze.py                     # validation, X/P/S/N/R, RQ1-RQ3, guardrails
     ├── aggregation.py                 # one-pass derivation (benchmark)
     ├── benchmark.py
@@ -119,9 +122,18 @@ social-media-procrastination-study/
 ---
 ## Quickstart & Reproducibility Guide
 
-### Option A — Conda (Recommended)
+### One command
 
-Run the pipeline in a few commands (the collected data are in `data/raw/Social_Media_Impact_OnStudents.csv`):
+```bash
+git clone https://github.com/nuraiaben-dev/social-media-procrastination-study.git
+cd social-media-procrastination-study
+pip install -r requirements.txt      # Python 3.13
+bash run_all.sh                      # every table and figure of the paper
+```
+
+### Option A — Conda, step by step
+
+Run the pipeline in a few commands (the survey data are in `data/raw/Social_Media_Impact_OnStudents.csv`):
 
 ```bash
 # 1. Clone the repository and enter directory
@@ -131,7 +143,7 @@ cd social-media-procrastination-study
 # 2. Create and activate environment
 conda env create -f environment.yml
 conda activate socialmedia-study
-# 3. Analyse the collected data (RQ1-RQ3, guardrails) and save the tables
+# 3. Analyse the survey data (RQ1-RQ3, guardrails) and save the tables
 python src/analyze.py --config configs/config.yaml --input data/raw/Social_Media_Impact_OnStudents.csv --save
 
 # 4. Or smoke-test the same pipeline on the synthetic sample (no real data needed)
@@ -144,12 +156,8 @@ python src/benchmark.py --config configs/config.yaml
 ### Option B — Docker
 
 ```bash
-# 1. Build the image
 docker build -t socialmedia-study .
-
-# 2. Run the pipeline inside the container
-docker run --rm -v "$PWD":/work socialmedia-study \
-    python src/analyze.py --config configs/config.yaml --input data/sample/sample_data.csv
+docker run --rm -v "$PWD":/work socialmedia-study      # runs run_all.sh
 ```
 
 **Expected output:** the script prints the data-quality report, descriptive estimates, the Spearman ρ with a directional p-value, the odds-ratio model, the usage-pattern groups and the guardrail checks, and writes a log file to `results/run.log`. With `--save` it also writes `data/processed/survey_results_summary.csv` and `data/processed/survey_respondent_level.csv`.
@@ -158,7 +166,7 @@ docker run --rm -v "$PWD":/work socialmedia-study \
 
 ## Expected Results / Benchmark Table
 
-The table below summarises the metrics defined in the protocol. Estimated values for the collected data are in [Analysis of the collected data](#analysis-of-the-collected-data).
+The table below summarises the metrics defined in the protocol. Estimated values for the survey data are in [Analysis of the survey data](#analysis-of-the-survey-data).
 
 | Metric | Role | Formula / Definition | Collection Source | Expected Direction |
 |---|---|---|---|---|
@@ -187,7 +195,7 @@ It contains: research type, hypotheses H0/H1, variable matrix (independent / dep
 
 ## Reproducibility
 
-- Exact dependency versions are pinned in `environment.yml`.
+- Exact dependency versions are pinned in `requirements.txt` (used by conda, pip and Docker).
 - All experiment parameters live in `configs/config.yaml`.
 - Random seeds for resampling are fixed in the config.
 - The analysis script is deterministic given the same inputs.
@@ -197,7 +205,7 @@ It contains: research type, hypotheses H0/H1, variable matrix (independent / dep
 
 ## Data & Privacy
 
-- The collected questionnaire data (`data/raw/Social_Media_Impact_OnStudents.csv`, 1,501 rows, one row per respondent) are published in this repository so that the analysis can be reproduced.
+- The published questionnaire data (`data/raw/Social_Media_Impact_OnStudents.csv`, 1,501 rows, one row per respondent) are published in this repository so that the analysis can be reproduced.
 - The file contains no names, contact details or identifiers: only age group, gender, most used platform and ordinal answers. The pipeline assigns `R0001`… from the row order for internal use only.
 - Please do not attempt to re-identify respondents.
 - A synthetic `data/sample/sample_data.csv` (10 rows) is included for pipeline testing and the derivation benchmark.
@@ -210,8 +218,8 @@ It contains: research type, hypotheses H0/H1, variable matrix (independent / dep
 If you reference this protocol, please cite:
 
 ```bibtex
-@misc{akniet2026socialmedia,
-  author       = {Akniet, Nuray},
+@misc{aben2026socialmedia,
+  author       = {Aben, Nuray and Abish, Akniet},
   title        = {Associations Between Social Media Use and Student Procrastination
                   and Perceived Academic Impact: Research Protocol and Reproducible Pipeline},
   year         = {2026},
@@ -225,17 +233,18 @@ If you reference this protocol, please cite:
 
 ## License
 
-This project is licensed under the **MIT License** — see the [LICENSE](LICENSE) file for details.
+The code is licensed under the **MIT License** — see the [LICENSE](LICENSE) file. The questionnaire data belong to their authors (Ahmmed & Ahmed, 2025) and are redistributed under **CC BY 4.0**.
 
 ---
 
 ## References
 
 1. Tuckman, B. W. (1991). The Development and Concurrent Validity of the Procrastination Scale. *Educational and Psychological Measurement*, 51(2), 473–480. https://doi.org/10.1177/0013164491512022
-2. Microsoft Learn. Microsoft Threat Modeling Tool threats. https://learn.microsoft.com/azure/security/develop/threat-modeling-tool-threats
-3. FIRST. CVSS v4.0 User Guide. https://www.first.org/cvss/user-guide.html
+2. Ahmmed, J., & Ahmed, F. (2025). *Dataset on Social Media Usage, Academic Performance, and Productivity Behaviors among Students*. Mendeley Data, V1. https://doi.org/10.17632/zv45t3hx2r.1 (CC BY 4.0)
 
-## Analysis of the collected data
+## Analysis of the survey data
+
+**Source.** Secondary data, not collected by us: Ahmmed, J., & Ahmed, F. (2025). *Dataset on Social Media Usage, Academic Performance, and Productivity Behaviors among Students*. Mendeley Data, V1. https://doi.org/10.17632/zv45t3hx2r.1 (CC BY 4.0). An online survey of students in Dhaka, Bangladesh.
 
 **Data.** 1,501 questionnaire rows, 1,492 valid respondents (9 rows excluded: 3 with a missing answer and 6 where a question text had been pasted into the answer column). The unit of analysis is the **respondent**: every row is one student answering once, so there is no aggregation across days, and bootstrap intervals resample respondents. All answers are ordinal, so the tests are rank-based (Spearman) or use a binary outcome (logistic model); ORs are per one answer category.
 
@@ -245,6 +254,8 @@ This project is licensed under the **MIT License** — see the [LICENSE](LICENSE
 | RQ1: procrastinate often or always | 52.2 (49.5–54.6) % |
 | RQ1: academic performance affected often or always (R) | 49.9 (47.2–52.3) % |
 | RQ2: Spearman ρ (X vs P), one-sided | 0.40 (0.36–0.45), p < 0.001 |
+| Exploratory: Spearman ρ (S vs P) | 0.59 (0.56–0.63) |
+| Exploratory: Spearman ρ (N vs P) | 0.55 (0.51–0.59) |
 | RQ3a: OR for use during study S (Holm p < 0.001) | 2.00 (1.70–2.35) per category |
 | RQ3b: OR for notification disruption N (Holm p < 0.001) | 2.60 (2.21–3.07) per category |
 | OR for daily time X (one-sided p < 0.001) | 1.51 (1.22–1.86) per category |
@@ -313,10 +324,10 @@ Benchmark outputs use the synthetic sample only.
 ## One-command run and tests
 
 ```bash
-bash run_all.sh            # tests, analysis, benchmark processing, memory, figures, tables
+bash run_all.sh            # tests, analysis, all four figures, benchmark processing, memory, tables
 bash run_all.sh --rerun    # additionally repeats the two timing sessions (timings will differ)
 python src/spacing_check.py  # equal-step check for S and N (data/processed/spacing_check.csv)
-python -m pytest -q tests  # 14 correctness tests (hand-calculated cases, edge cases)
+python -m pytest -q tests  # 16 correctness tests (hand-calculated cases, edge cases)
 ```
 
 The numbers in the README, reports and paper tables come from
@@ -354,11 +365,10 @@ median of the compared method; its 95% CI is a paired bootstrap (5,000 resamples
 Peak memory was measured separately with `tracemalloc` (5 repeats).
 
 **Environment.** Linux x86-64 container, 2 CPU cores, about 7 GiB RAM, Python 3.13,
-pandas 3.0.5, numpy 2.5.3. Commands: `python src/compare_benchmark.py --seed 42`,
+pandas 3.0.5, numpy 2.5.3 (pinned in `requirements.txt`). Commands: `python src/compare_benchmark.py --seed 42`,
 `python src/compare_benchmark.py --seed 43 --output data/raw/comparison_run_session2.jsonl`,
 `python src/process_data.py`, `python src/memory_benchmark.py`, `python src/visualize.py`.
-Metadata: `data/raw/comparison_run_metadata.json`. The pinned `environment.yml` (Python 3.11,
-pandas 2.2.2) gives identical derived data (max difference about 1e-13); timings are machine dependent.
+Metadata: `data/raw/comparison_run_metadata.json`. An older stack (Python 3.11, pandas 2.2.2) gives identical derived data (max difference about 1e-13); timings are machine dependent.
 
 ### Results
 
@@ -384,7 +394,7 @@ the tables are generated by `python src/benchmark_tables.py`.
 The proposed method had the lowest median at every size, but the tuned baseline already
 removes much of the gap (S = 2.46 to 3.93). At 10,000 rows the proposed method uses slightly
 more peak memory than the tuned baseline (1.011 vs 0.909 MiB), so the gain is a speed-for-memory
-trade-off, not a free improvement. Speedup at 10,000 rows differed between sessions
+trade-off, not a free improvement. This ranking depends on the pandas version: with pandas 2.2.2 (Python 3.11) the peaks at 10,000 rows were 1.084 (one-pass), 4.584 (tuned) and 2.716 MiB (baseline); see `data/processed/memory_summary_pandas222.csv`. Speedup at 10,000 rows differed between sessions
 (4.93 vs 5.68), so single-session intervals understate real variability.
 These results are about the derivation function on synthetic data only.
 
@@ -431,7 +441,7 @@ They do not capture differences across machines or separate sessions.
 With 100 measurements per group, p99 estimates are approximate.
 
 These benchmark results evaluate software performance. The behavioural hypotheses
-are tested in [Analysis of the collected data](#analysis-of-the-collected-data).
+are tested in [Analysis of the survey data](#analysis-of-the-survey-data).
 
 ### Analysis artifacts
 

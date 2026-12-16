@@ -144,14 +144,14 @@ CPU/GPU usage, memory, FLOPs, and API latency are **excluded** from the behaviou
 ## 8. Reproducibility
 
 - Questionnaire coding (answer scales), preprocessing rules, and the analysis script are preserved in the repository.
-- Software environment and random seeds are pinned in `environment.yml` and `configs/config.yaml`.
+- Software environment and random seeds are pinned in `requirements.txt` and `configs/config.yaml`.
 - The questionnaire file is anonymous and is committed to the repository.
 
 ---
 
 ## 9. Collected data and deviations from the earlier protocol
 
-**Data collected.** 1,501 rows in `data/raw/Social_Media_Impact_OnStudents.csv` (19 columns, one row per respondent); 1,492 analysed.
+**Data source.** Secondary data: Ahmmed, J., & Ahmed, F. (2025). *Dataset on Social Media Usage, Academic Performance, and Productivity Behaviors among Students*. Mendeley Data, V1. https://doi.org/10.17632/zv45t3hx2r.1 (CC BY 4.0). 1,501 rows in `data/raw/Social_Media_Impact_OnStudents.csv` (19 columns, one row per respondent); 1,492 analysed.
 
 The project was first designed for a 14-day diary study of short-form video (TikTok, Reels, Shorts) with a Tuckman procrastination scale, a deadline log and device screen time. The questionnaire dataset does not contain these measures, so the topic and the operational definitions were adapted. The structure of the study (RQ1 descriptive, RQ2 correlation, RQ3 two patterns with Holm correction, guardrails, baseline group, benchmark) is kept.
 
@@ -178,5 +178,4 @@ The project was first designed for a 14-day diary study of short-form video (Tik
 ## References
 
 1. Tuckman, B. W. (1991). The Development and Concurrent Validity of the Procrastination Scale. *Educational and Psychological Measurement*, 51(2), 473–480. https://doi.org/10.1177/0013164491512022
-2. Microsoft Learn. Microsoft Threat Modeling Tool threats. https://learn.microsoft.com/azure/security/develop/threat-modeling-tool-threats
-3. FIRST. CVSS v4.0 User Guide. https://www.first.org/cvss/user-guide.html
+2. Ahmmed, J., & Ahmed, F. (2025). *Dataset on Social Media Usage, Academic Performance, and Productivity Behaviors among Students*. Mendeley Data, V1. https://doi.org/10.17632/zv45t3hx2r.1 (CC BY 4.0)

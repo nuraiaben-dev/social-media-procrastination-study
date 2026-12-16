@@ -143,7 +143,7 @@ flowchart TD
 
 A separate experiment compares two implementations of the respondent-level
 derivation in step 2. It uses the synthetic sample
-`data/sample/sample_data.csv`, not the collected data, and describes software
+`data/sample/sample_data.csv`, not the survey data, and describes software
 performance only, not student behaviour.
 
 ```mermaid
